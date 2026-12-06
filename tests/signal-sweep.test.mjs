@@ -9,8 +9,13 @@ import {
 
 const paint = { background: '#080907', foreground: '#ddf46a', label: 'Projects', x: 50, y: 50 }
 
-const startNavigation = (path = '/projects') =>
-  reduceSignalSweep(initialSignalSweepState, { type: 'navigation-start', path, paint })
+const startNavigation = (path = '/projects', href = path) =>
+  reduceSignalSweep(initialSignalSweepState, {
+    type: 'navigation-start',
+    path,
+    href,
+    paint,
+  })
 
 test('uses each project’s established colour for the outgoing sweep', () => {
   assert.deepEqual(getSignalSweepPresentation('/projects/layla-ai'), {
@@ -87,6 +92,70 @@ test('a stale reveal timer cannot end a sweep that replaced it', () => {
   const stillCovering = reduceSignalSweep(covering, { type: 'finish' })
   assert.equal(stillCovering.status, 'covering')
   assert.equal(stillCovering.target, '/writing')
+})
+
+test('a commit from an earlier push does not cancel a newer intent queued behind it', () => {
+  // The first navigation finished its cover and was pushed to the router.
+  const firstPushed = reduceSignalSweep(startNavigation('/projects'), { type: 'cover-finished' })
+  assert.equal(firstPushed.status, 'covering')
+  assert.equal(firstPushed.destination, '/projects')
+
+  // The user clicks a second destination before the first route commits.
+  const second = reduceSignalSweep(firstPushed, {
+    type: 'navigation-start',
+    path: '/writing',
+    href: '/writing?from=projects',
+    paint: { ...paint, label: 'Commentary' },
+  })
+  assert.equal(second.target, '/writing')
+  assert.equal(second.destination, '/writing?from=projects')
+  assert.deepEqual(second.staleTargets, ['/projects'])
+
+  // The earlier route commits. It must not dismiss the newer sweep or drop its href.
+  const afterStaleCommit = reduceSignalSweep(second, {
+    type: 'pathname',
+    pathname: '/projects',
+  })
+  assert.equal(afterStaleCommit.status, 'covering')
+  assert.equal(afterStaleCommit.target, '/writing')
+  assert.equal(afterStaleCommit.destination, '/writing?from=projects')
+  assert.deepEqual(afterStaleCommit.staleTargets, [])
+
+  // The newer destination then commits normally.
+  const revealing = reduceSignalSweep(afterStaleCommit, {
+    type: 'pathname',
+    pathname: '/writing',
+  })
+  assert.equal(revealing.status, 'revealing')
+  assert.equal(revealing.destination, null)
+  assert.equal(reduceSignalSweep(revealing, { type: 'finish' }).status, 'idle')
+})
+
+test('several superseded pushes commit without cancelling the latest intent', () => {
+  const first = reduceSignalSweep(startNavigation('/projects'), { type: 'cover-finished' })
+  const second = reduceSignalSweep(first, {
+    type: 'navigation-start',
+    path: '/writing',
+    href: '/writing',
+    paint: { ...paint, label: 'Commentary' },
+  })
+  const third = reduceSignalSweep(second, {
+    type: 'navigation-start',
+    path: '/about',
+    href: '/about',
+    paint: { ...paint, label: 'About' },
+  })
+  assert.deepEqual(third.staleTargets, ['/projects', '/writing'])
+
+  const afterFirst = reduceSignalSweep(third, { type: 'pathname', pathname: '/projects' })
+  assert.equal(afterFirst.status, 'covering')
+  assert.equal(afterFirst.target, '/about')
+  const afterSecond = reduceSignalSweep(afterFirst, { type: 'pathname', pathname: '/writing' })
+  assert.equal(afterSecond.status, 'covering')
+  assert.deepEqual(afterSecond.staleTargets, [])
+
+  const committed = reduceSignalSweep(afterSecond, { type: 'pathname', pathname: '/about' })
+  assert.equal(committed.status, 'revealing')
 })
 
 test('a pathname change during a sweep dismisses it', () => {

@@ -13,10 +13,6 @@ import {
   type SignalSweepState,
 } from '@/lib/signal-sweep'
 
-interface PendingNavigation {
-  href: string
-}
-
 export default function SignalSweep() {
   const pathname = usePathname() ?? '/'
   const router = useRouter()
@@ -25,7 +21,6 @@ export default function SignalSweep() {
   const [state, setState] = useState<SignalSweepState>(initialSignalSweepState)
   const stateRef = useRef(state)
   const sendRef = useRef<(event: SignalSweepEvent) => void>(() => {})
-  const pendingNavigation = useRef<PendingNavigation | null>(null)
   const coverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const previousPathname = useRef(pathname)
@@ -76,13 +71,15 @@ export default function SignalSweep() {
         clearRevealTimer()
       }
 
+      // The href lives in the machine state, so a stale route commit that the
+      // machine ignores cannot discard the destination of a newer intent.
       if (
         event.type === 'cover-finished' &&
         previous.status === 'covering' &&
-        previous.target !== null
+        previous.target !== null &&
+        previous.destination
       ) {
-        const href = pendingNavigation.current?.href
-        if (href) router.push(href)
+        router.push(previous.destination)
       }
     },
     [clearCoverTimer, clearRevealTimer, router],
@@ -126,12 +123,10 @@ export default function SignalSweep() {
       )
       const presentation = getSignalSweepPresentation(destination.pathname)
 
-      pendingNavigation.current = {
-        href: `${destination.pathname}${destination.search}${destination.hash}`,
-      }
       send({
         type: 'navigation-start',
         path: destination.pathname,
+        href: `${destination.pathname}${destination.search}${destination.hash}`,
         paint: { ...presentation.theme, label: presentation.label, x, y },
       })
     }
@@ -140,14 +135,12 @@ export default function SignalSweep() {
     return () => document.removeEventListener('click', onDocumentClick, true)
   }, [pathname, send])
 
-  // Consume the pending intent on every route change. Clearing it here rather
-  // than only on a match is what keeps an interrupted sweep from blocking all
-  // later transitions.
+  // Feed every route change to the machine. Commits that belong to superseded
+  // navigation intents are consumed by the reducer without dismissing the sweep.
   useEffect(() => {
     const previous = previousPathname.current
     previousPathname.current = pathname
     if (previous === pathname) return
-    pendingNavigation.current = null
     send({ type: 'pathname', pathname })
   }, [pathname, send])
 

@@ -67,11 +67,19 @@ export interface SignalSweepState {
   status: SignalSweepStatus
   /** Navigation destination the sweep is waiting to commit; null for in-place replays. */
   target: string | null
+  /** Full href (path + search + hash) to push once the covering phase completes. */
+  destination: string | null
   paint: SignalSweepPaint | null
+  /**
+   * Destinations from superseded navigation intents. Their `router.push` may
+   * still be loading, so their route commits are ignored instead of dismissing
+   * the newer intent the user queued behind them.
+   */
+  staleTargets: string[]
 }
 
 export type SignalSweepEvent =
-  | { type: 'navigation-start'; path: string; paint: SignalSweepPaint }
+  | { type: 'navigation-start'; path: string; href: string; paint: SignalSweepPaint }
   | { type: 'replay-start'; paint: SignalSweepPaint }
   | { type: 'cover-finished' }
   | { type: 'pathname'; pathname: string }
@@ -84,7 +92,9 @@ export const SIGNAL_SWEEP_REVEAL_MS = 950
 export const initialSignalSweepState: SignalSweepState = {
   status: 'idle',
   target: null,
+  destination: null,
   paint: null,
+  staleTargets: [],
 }
 
 const idleState = initialSignalSweepState
@@ -102,24 +112,55 @@ export function reduceSignalSweep(
   event: SignalSweepEvent,
 ): SignalSweepState {
   switch (event.type) {
-    case 'navigation-start':
-      // A new navigation intent always wins over an in-flight sweep.
-      return { status: 'covering', target: event.path, paint: event.paint }
+    case 'navigation-start': {
+      // A new navigation intent wins over an in-flight sweep. If the superseded
+      // sweep had already been pushed, its route commit is still queued; remember
+      // it so that commit cannot dismiss the newer intent.
+      const { status, target } = state
+      const superseded = status === 'covering' && target !== null && target !== event.path
+      const staleTargets = superseded
+        ? [...state.staleTargets.filter(path => path !== target), target]
+        : state.staleTargets
+      return {
+        status: 'covering',
+        target: event.path,
+        destination: event.href,
+        paint: event.paint,
+        staleTargets,
+      }
+    }
     case 'replay-start':
       // Do not interrupt a real navigation that is already covering the screen.
       if (state.status === 'covering' && state.target !== null) return state
-      return { status: 'covering', target: null, paint: event.paint }
+      return {
+        status: 'covering',
+        target: null,
+        destination: null,
+        paint: event.paint,
+        staleTargets: state.staleTargets,
+      }
     case 'cover-finished':
       if (state.status !== 'covering') return state
       // Navigation sweeps wait for the route change; replays reveal themselves.
-      return state.target === null ? { ...state, status: 'revealing' } : state
+      return state.target === null
+        ? { ...state, status: 'revealing', staleTargets: [] }
+        : state
     case 'pathname':
       if (state.status === 'covering') {
-        return state.target !== null && state.target === event.pathname
-          ? { ...state, status: 'revealing' }
-          : idleState
+        if (state.target !== null && state.target === event.pathname) {
+          return { ...state, status: 'revealing', destination: null, staleTargets: [] }
+        }
+        // A superseded push may commit while a newer intent is still queued. The
+        // commit belongs to the old intent, so keep waiting for the new one.
+        if (state.staleTargets.includes(event.pathname)) {
+          return {
+            ...state,
+            staleTargets: state.staleTargets.filter(path => path !== event.pathname),
+          }
+        }
+        return idleState
       }
-      // Any route change while revealing means another navigation took over.
+      // Any other route change while revealing means another navigation took over.
       return state.status === 'revealing' ? idleState : state
     case 'finish':
       // Ignore finish events fired by a timer that belonged to an interrupted sweep.
