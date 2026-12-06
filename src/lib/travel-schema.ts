@@ -1,5 +1,5 @@
 import { PERSON_NAME, SITE_URL } from './site'
-import { PERSON_ID, personNode, personReference, websiteNode, WEBSITE_ID } from './schema'
+import { PERSON_ID, personNode, personReference, toIsoDateTime, websiteNode, WEBSITE_ID } from './schema'
 import type { Trip } from './travel/types'
 
 interface TravelPageGraphInput {
@@ -24,8 +24,8 @@ export function createTravelGraph({ trip, photo }: TravelPageGraphInput) {
         name: `${trip.name}, ${trip.country}`,
         description: trip.summary,
         url,
-        datePublished: trip.publishedAt,
-        dateModified: trip.updatedAt,
+        datePublished: toIsoDateTime(trip.publishedAt),
+        dateModified: toIsoDateTime(trip.updatedAt),
         author: personReference,
         isPartOf: { '@id': WEBSITE_ID },
         ...(photo ? { image: `${SITE_URL}${photo.src}-1600.webp` } : {}),
@@ -57,8 +57,8 @@ export function createTravelGraph({ trip, photo }: TravelPageGraphInput) {
         '@id': `${url}#article`,
         headline: trip.headline ?? `A week in ${trip.name}, ${trip.country}`,
         description: trip.summary,
-        datePublished: `${trip.publishedAt}T00:00:00+04:00`,
-        dateModified: `${trip.updatedAt}T00:00:00+04:00`,
+        datePublished: toIsoDateTime(trip.publishedAt),
+        dateModified: toIsoDateTime(trip.updatedAt),
         author: personReference,
         url,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },

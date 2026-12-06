@@ -7,6 +7,15 @@ import {
   SITE_URL,
 } from './site'
 
+// Content dates are authored as YYYY-MM-DD, but Google validates schema.org
+// DateTime properties as ISO 8601 date-times and rejects date-only values with
+// "Invalid datetime value". Publish midnight in the site's timezone instead.
+const SITE_UTC_OFFSET = '+04:00'
+
+export function toIsoDateTime(date: string): string {
+  return date.includes('T') ? date : `${date}T00:00:00${SITE_UTC_OFFSET}`
+}
+
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 
@@ -91,8 +100,8 @@ export function createArticleNode({
     '@id': `${url}#article`,
     headline: title,
     description,
-    datePublished: `${publishedAt}T00:00:00+04:00`,
-    dateModified: `${updatedAt}T00:00:00+04:00`,
+    datePublished: toIsoDateTime(publishedAt),
+    dateModified: toIsoDateTime(updatedAt),
     author: personReference,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -119,7 +128,7 @@ export function createAboutPageGraph() {
         '@id': `${SITE_URL}/about#profilepage`,
         url: `${SITE_URL}/about`,
         name: 'About Adam Ahsan',
-        dateModified: CONTENT_UPDATED,
+        dateModified: toIsoDateTime(CONTENT_UPDATED),
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
       },
