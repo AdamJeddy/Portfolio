@@ -1,54 +1,95 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { getSignalSweepTheme, shouldDismissSignalSweep, shouldSignalSweep, type SignalSweepTheme } from '@/lib/signal-sweep'
-
-interface SweepState {
-  background: string
-  foreground: string
-  label: string
-  phase: 'covering' | 'revealing'
-  x: number
-  y: number
-}
-
-interface PendingNavigation {
-  path: string
-}
-
-const routeLabel = (pathname: string) => {
-  if (pathname.startsWith('/projects/layla-ai')) return 'Layla AI'
-  if (pathname.startsWith('/projects/qeemat')) return 'Qeemat'
-  if (pathname.startsWith('/projects')) return 'Projects'
-  if (pathname.startsWith('/travel/almaty')) return 'Almaty'
-  if (pathname.startsWith('/travel')) return 'Travel'
-  if (pathname.startsWith('/writing')) return 'Commentary'
-  if (pathname.startsWith('/about')) return 'About'
-  if (pathname.startsWith('/contact')) return 'Contact'
-  return 'Adam Ahsan'
-}
-
-const homeReplayTheme: SignalSweepTheme = {
-  background: '#080907',
-  foreground: '#ddf46a',
-}
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import {
+  getSignalSweepPresentation,
+  initialSignalSweepState,
+  reduceSignalSweep,
+  shouldSignalSweep,
+  SIGNAL_SWEEP_COVER_MS,
+  SIGNAL_SWEEP_REVEAL_MS,
+  type SignalSweepEvent,
+  type SignalSweepState,
+} from '@/lib/signal-sweep'
 
 export default function SignalSweep() {
   const pathname = usePathname() ?? '/'
   const router = useRouter()
-  const [sweep, setSweep] = useState<SweepState | null>(null)
-  const pendingNavigation = useRef<PendingNavigation | null>(null)
-  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const finishTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // The transition state lives in a ref as well as React state: document and
+  // window listeners are registered once and must observe the current machine.
+  const [state, setState] = useState<SignalSweepState>(initialSignalSweepState)
+  const stateRef = useRef(state)
+  const sendRef = useRef<(event: SignalSweepEvent) => void>(() => {})
+  const coverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const previousPathname = useRef(pathname)
 
-  useEffect(() => {
-    const clearTimers = () => {
-      if (navigationTimer.current) clearTimeout(navigationTimer.current)
-      if (finishTimer.current) clearTimeout(finishTimer.current)
-    }
+  const clearCoverTimer = useCallback(() => {
+    if (coverTimer.current) clearTimeout(coverTimer.current)
+    coverTimer.current = null
+  }, [])
 
+  const clearRevealTimer = useCallback(() => {
+    if (revealTimer.current) clearTimeout(revealTimer.current)
+    revealTimer.current = null
+  }, [])
+
+  const send = useCallback(
+    (event: SignalSweepEvent) => {
+      const previous = stateRef.current
+      const next = reduceSignalSweep(previous, event)
+      stateRef.current = next
+      setState(next)
+
+      // Every new covering transition replaces the in-flight timers, so a stale
+      // reveal timer can never end the sweep that replaced it.
+      const restartsCover =
+        next.status === 'covering' &&
+        (previous.status !== 'covering' ||
+          previous.target !== next.target ||
+          previous.paint !== next.paint)
+      if (restartsCover) {
+        clearCoverTimer()
+        coverTimer.current = setTimeout(
+          () => sendRef.current({ type: 'cover-finished' }),
+          SIGNAL_SWEEP_COVER_MS,
+        )
+      } else if (next.status !== 'covering') {
+        clearCoverTimer()
+      }
+
+      if (next.status === 'revealing') {
+        if (previous.status !== 'revealing') {
+          clearRevealTimer()
+          revealTimer.current = setTimeout(
+            () => sendRef.current({ type: 'finish' }),
+            SIGNAL_SWEEP_REVEAL_MS,
+          )
+        }
+      } else {
+        clearRevealTimer()
+      }
+
+      // The href lives in the machine state, so a stale route commit that the
+      // machine ignores cannot discard the destination of a newer intent.
+      if (
+        event.type === 'cover-finished' &&
+        previous.status === 'covering' &&
+        previous.target !== null &&
+        previous.destination
+      ) {
+        router.push(previous.destination)
+      }
+    },
+    [clearCoverTimer, clearRevealTimer, router],
+  )
+
+  useEffect(() => {
+    sendRef.current = send
+  }, [send])
+
+  useEffect(() => {
     const onDocumentClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -60,99 +101,95 @@ export default function SignalSweep() {
       if (destination.origin !== window.location.origin) return
 
       const hasModifier = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-      const shouldTransition = shouldSignalSweep({
-        destinationPath: destination.pathname,
-        currentPath: pathname,
-        hasModifier,
-        target: link.target,
-        download: link.hasAttribute('download'),
-      })
-      if (!shouldTransition || pendingNavigation.current) return
+      if (
+        !shouldSignalSweep({
+          destinationPath: destination.pathname,
+          currentPath: pathname,
+          hasModifier,
+          target: link.target,
+          download: link.hasAttribute('download'),
+        })
+      ) {
+        return
+      }
 
       event.preventDefault()
       const bounds = link.getBoundingClientRect()
-      const x = Math.round(((event.clientX || bounds.left + bounds.width / 2) / window.innerWidth) * 100)
-      const y = Math.round(((event.clientY || bounds.top + bounds.height / 2) / window.innerHeight) * 100)
-      const theme = getSignalSweepTheme(destination.pathname)
-      pendingNavigation.current = { path: destination.pathname }
-      setSweep({ ...theme, label: routeLabel(destination.pathname), phase: 'covering', x, y })
+      const x = Math.round(
+        ((event.clientX || bounds.left + bounds.width / 2) / window.innerWidth) * 100,
+      )
+      const y = Math.round(
+        ((event.clientY || bounds.top + bounds.height / 2) / window.innerHeight) * 100,
+      )
+      const presentation = getSignalSweepPresentation(destination.pathname)
 
-      navigationTimer.current = setTimeout(() => {
-        router.push(`${destination.pathname}${destination.search}${destination.hash}`)
-      }, 780)
+      send({
+        type: 'navigation-start',
+        path: destination.pathname,
+        href: `${destination.pathname}${destination.search}${destination.hash}`,
+        paint: { ...presentation.theme, label: presentation.label, x, y },
+      })
     }
 
     document.addEventListener('click', onDocumentClick, true)
-    return () => {
-      document.removeEventListener('click', onDocumentClick, true)
-      clearTimers()
-    }
-  }, [pathname, router])
+    return () => document.removeEventListener('click', onDocumentClick, true)
+  }, [pathname, send])
 
+  // Feed every route change to the machine. Commits that belong to superseded
+  // navigation intents are consumed by the reducer without dismissing the sweep.
   useEffect(() => {
-    const pathnameChanged = previousPathname.current !== pathname
+    const previous = previousPathname.current
     previousPathname.current = pathname
-    if (!pathnameChanged || !sweep) return
-
-    if (shouldDismissSignalSweep({
-      pendingPath: pendingNavigation.current?.path ?? null,
-      pathname,
-      pathnameChanged,
-    })) {
-      pendingNavigation.current = null
-      if (navigationTimer.current) clearTimeout(navigationTimer.current)
-      if (finishTimer.current) clearTimeout(finishTimer.current)
-      setSweep(null)
-      return
-    }
-
-    if (pendingNavigation.current?.path !== pathname) return
-
-    pendingNavigation.current = null
-    setSweep((current) => current ? { ...current, phase: 'revealing' } : null)
-    finishTimer.current = setTimeout(() => setSweep(null), 950)
-  }, [pathname, sweep])
+    if (previous === pathname) return
+    send({ type: 'pathname', pathname })
+  }, [pathname, send])
 
   useEffect(() => {
     const onHomeReplay = (event: Event) => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      if (pendingNavigation.current) return
-
       const detail = (event as CustomEvent<{ x?: number; y?: number }>).detail
-      if (navigationTimer.current) clearTimeout(navigationTimer.current)
-      if (finishTimer.current) clearTimeout(finishTimer.current)
-
-      setSweep({
-        ...homeReplayTheme,
-        label: 'Adam Ahsan',
-        phase: 'covering',
-        x: detail?.x ?? 50,
-        y: detail?.y ?? 50,
+      const presentation = getSignalSweepPresentation('/')
+      send({
+        type: 'replay-start',
+        paint: {
+          ...presentation.theme,
+          label: presentation.label,
+          x: detail?.x ?? 50,
+          y: detail?.y ?? 50,
+        },
       })
-
-      navigationTimer.current = setTimeout(() => {
-        setSweep((current) => current ? { ...current, phase: 'revealing' } : null)
-        finishTimer.current = setTimeout(() => setSweep(null), 950)
-      }, 780)
     }
 
     window.addEventListener('signal:sweep-home', onHomeReplay)
     return () => window.removeEventListener('signal:sweep-home', onHomeReplay)
-  }, [])
+  }, [send])
 
+  useEffect(
+    () => () => {
+      clearCoverTimer()
+      clearRevealTimer()
+    },
+    [clearCoverTimer, clearRevealTimer],
+  )
+
+  const paint = state.paint
   return (
     <div
       className="signal-sweep"
-      data-phase={sweep?.phase ?? 'idle'}
+      data-phase={state.status}
       aria-hidden="true"
-      style={sweep ? {
-        '--signal-sweep-background': sweep.background,
-        '--signal-sweep-foreground': sweep.foreground,
-        '--signal-sweep-x': `${sweep.x}%`,
-        '--signal-sweep-y': `${sweep.y}%`,
-      } as CSSProperties : undefined}
+      style={
+        paint && state.status !== 'idle'
+          ? ({
+              '--signal-sweep-background': paint.background,
+              '--signal-sweep-foreground': paint.foreground,
+              '--signal-sweep-x': `${paint.x}%`,
+              '--signal-sweep-y': `${paint.y}%`,
+            } as CSSProperties)
+          : undefined
+      }
     >
-      <span className="signal-sweep-label">{sweep?.label}</span>
+      <span className="signal-sweep-label">{paint?.label}</span>
     </div>
   )
 }
