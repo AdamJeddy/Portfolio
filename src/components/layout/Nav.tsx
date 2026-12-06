@@ -127,7 +127,7 @@ export default function Nav() {
 
   return (
     <header data-component="header" data-menu-open={menuOpen || undefined}>
-      <nav id="nav" className="hoverchar">
+      <nav id="nav">
         <div>
           <Link
             href="/"
