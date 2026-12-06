@@ -27,7 +27,11 @@ const mobileLinks: NavLink[] = [
 
 export default function Nav() {
   const pathname = usePathname()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  // Menu openness is derived from the pathname it was opened on, so a route
+  // change (including back/forward or programmatic navigation) closes it without
+  // an effect and the overlay can never survive into another page.
+  const [openPathname, setOpenPathname] = useState<string | null>(null)
+  const menuOpen = openPathname !== null && openPathname === pathname
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const mobileToggleRef = useRef<HTMLButtonElement>(null)
 
@@ -36,7 +40,18 @@ export default function Nav() {
     return pathname.startsWith(href)
   }
 
-  const closeMobile = () => setMobileOpen(false)
+  const closeMobile = () => setOpenPathname(null)
+
+  // The overlay is only reachable from the mobile breakpoint. Leaving it while
+  // the menu is open would leave a full-screen dialog with no visible close button.
+  useEffect(() => {
+    const mobileViewport = window.matchMedia('(max-width: 768px)')
+    const onChange = () => {
+      if (!mobileViewport.matches) setOpenPathname(null)
+    }
+    mobileViewport.addEventListener('change', onChange)
+    return () => mobileViewport.removeEventListener('change', onChange)
+  }, [])
 
   const handleHomeClick = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMobile()
@@ -56,7 +71,7 @@ export default function Nav() {
   }
 
   useEffect(() => {
-    if (!mobileOpen) return
+    if (!menuOpen) return
 
     const backgroundContent = [
       document.getElementById('app'),
@@ -71,7 +86,7 @@ export default function Nav() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        setMobileOpen(false)
+        setOpenPathname(null)
         requestAnimationFrame(() => mobileToggleRef.current?.focus())
         return
       }
@@ -81,7 +96,10 @@ export default function Nav() {
       const focusableElements = [
         mobileToggleRef.current,
         ...Array.from(mobileMenuRef.current?.querySelectorAll<HTMLAnchorElement>('a') ?? []),
-      ].filter((element): element is HTMLButtonElement | HTMLAnchorElement => element !== null)
+      ].filter(
+        (element): element is HTMLButtonElement | HTMLAnchorElement =>
+          element !== null && element.getClientRects().length > 0,
+      )
       const currentIndex = focusableElements.indexOf(
         document.activeElement as HTMLButtonElement | HTMLAnchorElement,
       )
@@ -105,10 +123,10 @@ export default function Nav() {
       backgroundContent.forEach((element) => element.removeAttribute('inert'))
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [mobileOpen])
+  }, [menuOpen])
 
   return (
-    <header data-component="header" data-menu-open={mobileOpen || undefined}>
+    <header data-component="header" data-menu-open={menuOpen || undefined}>
       <nav id="nav" className="hoverchar">
         <div>
           <Link
@@ -178,17 +196,17 @@ export default function Nav() {
             ref={mobileToggleRef}
             type="button"
             className="ghost mobile-menu-toggle"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpenPathname(menuOpen ? null : pathname)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-controls="mobile-menu"
-            aria-expanded={mobileOpen}
+            aria-expanded={menuOpen}
           >
-            {mobileOpen ? 'Close' : 'Menu'}
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </nav>
 
-      {mobileOpen && (
+      {menuOpen && (
         <div
           id="mobile-menu"
           ref={mobileMenuRef}
