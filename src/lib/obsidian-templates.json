@@ -1,0 +1,194 @@
+{
+  "revision": "2305daa08b11ee795ff6d00162690db69ed2d617",
+  "templates": [
+    {
+      "id": "daily",
+      "category": "Daily & Weekly",
+      "title": "Daily Note",
+      "description": "Daily focus, tasks, meals, gratitude, and reflection",
+      "path": "Daily & Weekly/Daily Note Template.md"
+    },
+    {
+      "id": "weekly-review",
+      "category": "Daily & Weekly",
+      "title": "Weekly Review",
+      "description": "Wins, lessons, and next week's priorities",
+      "path": "Daily & Weekly/Weekly Review Template.md"
+    },
+    {
+      "id": "monthly-review",
+      "category": "Monthly & Yearly",
+      "title": "Month",
+      "description": "Monthly goals, events, and reflection",
+      "path": "Monthly & Yearly/Month Template.md"
+    },
+    {
+      "id": "yearly-review",
+      "category": "Monthly & Yearly",
+      "title": "Year",
+      "description": "Annual review and next year's goals",
+      "path": "Monthly & Yearly/Year Template.md"
+    },
+    {
+      "id": "book",
+      "category": "Books",
+      "title": "Book",
+      "description": "One structured note per book, with quotes and takeaways",
+      "path": "Books/Book Template.md"
+    },
+    {
+      "id": "book-table",
+      "category": "Books",
+      "title": "Book Table",
+      "description": "Compact, manually filled book information",
+      "path": "Books/Book Table Template.md"
+    },
+    {
+      "id": "book-log",
+      "category": "Books",
+      "title": "Book Log",
+      "description": "A manual annual reading log",
+      "path": "Books/Book log Template.md"
+    },
+    {
+      "id": "person-personal",
+      "category": "People",
+      "title": "Personal Contact",
+      "description": "Friends, family, and personal connections; original filename: People v1",
+      "path": "People/People v1 Template.md"
+    },
+    {
+      "id": "person-professional",
+      "category": "People",
+      "title": "Professional Contact",
+      "description": "Work contacts and networking; original filename: People v2",
+      "path": "People/People v2 Template.md"
+    },
+    {
+      "id": "goal-plan",
+      "category": "Projects & Goals",
+      "title": "Goal Setting",
+      "description": "Goals across life areas and quarterly checkpoints",
+      "path": "Projects & Goals/Goal Setting Template.md"
+    },
+    {
+      "id": "project",
+      "category": "Projects & Goals",
+      "title": "Project",
+      "description": "Objectives, milestones, tasks, and progress",
+      "path": "Projects & Goals/Project Template.md"
+    },
+    {
+      "id": "meeting",
+      "category": "Projects & Goals",
+      "title": "Meeting Notes",
+      "description": "Agenda, discussion, and action items",
+      "path": "Projects & Goals/Meeting Notes Template.md"
+    },
+    {
+      "id": "decision",
+      "category": "Projects & Goals",
+      "title": "Decision Log",
+      "description": "Options, reasoning, consequences, and follow-up",
+      "path": "Projects & Goals/Decision Log Template.md"
+    },
+    {
+      "id": "retrospective",
+      "category": "Projects & Goals",
+      "title": "Project Retrospective",
+      "description": "Outcomes, lessons, and improvements for next time",
+      "path": "Projects & Goals/Project Retrospective Template.md"
+    },
+    {
+      "id": "project-dashboard",
+      "category": "Projects & Goals",
+      "title": "Project Dashboard",
+      "description": "Project links, next actions, and review reminders",
+      "path": "Projects & Goals/Project Dashboard Template.md"
+    },
+    {
+      "id": "habit-tracker",
+      "category": "Habits",
+      "title": "Habit Tracker",
+      "description": "A manual monthly grid with daily marks",
+      "path": "Habits/Habit Tracker Template.md"
+    },
+    {
+      "id": "job-applications-dashboard",
+      "category": "Career",
+      "title": "Job Applications Dashboard",
+      "description": "A manual overview of your job search",
+      "path": "Career/Job Applications List Template.md"
+    },
+    {
+      "id": "job-application",
+      "category": "Career",
+      "title": "Job Application",
+      "description": "One application, with contacts, timeline, and interview preparation",
+      "path": "Career/Job Application Tracker Template.md"
+    },
+    {
+      "id": "trip",
+      "category": "Travel",
+      "title": "Trip Planner",
+      "description": "Itinerary, budget, transport, and packing",
+      "path": "Travel/Trip Planner Template.md"
+    },
+    {
+      "id": "travel-journal",
+      "category": "Travel",
+      "title": "Travel Journal",
+      "description": "Daily memories, expenses, and reflections",
+      "path": "Travel/Travel Journal Template.md"
+    },
+    {
+      "id": "recipe",
+      "category": "Food",
+      "title": "Recipe",
+      "description": "Ingredients, cooking instructions, and notes",
+      "path": "Food/Recipe Template.md"
+    },
+    {
+      "id": "meal-plan",
+      "category": "Food",
+      "title": "Meal Prep Plan",
+      "description": "Weekly meals, groceries, and preparation",
+      "path": "Food/Meal Prep Plan Template.md"
+    },
+    {
+      "id": "grocery-list",
+      "category": "Food",
+      "title": "Grocery List",
+      "description": "Categorized shopping checklist and budget",
+      "path": "Food/Grocery List Template.md"
+    },
+    {
+      "id": "media",
+      "category": "Media",
+      "title": "Movie / TV Log",
+      "description": "One movie or series, with a review and viewing log",
+      "path": "Media/Movie TV Log Template.md"
+    },
+    {
+      "id": "lecture",
+      "category": "Study",
+      "title": "Lecture Notes",
+      "description": "Key points, detailed notes, questions, and homework",
+      "path": "Study - University - School/Lecture Notes Template.md"
+    },
+    {
+      "id": "study-schedule",
+      "category": "Study",
+      "title": "Study Schedule",
+      "description": "Weekly timetable and assignment planning",
+      "path": "Study - University - School/Study Schedule Template.md"
+    },
+    {
+      "id": "subject",
+      "category": "Study",
+      "title": "University Subject",
+      "description": "Course information, assignments, dates, and lecture links",
+      "path": "Study - University - School/University Subject Template.md"
+    }
+  ]
+}

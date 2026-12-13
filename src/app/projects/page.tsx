@@ -4,13 +4,14 @@ import ProjectShowcase from '@/components/media/ProjectShowcase'
 import { createPageMetadata } from '@/lib/metadata'
 import { homepageProjects } from '@/lib/homepage-projects'
 import { getProjectBySlug } from '@/lib/projects'
+import { obsidianPath, obsidianTitle } from '@/lib/obsidian-catalog'
 
 export const metadata = createPageMetadata({
   path: '/projects',
-  title: 'Projects by Adam Ahsan — Layla AI & Qeemat',
+  title: 'Projects by Adam Ahsan',
   absoluteTitle: true,
   description:
-    'Selected work by Adam Ahsan: Layla AI inside the FACES app, Qeemat, and other projects and experiments.',
+    'Explore Layla AI, Qeemat, and a collection of free Obsidian templates and workflows by Adam Ahsan.',
 })
 
 export default function Projects() {
@@ -36,6 +37,12 @@ export default function Projects() {
           </Link>
         )
       })}
+      <section className="studio-next" aria-label="Open source resources">
+        <Link href={obsidianPath}>
+          <h2>{obsidianTitle}<Image src="/icons/arrow-up-right.svg" alt="" width={48} height={48} /></h2>
+          <span className="studio-label">Browse Markdown templates and workflows</span>
+        </Link>
+      </section>
     </>
   )
 }
