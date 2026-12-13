@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { posts } from '@/lib/posts'
 import { projects } from '@/lib/projects'
+import { obsidianPath } from '@/lib/obsidian-catalog'
 import { SITE_URL } from '@/lib/site'
 import { trips } from '@/lib/travel'
 
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/contact` },
     { url: `${SITE_URL}/projects` },
     ...projects.map((project) => ({ url: `${SITE_URL}/projects/${project.slug}` })),
+    { url: `${SITE_URL}${obsidianPath}` },
     { url: `${SITE_URL}/writing` },
     { url: `${SITE_URL}/travel` },
     ...trips.map((trip) => ({

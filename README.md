@@ -44,6 +44,19 @@ http://localhost:3000
 
 Node.js 22.18 or newer is required (the test suite runs TypeScript library modules directly).
 
+## Obsidian template catalog
+
+The catalog lives at `/projects/obsidian-templates`. Its HTML page and `/projects/obsidian-templates/catalog.json` use a shared snapshot; the normal build adds the page to the Markdown export and site discovery index. Previews, examples, and the ZIP point to the same source revision.
+
+To refresh the snapshot, update a local checkout of the [template repository](https://github.com/AdamJeddy/Bunch-of-Obsidian-Templates), then run:
+
+```sh
+node scripts/sync-obsidian-catalog.mjs ../Bunch-of-Obsidian-Templates origin/main
+npm run build
+```
+
+Commit the updated `src/lib/obsidian-templates.json` after reviewing the change. The portfolio build uses the committed snapshot and does not fetch template data from GitHub.
+
 ## Deployment
 This repository exports static files to `out/` for Cloudflare Pages. The build
 also generates Markdown assets, the `llms.txt` / `llms-full.txt` agent indexes, a
