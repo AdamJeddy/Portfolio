@@ -175,3 +175,14 @@ export const laylaReportedImpact = [
     description: 'more products explored',
   },
 ] as const
+
+export const laylaRetailWorldHonors = {
+  appliedAi: {
+    label: 'Applied AI in Retail Operations',
+    href: 'https://fastcompanyme.com/applied-ai-in-retail-operations-pioneering-generative-ai-conversational-beauty-commerce-and-operational-intelligence/',
+  },
+  pilotToScale: {
+    label: 'Pilot-to-Scale Retail Innovation Case',
+    href: 'https://fastcompanyme.com/pilot-to-scale-retail-innovation-case-scaling-conversational-ai-omnichannel-deployment-and-regional-innovation/',
+  },
+} as const

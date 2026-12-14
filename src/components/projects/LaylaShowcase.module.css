@@ -299,6 +299,10 @@
 .outcomeCopy dd { max-width: 14ch; margin-top: 10px; font-size: 15px; line-height: 1.35; }
 .outcomeLink { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(100%, 420px); min-height: 52px; margin-top: 40px; padding: 14px 0; border-top: 1px solid #003b3266; border-bottom: 1px solid #003b3266; }
 
+.recognition { max-width: 55ch; margin-top: 32px; }
+.recognition p { margin-top: 8px; font-size: 16px; line-height: 1.55; }
+.recognition a { text-decoration: underline; text-underline-offset: .2em; }
+
 .role { display: grid; grid-template-columns: minmax(0, .8fr) minmax(280px, 1.2fr); gap: clamp(32px, 9vw, 180px); padding: 88px var(--gutter); background: var(--paper); }
 .role h2 { max-width: 10ch; margin-top: 20px; font-size: clamp(48px, 6.6vw, 110px); line-height: .9; }
 .roleCopy > p { max-width: 25ch; font-size: clamp(24px, 2.8vw, 42px); font-weight: 600; letter-spacing: -.04em; line-height: 1.13; }
