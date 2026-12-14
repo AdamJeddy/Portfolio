@@ -5,6 +5,7 @@ import {
   laylaEditorialHero,
   laylaProductFlow,
   laylaReportedImpact,
+  laylaRetailWorldHonors,
 } from '@/lib/layla-showcase'
 import LaylaExperience from './LaylaExperience'
 import styles from './LaylaShowcase.module.css'
@@ -131,6 +132,15 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
               Read the official launch story <ExternalArrow />
             </a>
           )}
+          <div className={styles.recognition}>
+            <h3 className={styles.eyebrow}>Industry recognition</h3>
+            <p>
+              FACES / Chalhoub Group was named a 2026 Retail World Awards honoree for Layla AI in{' '}
+              <a href={laylaRetailWorldHonors.appliedAi.href}>{laylaRetailWorldHonors.appliedAi.label}</a>
+              {' '}and{' '}
+              <a href={laylaRetailWorldHonors.pilotToScale.href}>{laylaRetailWorldHonors.pilotToScale.label}</a>.
+            </p>
+          </div>
         </div>
       </section>
 
