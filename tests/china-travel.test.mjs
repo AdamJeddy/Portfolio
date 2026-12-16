@@ -256,6 +256,14 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-hero h1::before\s*\{\s*content: none;/)
   assert.match(css, /\.cn-hero-word,\s*\.cn-hero-dot\s*\{\s*animation: none;/)
 
+  // Phones show the whole 16:9 hero frame: the media gets its own row between
+  // the trip stamp and the title instead of being cropped behind the copy.
+  const mobileCss = css.slice(css.indexOf('@media (max-width: 640px)'))
+  assert.match(mobileCss, /\.cn-hero-copy\s*\{\s*display: contents;/)
+  assert.match(mobileCss, /\.cn-hero-media\s*\{[^}]*order: 2;[^}]*aspect-ratio: 16 \/ 9;/)
+  assert.match(mobileCss, /\.cn-hero-media\s*\{[^}]*aspect-ratio: 16 \/ 9;/)
+  assert.match(mobileCss, /\.cn-hero-main\s*\{[^}]*order: 3;/)
+
   // The hero clip plays once and settles into a still instead of looping.
   assert.match(hero, /cn-hero-video/)
   assert.match(hero, /cn-hero-still/)

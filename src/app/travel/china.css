@@ -1150,14 +1150,47 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 @media (max-width: 640px) {
+  /* Phones show the hero frame whole: the 16:9 media gets its own row
+     between the trip stamp and the title, so none of the aquarium is
+     cropped off the sides. */
   .cn-hero {
-    min-height: clamp(560px, 82vh, 760px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .cn-hero-copy {
+    display: contents;
   }
 
   .cn-hero-top {
+    order: 1;
     flex-wrap: wrap;
     row-gap: 10px;
     align-items: flex-start;
+    padding: clamp(22px, 5vw, 28px) var(--studio-gutter) 0;
+  }
+
+  .cn-hero-media {
+    order: 2;
+    aspect-ratio: 16 / 9;
+    margin-top: clamp(18px, 4.5vw, 24px);
+  }
+
+  .cn-hero-media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 18, 13, 0.35) 0%,
+      rgba(22, 18, 13, 0) 24%,
+      rgba(22, 18, 13, 0) 76%,
+      rgba(22, 18, 13, 0.42) 100%
+    );
+  }
+
+  .cn-hero-main {
+    order: 3;
+    margin-top: 0;
+    padding: clamp(18px, 5vw, 24px) var(--studio-gutter) clamp(28px, 6vw, 36px);
   }
 
   .cn-stamp {
