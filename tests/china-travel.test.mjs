@@ -239,6 +239,9 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /id="places"/)
   assert.equal([...component.matchAll(/id="places"/g)].length, 1, 'one places section')
   assert.doesNotMatch(component, /Arrived|First stop|Last stop|cn-leg-list|04 \/ The places|The route/)
+  assert.doesNotMatch(component, /0[4-9] \/ The/, 'the page ends at section 03')
+  assert.ok(component.indexOf('01 / The places') < component.indexOf('02 / The days'), 'places come before days')
+  assert.ok(component.indexOf('02 / The days') < component.indexOf('03 / The table'), 'days come before the table')
   for (const leg of chinaTrip.legs ?? []) {
     assert.deepEqual(Object.keys(leg).sort(), ['city', 'id', 'localName'], 'legs no longer carry transport notes')
   }
@@ -280,6 +283,8 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-place-grid/)
   assert.match(css, /\.cn-day/)
   assert.match(css, /\.cn-food-grid/)
+  assert.doesNotMatch(component, /cn-numbers|#numbers|The trip, in numbers/)
+  assert.doesNotMatch(css, /cn-number|#numbers/)
   assert.match(css, /prefers-reduced-motion/)
   assert.match(css, /body:has\(\.studio-page\.travel-page--china\) \.mobile-container \.mobile-menu-index/)
 })

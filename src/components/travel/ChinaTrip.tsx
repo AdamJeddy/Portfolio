@@ -77,15 +77,6 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
     ...(trip.photoCount ? [`${trip.photoCount.toLocaleString('en-US')} files`] : []),
   ]
 
-  const facts = [
-    { value: String(stats.days), label: 'days' },
-    { value: String(nights), label: 'nights' },
-    { value: String(legs.length), label: 'cities' },
-    { value: String(stats.places), label: 'places logged' },
-    ...(trip.railKm ? [{ value: trip.railKm.toLocaleString('en-US'), label: 'km by high-speed rail' }] : []),
-    ...(trip.photoCount ? [{ value: trip.photoCount.toLocaleString('en-US'), label: 'photographs and videos' }] : []),
-  ]
-
   return (
     <div className="studio-page travel-page travel-page--china china-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
@@ -291,29 +282,6 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
             </div>
           </section>
         )}
-
-        <section className="cn-numbers" id="numbers" aria-labelledby="numbers-title">
-          <div className="cn-numbers-head">
-            <div>
-              <p className="studio-label">04 / The numbers</p>
-              <h2 id="numbers-title">The trip, in numbers.</h2>
-              <p className="cn-numbers-lede">
-                A long way south and back: {legs.length} cities, {nights} nights, and one camera roll.
-              </p>
-            </div>
-            <dl className="cn-number-ledger">
-              {facts.map((fact, index) => (
-                <div className="cn-number-row" key={fact.label}>
-                  <dt>
-                    <span className="cn-number-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    {fact.label}
-                  </dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
 
         <nav className="cn-next" aria-label="Keep exploring">
           <div>
