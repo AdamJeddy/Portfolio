@@ -1,0 +1,232 @@
+import { access, readFile, readdir, stat } from 'node:fs/promises'
+import sharp from 'sharp'
+import { fileURLToPath } from 'node:url'
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { getSignalSweepPresentation } from '../src/lib/signal-sweep.ts'
+import { chinaMedia } from '../src/lib/travel/china-media.ts'
+
+const dataPath = new URL('../src/lib/travel/china.ts', import.meta.url)
+const mediaPath = new URL('../src/lib/travel/china-media.ts', import.meta.url)
+const componentPath = new URL('../src/components/travel/ChinaTrip.tsx', import.meta.url)
+const heroComponentPath = new URL('../src/components/travel/ChinaHeroMedia.tsx', import.meta.url)
+const cssPath = new URL('../src/app/travel/china.css', import.meta.url)
+const travelLayoutPath = new URL('../src/app/travel/layout.tsx', import.meta.url)
+const travelLibPath = new URL('../src/lib/travel.ts', import.meta.url)
+const mediaRegistryPath = new URL('../src/lib/travel/media.ts', import.meta.url)
+const tripPagePath = new URL('../src/app/travel/[slug]/page.tsx', import.meta.url)
+const publicRoot = new URL('../public/', import.meta.url)
+
+const exists = (url) => access(url).then(() => true).catch(() => false)
+
+test('china trip data is the November–December route through three cities', async () => {
+  const data = await readFile(dataPath, 'utf8')
+
+  assert.match(data, /slug: 'china'/)
+  assert.match(data, /country: 'China'/)
+  assert.match(data, /countryCode: 'CN'/)
+  assert.match(data, /layout: 'route'/)
+  assert.match(data, /2026-11-24/)
+  assert.match(data, /2026-12-05/)
+  assert.match(data, /photoCount: 2014/)
+  assert.match(data, /Dubai → Shanghai → Guangzhou → Shenzhen → Dubai/)
+  assert.match(data, /id: 'shanghai'/)
+  assert.match(data, /id: 'guangzhou'/)
+  assert.match(data, /id: 'shenzhen'/)
+  assert.match(data, /上海/)
+  assert.match(data, /广州/)
+  assert.match(data, /深圳/)
+
+  // Every place sits in the right part of the country.
+  const blocks = [...data.matchAll(/id: '([a-z0-9-]+)',\s*\n\s*name: '([^']+)',\s*\n\s*area: '(shanghai|guangzhou|shenzhen)',\s*\n\s*coordinates: \[\s*([\d.]+),\s*([\d.]+)\s*\]/g)]
+  assert.ok(blocks.length >= 20, `expected at least 20 places, got ${blocks.length}`)
+  const bounds = {
+    shanghai: { lon: [120.9, 122.1], lat: [30.6, 31.9] },
+    guangzhou: { lon: [112.8, 114.1], lat: [22.5, 24.0] },
+    shenzhen: { lon: [113.5, 114.5], lat: [22.3, 22.9] },
+  }
+  for (const [, id, name, area, lon, lat] of blocks) {
+    const range = bounds[area]
+    assert.ok(range, `unknown area for ${id}`)
+    assert.ok(Number(lon) >= range.lon[0] && Number(lon) <= range.lon[1], `${name} longitude out of range: ${lon}`)
+    assert.ok(Number(lat) >= range.lat[0] && Number(lat) <= range.lat[1], `${name} latitude out of range: ${lat}`)
+  }
+
+  // The day and city copy attributes the photographs and the corrected clock.
+  assert.match(data, /corrected timestamps/)
+  assert.match(data, /Photographs by Adam Ahsan/)
+  assert.match(data, /id: 'the-bund'/)
+  assert.match(data, /id: 'yu-garden'/)
+  assert.match(data, /id: 'dafo-temple'/)
+  assert.match(data, /id: 'mocape'/)
+  assert.match(data, /id: 'guangzhou-south'/)
+  assert.doesNotMatch(data, /&apos;/)
+})
+
+test('china media maps twelve days, city photographs and places to real files', async () => {
+  const media = await readFile(mediaPath, 'utf8')
+  const data = await readFile(dataPath, 'utf8')
+
+  assert.equal([...media.matchAll(/"id": "day-\d+"/g)].length, 12, 'twelve day cards')
+  assert.match(media, /"hero": \{/)
+  assert.match(media, /"caption": "The aquarium at the Shanghai Greenhouse Garden"/)
+  assert.match(media, /"heroEnd": \{/)
+  assert.match(media, /"card": \{/)
+  assert.match(media, /"heroVideo": \{/)
+  assert.match(media, /"src": "\/video\/travel\/china-hero\.mp4"/)
+  assert.match(media, /"width": 1920/)
+  assert.match(media, /"leg": "shanghai"/)
+  assert.match(media, /"leg": "guangzhou"/)
+  assert.match(media, /"leg": "shenzhen"/)
+  assert.match(media, /"cityPhotos": \{/)
+  assert.match(media, /"food": \{/)
+  assert.match(media, /"preview": \[/)
+  assert.match(media, /"caption": "Gate 303, just after midnight"/)
+  assert.match(media, /"label": "Dafo Temple"/)
+
+  const sources = [...media.matchAll(/"src": "(\/images\/travel\/china\/[a-z0-9-]+)"/g)].map((match) => match[1])
+  assert.ok(sources.length >= 45, `expected at least 45 photo references, got ${sources.length}`)
+  for (const source of new Set(sources)) {
+    const wide = await exists(new URL(`.${source}-480.webp`, publicRoot))
+    const regular = await exists(new URL(`.${source}-360.webp`, publicRoot))
+    assert.ok(wide || regular, `missing generated photo variants for ${source}`)
+  }
+  // Every photo resolves to the variant set its placement uses: day cards,
+  // food, places and the gallery strip use 360/720; the hero, card and city
+  // bands are full-width and use the 480/960/1600 set.
+  const defaultPhotos = [
+    ...chinaMedia.days.flatMap((day) => day.photos),
+    ...(chinaMedia.food?.photos ?? []),
+    ...Object.values(chinaMedia.placePhotos),
+    ...(chinaMedia.preview?.map((item) => item.photo) ?? []),
+  ]
+  const widePhotos = [
+    chinaMedia.hero,
+    ...(chinaMedia.heroEnd ? [chinaMedia.heroEnd] : []),
+    ...(chinaMedia.card ? [chinaMedia.card] : []),
+    ...Object.values(chinaMedia.cityPhotos ?? {}),
+  ]
+  for (const photo of defaultPhotos) {
+    assert.ok(photo.alt && photo.caption, `photo ${photo.src} is missing alt/caption`)
+    for (const width of [360, 720]) {
+      assert.ok(
+        await exists(new URL(`.${photo.src}-${width}.webp`, publicRoot)),
+        `missing ${width}w variant for ${photo.src}`,
+      )
+    }
+  }
+  for (const photo of widePhotos) {
+    assert.ok(photo.alt && photo.caption, `photo ${photo.src} is missing alt/caption`)
+    for (const width of [480, 960, 1600]) {
+      assert.ok(
+        await exists(new URL(`.${photo.src}-${width}.webp`, publicRoot)),
+        `missing ${width}w variant for ${photo.src}`,
+      )
+    }
+  }
+
+  // The hero clip plays once and settles on the still.
+  const videoUrl = new URL('../public/video/travel/china-hero.mp4', import.meta.url)
+  assert.ok(await exists(videoUrl), 'missing hero video asset')
+  const video = await stat(videoUrl)
+  assert.ok(video.size > 1_000_000, `hero video unexpectedly small: ${video.size} bytes`)
+  assert.ok(video.size < 6_500_000, `hero video too heavy for a header: ${video.size} bytes`)
+
+  // Place keys correspond to real places, and every chapter place has one.
+  const dataIds = new Set([...data.matchAll(/id: '([a-z0-9-]+)'/g)].map((match) => match[1]))
+  const placeBlock = media.match(/"placePhotos": \{([\s\S]*?)\n  \}/)?.[1] ?? ''
+  const placeIds = [...placeBlock.matchAll(/^\s{4}"([a-z0-9-]+)":/gm)].map((match) => match[1])
+  assert.equal(placeIds.length, 22, 'twenty-two place photographs')
+  for (const placeId of placeIds) {
+    assert.ok(dataIds.has(placeId), `unknown place id in media map: ${placeId}`)
+  }
+
+  // Every day has photos and one of the three legs.
+  for (const match of media.matchAll(/"id": "day-\d+"[\s\S]*?"photos": \[([\s\S]*?)\]/g)) {
+    assert.match(match[1], /\/images\/travel\/china\//, 'day has no photos')
+  }
+})
+
+test('china photos ship without camera, location or colour metadata', async () => {
+  const directory = new URL('../public/images/travel/china/', import.meta.url)
+  const files = (await readdir(directory)).filter((file) => file.endsWith('.webp'))
+  assert.ok(files.length >= 90, `expected at least 90 generated photos, got ${files.length}`)
+  for (const file of files) {
+    const metadata = await sharp(fileURLToPath(new URL(file, directory))).metadata()
+    assert.equal(metadata.exif, undefined, `${file} carries EXIF`)
+    assert.equal(metadata.icc, undefined, `${file} carries an ICC profile`)
+    assert.equal(metadata.xmp, undefined, `${file} carries XMP`)
+    assert.equal(metadata.iptc, undefined, `${file} carries IPTC`)
+  }
+})
+
+test('the china route layout is wired into the trip route, media registry and sitemap data', async () => {
+  const [component, hero, page, travel, registry, layout, css, index, home] = await Promise.all([
+    readFile(componentPath, 'utf8'),
+    readFile(heroComponentPath, 'utf8'),
+    readFile(tripPagePath, 'utf8'),
+    readFile(travelLibPath, 'utf8'),
+    readFile(mediaRegistryPath, 'utf8'),
+    readFile(travelLayoutPath, 'utf8'),
+    readFile(cssPath, 'utf8'),
+    readFile(new URL('../src/app/travel/page.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/app/page.tsx', import.meta.url), 'utf8'),
+  ])
+
+  assert.match(component, /cn-hero/)
+  assert.match(component, /ChinaHeroMedia/)
+  assert.match(component, /media\.heroEnd/)
+  assert.match(component, /cn-leg-list/)
+  assert.match(component, /media\.cityPhotos/)
+  assert.match(component, /media\.food/)
+  assert.match(component, /googleMapsPlaceUrl\(place, trip\)/)
+  assert.match(component, /trip\.photoCount/)
+  assert.match(component, /trip\.railKm/)
+
+  // The hero clip plays once and settles into a still instead of looping.
+  assert.match(hero, /cn-hero-video/)
+  assert.match(hero, /cn-hero-still/)
+  assert.match(hero, /onEnded/)
+  assert.match(hero, /is-ended/)
+  assert.match(hero, /endPhoto/)
+  assert.doesNotMatch(hero, /\bloop\b/)
+  assert.match(hero, /use client/)
+
+  assert.match(page, /ChinaTrip/)
+  assert.match(page, /trip\.layout === 'route'/)
+  assert.match(travel, /chinaTrip/)
+  assert.match(travel, /trips: Trip\[\] = \[almatyTrip, newYorkTrip, chinaTrip\]/)
+  assert.match(registry, /chinaMedia/)
+  assert.match(layout, /china\.css/)
+  // Both trip cards prefer the dedicated 4:3 thumbnail when a trip provides one.
+  assert.match(index, /media\?\.card \?\? media\?\.hero/)
+  assert.match(home, /media\?\.card \?\? media\?\.hero/)
+
+  assert.match(css, /\.travel-page--china/)
+  assert.match(css, /\.cn-hero/)
+  assert.match(css, /\.cn-hero-video/)
+  assert.match(css, /\.cn-leg/)
+  assert.match(css, /\.cn-day/)
+  assert.match(css, /\.cn-food-grid/)
+  assert.match(css, /\.cn-number-ledger/)
+  assert.match(css, /prefers-reduced-motion/)
+  assert.match(css, /body:has\(\.studio-page\.travel-page--china\) \.mobile-container \.mobile-menu-index/)
+})
+
+test('china page metadata and link-out assumptions hold', async () => {
+  const [data, page, index] = await Promise.all([
+    readFile(dataPath, 'utf8'),
+    readFile(tripPagePath, 'utf8'),
+    readFile(new URL('../src/app/travel/page.tsx', import.meta.url), 'utf8'),
+  ])
+  assert.match(data, /flag: '\/icons\/flags\/china\.svg'/)
+  assert.ok(await exists(new URL('../public/icons/flags/china.svg', import.meta.url)), 'missing China flag asset')
+  assert.match(index, /Shanghai, Guangzhou and Shenzhen/)
+  assert.match(page, /generateStaticParams/)
+  assert.match(page, /generateMetadata/)
+  assert.match(page, /createTravelGraph/)
+
+  const presentation = getSignalSweepPresentation('/travel/china')
+  assert.equal(presentation.label, 'China')
+  assert.equal(presentation.theme.background, '#b7341f')
+})
