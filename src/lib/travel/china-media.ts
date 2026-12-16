@@ -42,7 +42,7 @@ export const chinaMedia: TripMedia = {
       "title": "Dubai, Doha, Shanghai.",
       "summary": "An airport breakfast, a Doha layover with the Lamp Bear, and the lights of Shanghai coming up under the wing after dark.",
       "leg": "shanghai",
-      "note": "Qatar Airways via Doha, landing at Pudong a little after nine. The first Chinese characters I read were a warning not to lie down on the escalator.",
+      "note": "Qatar Airways via Doha, landing at Pudong a little after nine.",
       "photos": [
         {
           "src": "/images/travel/china/d01-doha",
@@ -69,6 +69,7 @@ export const chinaMedia: TripMedia = {
       "title": "A whole block painted red.",
       "summary": "The Roof's red courtyards, 1,000 Trees on Suzhou Creek, hand-pulled noodles, an exhibition about Ronaldo, and Nanjing Road after dark.",
       "leg": "shanghai",
+      "note": "The Roof is Jean Nouvel’s block in Xintiandi: red-painted inner streets, 2,500 planters and glass-roofed alleys. Then 1,000 Trees on Suzhou Creek, with a tree on every column top.",
       "photos": [
         {
           "src": "/images/travel/china/d02-roof",
@@ -103,6 +104,7 @@ export const chinaMedia: TripMedia = {
       "title": "Glasshouses and the French Concession.",
       "summary": "Baobabs and rainforest under glass in the Expo Culture Park, then Wukang Mansion, a cat café and the flagships of Huaihai Road.",
       "leg": "shanghai",
+      "note": "Three glasshouses in the Expo Culture Park: a baobab desert, a rainforest, and a visitor centre ceiling made of thousands of stainless-steel discs.",
       "photos": [
         {
           "src": "/images/travel/china/d03-greenhouse",
@@ -137,6 +139,7 @@ export const chinaMedia: TripMedia = {
       "title": "Yu Garden, then the Bund.",
       "summary": "The old city's archway, incense at the City God Temple, the Yu Garden bazaar until its pavilions switch on, and the Pudong skyline from the river.",
       "leg": "shanghai",
+      "note": "Yu Garden is the Ming garden of rockeries, pavilions and ponds, and the bazaar crowds its gates. At the Bund: colonial-era facades behind, Pudong’s lit towers across the water.",
       "photos": [
         {
           "src": "/images/travel/china/d04-yuyuan",
@@ -171,6 +174,7 @@ export const chinaMedia: TripMedia = {
       "title": "A wet market and camera counters.",
       "summary": "Errands around the neighbourhood: a wet market, phone and sneaker shops, an afternoon in the camera market, and skewers for dinner.",
       "leg": "shanghai",
+      "note": "Fish and crabs on ice at the wet market; a camera shop with bodies and lenses under glass; then grilled skewers, fried rice and soup to finish.",
       "photos": [
         {
           "src": "/images/travel/china/d05-market",
@@ -205,6 +209,7 @@ export const chinaMedia: TripMedia = {
       "title": "South by rail.",
       "summary": "Hongqiao's vaulted hall, the platform, and most of a day watching the country slide past; then Guangzhou at dusk, a metro ride, beef noodles and a hotel by Beijing Road.",
       "leg": "guangzhou",
+      "note": "The train leaves from Hongqiao’s ribbed concrete roof: roughly seven hours of flat country south to Guangzhou, then a metro ride and a first bowl of beef noodles at a red-and-gold shopfront.",
       "photos": [
         {
           "src": "/images/travel/china/d06-hongqiao",
@@ -274,6 +279,7 @@ export const chinaMedia: TripMedia = {
       "title": "Outlets, then the river.",
       "summary": "A damp morning at the outlet mall in Haizhu, then across town for the Pearl River at dusk: a golden-lit facade, the promenade, and the Zhujiang New Town skyline after dark.",
       "leg": "guangzhou",
+      "note": "The outlet mall in Haizhu swallowed a damp morning; after dark, Zhujiang New Town from the opposite bank — IFC, the CTF tower and a lit bridge.",
       "photos": [
         {
           "src": "/images/travel/china/d08-deck",
@@ -308,6 +314,7 @@ export const chinaMedia: TripMedia = {
       "title": "Old lanes and yellow roofs.",
       "summary": "Toy shops and a lantern-hung food street around Beijing Road, the banyans of Yanyun West, and the incense courtyard of Dafo Temple; bags packed by the door.",
       "leg": "guangzhou",
+      "note": "Dafo Temple is a working temple of yellow glazed roofs and thick incense, wedged behind the shops of Huifu Road. Yanyun West is a stone arch under banyans, old shophouses in the middle of the shopping district.",
       "photos": [
         {
           "src": "/images/travel/china/d09-lanterns",
@@ -342,6 +349,7 @@ export const chinaMedia: TripMedia = {
       "title": "Guangzhou to Shenzhen.",
       "summary": "Guangzhou South's lattice glass hall, the noon train, then Shenzhen: the mirrored Cloud at the Museum of Contemporary Art and Urban Planning (MoCAUP), a walk down Shennan Boulevard, and barbecue under the neon.",
       "leg": "shenzhen",
+      "note": "Guangzhou South’s pointed-arch lattice is the last Guangzhou building of the trip; half an hour on the train, then the Cloud under the glass diagrid at the museum, and Shennan Boulevard under the banyans.",
       "photos": [
         {
           "src": "/images/travel/china/d10-south",
@@ -376,6 +384,7 @@ export const chinaMedia: TripMedia = {
       "title": "A wet market, Friday prayers, and MixC.",
       "summary": "Dragon fruit at the neighbourhood market, jummah at the Shenzhen Mosque, the last afternoon at MixC, and the drive to Bao'an after dark.",
       "leg": "shenzhen",
+      "note": "The mosque on Meilin Road: a white star-patterned facade, a green dome and a needle minaret, busy for Friday prayers. Then MixC, decorated for Christmas in thirty-degree heat.",
       "photos": [
         {
           "src": "/images/travel/china/d11-market",

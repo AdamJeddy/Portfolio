@@ -26,8 +26,7 @@ export const chinaTrip: Trip = {
   photoCount: 2014,
   railKm: 1890,
   intro: [
-    'A one-way trip from Shanghai’s old city to Shenzhen’s harbour, with the high-speed line stitching the three cities together. Shanghai first: the Bund at night, the pavilions of Yu Garden, plane-tree streets and glasshouses, and long walks between camera shops and malls. Then south to Guangzhou for the wholesale floors of Zhanxi, banyan-shaded lanes and yellow temple roofs, and the Pearl River skyline after dark.',
-    'And last, Shenzhen — the Cloud at the Museum of Contemporary Art and Urban Planning, a Friday at the mosque, a mall in Christmas lights, and the midnight run to the airport. Between the trains there were wet markets and malls, long lunches and late-night skewers, and a great deal of walking.',
+    'A one-way trip from Shanghai’s old city to Shenzhen’s harbour, with the high-speed line between: the Bund and Yu Garden, glasshouses and plane-tree streets, Zhanxi’s wholesale floors and Dafo’s yellow roofs, the Cloud at the Museum of Contemporary Art and Urban Planning, and a mall in Christmas lights.',
     'I brought home 2,014 files on two cameras and a phone; these are the frames that survived the cut.',
   ],
   publishedAt: '2026-12-13',

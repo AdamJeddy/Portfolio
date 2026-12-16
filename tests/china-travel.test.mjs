@@ -55,6 +55,13 @@ test('china trip data is the November–December route through three cities', as
   assert.equal(chinaTrip.dates.label, '23 November – 5 December 2026')
   assert.equal(chinaTrip.routeLabel, 'Shanghai → Guangzhou → Shenzhen')
 
+  // The intro is a short, high-level summary without day counts.
+  const intro = chinaTrip.intro.join(' ')
+  assert.equal(chinaTrip.intro.length, 2, 'intro is two short paragraphs')
+  assert.ok(intro.split(/\s+/).length <= 90, `intro should stay short, got ${intro.split(/\s+/).length} words`)
+  assert.doesNotMatch(intro, /\b(?:days?|nights?)\b/i)
+  assert.doesNotMatch(data, /escalator/i)
+
   // Every place sits in the right part of the country.
   const blocks = [...data.matchAll(/id: '([a-z0-9-]+)',\s*\n\s*name: '([^']+)',\s*\n\s*area: '(shanghai|guangzhou|shenzhen)',\s*\n\s*coordinates: \[\s*([\d.]+),\s*([\d.]+)\s*\]/g)]
   assert.ok(blocks.length >= 20, `expected at least 20 places, got ${blocks.length}`)
@@ -170,6 +177,7 @@ test('china media maps twelve days, city photographs and places to real files', 
   assert.equal(emptyDays.length, 1, 'expected one text-only closing day')
   assert.equal(emptyDays[0].id, 'day-05', 'the closing day is the travel-home day')
   for (const day of chinaMedia.days) {
+    assert.ok(day.note && day.note.length > 30, `${day.id} is missing its day note`)
     if (day.id === 'day-05') continue
     assert.ok(day.photos.length > 0, `${day.id} has no photos`)
   }
