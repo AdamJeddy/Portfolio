@@ -210,8 +210,8 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
         <section className="cn-days" id="days" aria-labelledby="days-title">
           <SectionHead
             label="02 / The days"
-            title="Twelve days, in order."
-            note="Arrival on 24 November, the flight home on 5 December. Notes and places from the camera roll, day by day."
+            title="The days, in order."
+            note="From the first airport breakfast to the red-eye home: notes and places from the camera roll, day by day."
             id="days-title"
           />
 
@@ -231,14 +231,16 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
                       <p>{day.summary}</p>
                     </div>
 
-                    <div className={`cn-day-photos cn-day-photos--${day.photos.length}`}>
-                      {day.photos.map((photo) => (
-                        <figure className="cn-day-photo" key={photo.src}>
-                          <TravelImage photo={photo} sizes="(max-width: 1000px) 90vw, 30vw" />
-                          <figcaption>{photo.caption}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
+                    {day.photos.length > 0 && (
+                      <div className={`cn-day-photos cn-day-photos--${day.photos.length}`}>
+                        {day.photos.map((photo) => (
+                          <figure className="cn-day-photo" key={photo.src}>
+                            <TravelImage photo={photo} sizes="(max-width: 1000px) 90vw, 30vw" />
+                            <figcaption>{photo.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
 
                     {day.note && <p className="cn-day-note">{day.note}</p>}
                   </div>
@@ -270,7 +272,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
         <section className="cn-places" id="places" aria-labelledby="places-title">
           <SectionHead
             label="04 / The places"
-            title="Where the twelve days went."
+            title="Where the days went."
             note={`${stats.places} places, grouped by city: the streets, gardens, towers and halls the days were built around.`}
             id="places-title"
           />

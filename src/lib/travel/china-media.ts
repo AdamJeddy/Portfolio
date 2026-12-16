@@ -37,8 +37,8 @@ export const chinaMedia: TripMedia = {
   "days": [
     {
       "id": "day-24",
-      "label": "Tue 24 Nov",
-      "date": "2026-11-24",
+      "label": "Mon 23 – Tue 24 Nov",
+      "date": "2026-11-23",
       "title": "Dubai, Doha, Shanghai.",
       "summary": "An airport breakfast, a Doha layover with the Lamp Bear, and the lights of Shanghai coming up under the wing after dark.",
       "leg": "shanghai",
@@ -69,7 +69,6 @@ export const chinaMedia: TripMedia = {
       "title": "A whole block painted red.",
       "summary": "The Roof's red courtyards, 1,000 Trees on Suzhou Creek, hand-pulled noodles, an exhibition about Ronaldo, and Nanjing Road after dark.",
       "leg": "shanghai",
-      "note": "A day with no plan past lunch that ended in a blind-box shop at eleven at night.",
       "photos": [
         {
           "src": "/images/travel/china/d02-roof",
@@ -341,7 +340,7 @@ export const chinaMedia: TripMedia = {
       "label": "Thu 3 Dec",
       "date": "2026-12-03",
       "title": "Guangzhou to Shenzhen.",
-      "summary": "Guangzhou South's lattice glass hall, the noon train, then Shenzhen: the mirrored Cloud at MoCAUP, a walk down Shennan Boulevard, and barbecue under the neon.",
+      "summary": "Guangzhou South's lattice glass hall, the noon train, then Shenzhen: the mirrored Cloud at the Museum of Contemporary Art and Urban Planning (MoCAUP), a walk down Shennan Boulevard, and barbecue under the neon.",
       "leg": "shenzhen",
       "photos": [
         {
@@ -354,8 +353,8 @@ export const chinaMedia: TripMedia = {
         },
         {
           "src": "/images/travel/china/d10-mocape",
-          "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of MoCAUP in Shenzhen.",
-          "caption": "Inside the Cloud, MoCAUP",
+          "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of the Museum of Contemporary Art and Urban Planning in Shenzhen.",
+          "caption": "Inside the Cloud, Museum of Contemporary Art and Urban Planning",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1oqU6ppiOiMAgBMB2JZQDM0B+Mfly5TtoyHdIOqQBP891sLD/YP2dyAP4ylIh013vW5D25XUwQiS2JnpM4Ll2x/OmEhqnNUpOhVnHlR7+O/k6yb140eYRWLUc1SdPxq2f7RhM/iv981JGA2b/2Dv7diZwqxvdqcAA="
@@ -408,20 +407,11 @@ export const chinaMedia: TripMedia = {
       "id": "day-05",
       "label": "Sat 5 Dec",
       "date": "2026-12-05",
-      "title": "Gate 303, just after midnight.",
-      "summary": "The last frame of the trip: Emirates boarding at gate 303, with the aircraft waiting beyond the glass.",
+      "title": "The long way home.",
+      "summary": "An Emirates red-eye out of Bao’an just after midnight, and Dubai by breakfast.",
       "leg": "shenzhen",
-      "note": "Landed in Dubai the same morning, twelve days, three cities and one very full camera roll later.",
-      "photos": [
-        {
-          "src": "/images/travel/china/d12-gate",
-          "alt": "The Emirates gate 303 boarding barriers at Shenzhen Bao'an airport just after midnight.",
-          "caption": "Gate 303, just after midnight",
-          "width": 3000,
-          "height": 4000,
-          "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBgCdASogACsAPu1srVGppaQipWzJMB2JYwDD6CbLW0NgrAo4Ed8qn+80aqooB9vcKpemU3+BMSocwAD8hoYwHVopBM140YpGdRhFOHUknwhtaB4aclUnb9zSRTUq+znbbaqTO7ej6BVjet/FYA8gJkiLN5VAWW97pZLNuqi24RXU4FK6ZP8geEROVqqMMSZY/0gOm+pYvPUduoNdtIfzMAA="
-        }
-      ]
+      "note": "Landed in Dubai the same morning, thirteen days, three cities and one very full camera roll later.",
+      "photos": []
     }
   ],
   "placePhotos": {
@@ -563,8 +553,8 @@ export const chinaMedia: TripMedia = {
     },
     "mocape": {
       "src": "/images/travel/china/d10-mocape",
-      "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of MoCAUP in Shenzhen.",
-      "caption": "Inside the Cloud, MoCAUP",
+      "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of the Museum of Contemporary Art and Urban Planning in Shenzhen.",
+      "caption": "Inside the Cloud, Museum of Contemporary Art and Urban Planning",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1oqU6ppiOiMAgBMB2JZQDM0B+Mfly5TtoyHdIOqQBP891sLD/YP2dyAP4ylIh013vW5D25XUwQiS2JnpM4Ll2x/OmEhqnNUpOhVnHlR7+O/k6yb140eYRWLUc1SdPxq2f7RhM/iv981JGA2b/2Dv7diZwqxvdqcAA="
@@ -734,13 +724,13 @@ export const chinaMedia: TripMedia = {
     {
       "photo": {
         "src": "/images/travel/china/d10-mocape",
-        "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of MoCAUP in Shenzhen.",
-        "caption": "Inside the Cloud, MoCAUP",
+        "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of the Museum of Contemporary Art and Urban Planning in Shenzhen.",
+        "caption": "Inside the Cloud, Museum of Contemporary Art and Urban Planning",
         "width": 4000,
         "height": 3000,
         "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1oqU6ppiOiMAgBMB2JZQDM0B+Mfly5TtoyHdIOqQBP891sLD/YP2dyAP4ylIh013vW5D25XUwQiS2JnpM4Ll2x/OmEhqnNUpOhVnHlR7+O/k6yb140eYRWLUc1SdPxq2f7RhM/iv981JGA2b/2Dv7diZwqxvdqcAA="
       },
-      "label": "MoCAUP, Shenzhen"
+      "label": "Museum of Contemporary Art and Urban Planning, Shenzhen"
     }
   ]
 }

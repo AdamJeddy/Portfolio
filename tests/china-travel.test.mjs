@@ -5,6 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { getSignalSweepPresentation } from '../src/lib/signal-sweep.ts'
 import { chinaMedia } from '../src/lib/travel/china-media.ts'
+import { chinaTrip } from '../src/lib/travel/china.ts'
 
 const dataPath = new URL('../src/lib/travel/china.ts', import.meta.url)
 const mediaPath = new URL('../src/lib/travel/china-media.ts', import.meta.url)
@@ -26,16 +27,33 @@ test('china trip data is the November–December route through three cities', as
   assert.match(data, /country: 'China'/)
   assert.match(data, /countryCode: 'CN'/)
   assert.match(data, /layout: 'route'/)
-  assert.match(data, /2026-11-24/)
+  assert.match(data, /2026-11-23/)
   assert.match(data, /2026-12-05/)
+  assert.match(data, /23 November – 5 December 2026/)
   assert.match(data, /photoCount: 2014/)
-  assert.match(data, /Dubai → Shanghai → Guangzhou → Shenzhen → Dubai/)
+  assert.match(data, /routeLabel: 'Shanghai → Guangzhou → Shenzhen'/)
+  assert.doesNotMatch(data, /Dubai →/)
+  assert.match(data, /Thirteen days, three cities, one line south\./)
+  assert.match(data, /A one-way trip from Shanghai’s old city to Shenzhen’s harbour/)
+  assert.doesNotMatch(data, /\b[Tt]welve [Dd]ays\b/)
+  assert.match(data, /name: 'Museum of Contemporary Art and Urban Planning'/)
+  assert.doesNotMatch(data, /gate 303/i)
   assert.match(data, /id: 'shanghai'/)
   assert.match(data, /id: 'guangzhou'/)
   assert.match(data, /id: 'shenzhen'/)
   assert.match(data, /上海/)
   assert.match(data, /广州/)
   assert.match(data, /深圳/)
+
+  // The record reads thirteen days and twelve nights.
+  const days =
+    Math.round(
+      (Date.parse(`${chinaTrip.dates.to}T00:00:00Z`) - Date.parse(`${chinaTrip.dates.from}T00:00:00Z`)) / 86_400_000,
+    ) + 1
+  assert.equal(days, 13, 'trip spans thirteen days')
+  assert.equal(days - 1, 12, 'trip spans twelve nights')
+  assert.equal(chinaTrip.dates.label, '23 November – 5 December 2026')
+  assert.equal(chinaTrip.routeLabel, 'Shanghai → Guangzhou → Shenzhen')
 
   // Every place sits in the right part of the country.
   const blocks = [...data.matchAll(/id: '([a-z0-9-]+)',\s*\n\s*name: '([^']+)',\s*\n\s*area: '(shanghai|guangzhou|shenzhen)',\s*\n\s*coordinates: \[\s*([\d.]+),\s*([\d.]+)\s*\]/g)]
@@ -81,8 +99,14 @@ test('china media maps twelve days, city photographs and places to real files', 
   assert.match(media, /"cityPhotos": \{/)
   assert.match(media, /"food": \{/)
   assert.match(media, /"preview": \[/)
-  assert.match(media, /"caption": "Gate 303, just after midnight"/)
+  assert.match(media, /"label": "Mon 23 – Tue 24 Nov"/)
   assert.match(media, /"label": "Dafo Temple"/)
+  assert.match(media, /"title": "The long way home\."/)
+  assert.match(media, /Museum of Contemporary Art and Urban Planning/)
+  assert.doesNotMatch(media, /Gate 303/i)
+  assert.doesNotMatch(media, /d12-gate/)
+  assert.doesNotMatch(media, /blind-box/)
+  assert.doesNotMatch(media, /twelve days, three cities/)
 
   const sources = [...media.matchAll(/"src": "(\/images\/travel\/china\/[a-z0-9-]+)"/g)].map((match) => match[1])
   assert.ok(sources.length >= 45, `expected at least 45 photo references, got ${sources.length}`)
@@ -141,9 +165,13 @@ test('china media maps twelve days, city photographs and places to real files', 
     assert.ok(dataIds.has(placeId), `unknown place id in media map: ${placeId}`)
   }
 
-  // Every day has photos and one of the three legs.
-  for (const match of media.matchAll(/"id": "day-\d+"[\s\S]*?"photos": \[([\s\S]*?)\]/g)) {
-    assert.match(match[1], /\/images\/travel\/china\//, 'day has no photos')
+  // Every day has photos except the closing day, which is a text-only epilogue.
+  const emptyDays = chinaMedia.days.filter((day) => day.photos.length === 0)
+  assert.equal(emptyDays.length, 1, 'expected one text-only closing day')
+  assert.equal(emptyDays[0].id, 'day-05', 'the closing day is the travel-home day')
+  for (const day of chinaMedia.days) {
+    if (day.id === 'day-05') continue
+    assert.ok(day.photos.length > 0, `${day.id} has no photos`)
   }
 })
 

@@ -1,8 +1,8 @@
 import type { Trip } from './types'
 
 /**
- * China, 24 November – 5 December 2026.
- * Dubai → Shanghai (5 nights) → Guangzhou (4 nights) → Shenzhen (1 night) → Dubai.
+ * China, 23 November – 5 December 2026.
+ * In from Dubai to Shanghai (5 nights) → Guangzhou (4 nights) → Shenzhen (1 night), home from Bao’an.
  * Places and day notes were matched to the corrected camera timestamps (China
  * local, UTC+8) and the frames themselves.
  */
@@ -14,24 +14,23 @@ export const chinaTrip: Trip = {
   flag: '/icons/flags/china.svg',
   coordinates: [121.4737, 31.2304],
   dates: {
-    from: '2026-11-24',
+    from: '2026-11-23',
     to: '2026-12-05',
-    label: '24 November – 5 December 2026',
+    label: '23 November – 5 December 2026',
   },
   layout: 'route',
-  headline: 'Twelve days, three cities, one line south.',
+  headline: 'Thirteen days, three cities, one line south.',
   summary:
-    'Twelve days across Shanghai, Guangzhou and Shenzhen: five nights in Shanghai, four in Guangzhou, one in Shenzhen, and the high-speed rail in between.',
-  routeLabel: 'Dubai → Shanghai → Guangzhou → Shenzhen → Dubai',
+    'Thirteen days across Shanghai, Guangzhou and Shenzhen: old cities and glasshouses, wholesale markets and temple roofs, and the high-speed rail in between.',
+  routeLabel: 'Shanghai → Guangzhou → Shenzhen',
   photoCount: 2014,
   railKm: 1890,
   intro: [
-    'The trip ran one way. Five nights in Shanghai first — the old city, the river, the plane trees of the French Concession — then the high-speed line south to Guangzhou for four nights, a last night in Shenzhen, and the flight home from there after midnight.',
-    'The rail legs were the quiet part: most of a day of flat country between Shanghai and Guangzhou, and about half an hour between Guangzhou and Shenzhen. Between the trains there were markets, malls and food — clothing wholesale blocks in Guangzhou, camera shops and a wet market in Shanghai, a mosque and a mall in Shenzhen.',
-    'I brought back 2,014 files on two cameras and a phone: a great many near-duplicates of the same tower, the same window, the same bowl of noodles. These are the frames that survived the cut.',
+    'A one-way trip from Shanghai’s old city to Shenzhen’s harbour, with the high-speed line stitching the three cities together. Shanghai first: the Bund at night, the pavilions of Yu Garden, plane-tree streets and glasshouses, and long walks between camera shops and malls. Then south to Guangzhou for the wholesale floors of Zhanxi, banyan-shaded lanes and yellow temple roofs, and the Pearl River skyline after dark. And last, Shenzhen — the Cloud at the Museum of Contemporary Art and Urban Planning, a Friday at the mosque, a mall in Christmas lights, and the midnight run to the airport.',
+    'Between the trains there were wet markets and malls, long lunches and late-night skewers — and a great deal of walking. I brought home 2,014 files on two cameras and a phone; these are the frames that survived the cut.',
   ],
   publishedAt: '2026-12-13',
-  updatedAt: '2026-12-13',
+  updatedAt: '2026-12-16',
   sourceNote:
     'Places, captions and day notes come from the trip photographs and their corrected timestamps. Photographs by Adam Ahsan.',
   legs: [
@@ -234,11 +233,11 @@ export const chinaTrip: Trip = {
     },
     {
       id: 'mocape',
-      name: 'MoCAUP',
+      name: 'Museum of Contemporary Art and Urban Planning',
       area: 'shenzhen',
       coordinates: [114.0567, 22.54853],
-      note: 'The museum of contemporary art and urban planning in the civic centre, a mirror-polished Cloud under a glass roof.',
-      mapsQuery: 'Museum of Contemporary Art and Planning Exhibition, Shenzhen',
+      note: 'MoCAUP, the civic-centre museum of contemporary art and urban planning: a mirror-polished Cloud under a glass roof.',
+      mapsQuery: 'Museum of Contemporary Art and Urban Planning, Shenzhen',
       source: 'manual',
     },
     {
@@ -273,7 +272,7 @@ export const chinaTrip: Trip = {
       name: 'Shenzhen Bao’an International Airport',
       area: 'shenzhen',
       coordinates: [113.81083, 22.63944],
-      note: 'Bao’an Terminal 3, and the midnight Emirates boarding at gate 303.',
+      note: 'Bao’an Terminal 3, and the midnight flight home.',
       mapsQuery: 'Shenzhen Bao’an International Airport',
       source: 'manual',
     },
