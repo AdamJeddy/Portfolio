@@ -1,5 +1,5 @@
 /* China / the route ---------------------------------------------------------
-   A twelve-day, three-city log: rice paper, ink and cinnabar, with the
+   A thirteen-day, three-city log: rice paper, ink and cinnabar, with the
    high-speed line between Shanghai, Guangzhou and Shenzhen. Everything is
    scoped under .travel-page--china so the Almaty atlas and the New York log
    are untouched. */
@@ -281,7 +281,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 .cn-hero-lede {
-  max-width: 28ch;
+  max-width: 34ch;
   margin: 30px 0 0;
   font-size: clamp(19px, 1.8vw, 28px);
   line-height: 1.14;
@@ -589,76 +589,60 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   color: var(--cn-muted);
 }
 
-/* Route ------------------------------------------------------------------- */
+/* Places ------------------------------------------------------------------ */
 
-.cn-route {
+.cn-places {
   padding: clamp(52px, 7vw, 100px) var(--studio-gutter);
   background: var(--cn-ink);
   color: var(--cn-paper);
   border-bottom: 1px solid var(--cn-ink);
 }
 
-.cn-route .studio-label {
+.cn-places .studio-label {
   color: var(--cn-muted-inverse);
 }
 
-.cn-route .cn-section-note {
+.cn-places .cn-section-note {
   color: var(--cn-muted-inverse);
 }
 
-.cn-leg-list {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.cn-chapter {
+  padding: clamp(34px, 4.6vw, 64px) 0;
   border-top: 1px solid var(--cn-line-inverse);
 }
 
-.cn-leg {
+.cn-chapter:last-child {
+  padding-bottom: 0;
+}
+
+.cn-chapter-intro {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(26px, 4.5vw, 72px);
-  padding: clamp(34px, 4.6vw, 64px) 0;
-  border-bottom: 1px solid var(--cn-line-inverse);
+  align-items: start;
 }
 
-.cn-leg:nth-child(even) .cn-leg-copy {
+.cn-chapter:nth-child(even) .cn-chapter-copy {
   order: 2;
 }
 
-.cn-leg:nth-child(even) .cn-leg-media {
+.cn-chapter:nth-child(even) .cn-chapter-media {
   order: 1;
 }
 
-.cn-leg-copy {
+.cn-chapter-copy {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
   min-width: 0;
 }
 
-.cn-leg-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.cn-leg-num {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(40px, 5vw, 74px);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
+.cn-chapter-copy .studio-label {
+  margin: 0;
   color: var(--cn-red-bright);
 }
 
-.cn-leg-top .studio-label {
-  margin: 0;
-}
-
-.cn-leg h3 {
+.cn-chapter-copy h3 {
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -668,7 +652,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   letter-spacing: -0.07em;
 }
 
-.cn-leg-local {
+.cn-chapter-local {
   padding-left: 12px;
   border-left: 1px solid var(--cn-line-inverse);
   font-family: var(--font-geist-mono), monospace;
@@ -680,95 +664,29 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   writing-mode: vertical-rl;
 }
 
-.cn-leg-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+.cn-chapter-tagline {
+  margin: 4px 0 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--cn-paper);
+}
+
+.cn-chapter-desc {
+  max-width: 46ch;
   margin: 0;
-  padding: 18px 0;
-  border-top: 1px solid var(--cn-line-inverse);
-  border-bottom: 1px solid var(--cn-line-inverse);
-}
-
-.cn-leg-facts div {
-  display: grid;
-  gap: 4px;
-}
-
-.cn-leg-facts dt {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--cn-muted-inverse);
 }
 
-.cn-leg-facts dd {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.cn-leg-transport {
-  display: grid;
-  gap: 8px;
-}
-
-.cn-leg-transport p {
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
-  gap: 12px;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: rgba(245, 238, 225, 0.86);
-}
-
-.cn-leg-transport span {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--cn-red-bright);
-  padding-top: 3px;
-}
-
-.cn-leg-highlights {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: cn-highlight;
-}
-
-.cn-leg-highlights li {
-  position: relative;
-  padding-left: 34px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: rgba(245, 238, 225, 0.82);
-  counter-increment: cn-highlight;
-}
-
-.cn-leg-highlights li::before {
-  content: counter(cn-highlight, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 2px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  color: var(--cn-red-bright);
-}
-
-.cn-leg-media {
+.cn-chapter-media {
   margin: 0;
   align-self: start;
 }
 
-.cn-leg-media img {
+.cn-chapter-media img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -776,7 +694,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   background: var(--cn-ink-soft);
 }
 
-.cn-leg-media figcaption {
+.cn-chapter-media figcaption {
   margin-top: 9px;
   font-family: var(--font-geist-mono), monospace;
   font-size: 8.5px;
@@ -784,6 +702,10 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--cn-muted-inverse);
+}
+
+.cn-chapter .cn-place-grid {
+  margin-top: clamp(28px, 3.4vw, 46px);
 }
 
 /* Days -------------------------------------------------------------------- */
@@ -980,50 +902,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   color: var(--cn-muted);
 }
 
-/* Places ------------------------------------------------------------------ */
-
-.cn-places {
-  padding: clamp(52px, 7vw, 100px) var(--studio-gutter);
-  border-bottom: 1px solid var(--cn-line);
-}
-
-.cn-chapter {
-  padding: clamp(28px, 3.4vw, 48px) 0;
-  border-top: 1px solid var(--cn-line-strong);
-}
-
-.cn-chapter:last-child {
-  padding-bottom: 0;
-}
-
-.cn-chapter-head {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  align-items: end;
-  gap: clamp(18px, 3vw, 44px);
-  margin-bottom: 26px;
-}
-
-.cn-chapter-head .studio-label {
-  grid-column: 1 / -1;
-  margin-bottom: -4px;
-  color: var(--cn-red);
-}
-
-.cn-chapter-head h3 {
-  margin: 0;
-  font-size: clamp(30px, 3.6vw, 56px);
-  line-height: 0.92;
-  letter-spacing: -0.055em;
-}
-
-.cn-chapter-head p {
-  max-width: 52ch;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--cn-muted);
-}
+/* Places — place cards ---------------------------------------------------- */
 
 .cn-place-grid {
   display: grid;
@@ -1047,6 +926,10 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   border-top: 1px solid var(--cn-line);
 }
 
+.cn-places .cn-place-link {
+  border-top-color: var(--cn-line-inverse);
+}
+
 .cn-place-link:hover .cn-place-thumb img,
 .cn-place-link:focus-visible .cn-place-thumb img {
   transform: scale(1.04);
@@ -1057,6 +940,10 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   display: block;
   overflow: hidden;
   background: var(--cn-paper-deep);
+}
+
+.cn-places .cn-place-thumb {
+  background: var(--cn-ink-soft);
 }
 
 .cn-place-thumb img {
@@ -1085,6 +972,10 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   letter-spacing: 0.06em;
 }
 
+.cn-places .cn-place-index {
+  background: var(--cn-red);
+}
+
 .cn-place-copy {
   display: block;
   min-width: 0;
@@ -1100,11 +991,19 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   text-transform: uppercase;
 }
 
+.cn-places .cn-place-copy h4 {
+  color: var(--cn-paper);
+}
+
 .cn-place-copy p {
   margin: 7px 0 0;
   font-size: 12px;
   line-height: 1.5;
   color: var(--cn-muted);
+}
+
+.cn-places .cn-place-copy p {
+  color: var(--cn-muted-inverse);
 }
 
 .cn-place-map {
@@ -1115,6 +1014,10 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cn-red);
+}
+
+.cn-places .cn-place-map {
+  color: var(--cn-red-bright);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1238,7 +1141,6 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 
 /* Scroll offsets ---------------------------------------------------------- */
 
-#route,
 #days,
 #food,
 #places,
@@ -1278,17 +1180,17 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 @media (max-width: 1000px) {
-  .cn-leg {
+  .cn-chapter-intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
 
-  .cn-leg:nth-child(even) .cn-leg-copy,
-  .cn-leg:nth-child(even) .cn-leg-media {
+  .cn-chapter:nth-child(even) .cn-chapter-copy,
+  .cn-chapter:nth-child(even) .cn-chapter-media {
     order: initial;
   }
 
-  .cn-leg-media img {
+  .cn-chapter-media img {
     aspect-ratio: 16 / 10;
   }
 
@@ -1316,11 +1218,6 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 
   .cn-section-note {
     padding-bottom: 0;
-  }
-
-  .cn-chapter-head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
   }
 
   .cn-food-grid {

@@ -74,19 +74,12 @@ export interface TripPreviewPhoto {
   label: string
 }
 
-/** One city stop in a multi-city route, used by the "route" layout. */
+/** One city stop in a multi-city trip, used by the "route" layout. */
 export interface TripLeg {
   id: string
   city: string
-  /** The city's name in its own language, shown as a stamp. */
+  /** The city's name in its own language, shown beside the city heading. */
   localName: string
-  dates: string
-  nights: number
-  /** How the leg began: the flight in or the train from the previous city. */
-  arrival: string
-  /** The rail leg out of the city, where the trip continues by train. */
-  rail?: string
-  highlights: string[]
 }
 
 export interface TripFood {
@@ -107,7 +100,7 @@ export interface TripMedia {
   days: TravelDay[]
   placePhotos: Record<string, TravelPhoto>
   aside?: TripAside
-  /** Wide city photographs for the route section, keyed by leg id. */
+  /** Wide city photographs for the places chapters, keyed by leg id. */
   cityPhotos?: Record<string, TravelPhoto>
   /** Food photography and copy, used by the route layout. */
   food?: TripFood
@@ -138,7 +131,7 @@ export interface Trip {
   highestPoint?: { name: string; elevationM: number }
   summary: string
   intro: string[]
-  /** The trip's route as one line, e.g. "Dubai → Shanghai → Guangzhou → Shenzhen → Dubai". */
+  /** The trip's route as one line, e.g. "Shanghai → Guangzhou → Shenzhen". */
   routeLabel?: string
   /** Files brought back, shown in the route layout's numbers. */
   photoCount?: number

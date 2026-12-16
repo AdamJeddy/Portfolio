@@ -161,50 +161,73 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
           </aside>
         </section>
 
-        <section className="cn-route" id="route" aria-labelledby="route-title">
+        <section className="cn-places" id="places" aria-labelledby="places-title">
           <SectionHead
-            label="01 / The route"
+            label="01 / The places"
             title="Three cities, north to south."
-            note="The trip moved in one direction: Shanghai first, then the high-speed line south to Guangzhou, and a short hop to Shenzhen before the flight home."
-            id="route-title"
+            note="Shanghai first, then the high-speed line south to Guangzhou, and a short hop to Shenzhen. Every place the trip stopped, grouped by city."
+            id="places-title"
           />
 
-          <ol className="cn-leg-list">
-            {legs.map((leg, index) => {
-              const photo = media.cityPhotos?.[leg.id]
-              return (
-                <li className="cn-leg" key={leg.id}>
-                  <div className="cn-leg-copy">
-                    <div className="cn-leg-top">
-                      <span className="cn-leg-num">{String(index + 1).padStart(2, '0')}</span>
-                      <p className="studio-label">{index === 0 ? 'First stop' : index === legs.length - 1 ? 'Last stop' : 'Next stop'}</p>
-                    </div>
+          {trip.chapters.map((chapter) => {
+            const leg = cityByLeg.get(chapter.id)
+            const cityPhoto = media.cityPhotos?.[chapter.id]
+            return (
+              <div className="cn-chapter" key={chapter.id}>
+                <div className="cn-chapter-intro">
+                  <div className="cn-chapter-copy">
+                    <p className="studio-label">{chapter.label}</p>
                     <h3>
-                      {leg.city}
-                      <span className="cn-leg-local" aria-hidden="true">{leg.localName}</span>
+                      {leg?.city ?? chapter.title}
+                      {leg?.localName && (
+                        <span className="cn-chapter-local" lang="zh-Hans">{leg.localName}</span>
+                      )}
                     </h3>
-                    <dl className="cn-leg-facts">
-                      <div><dt>Dates</dt><dd>{leg.dates}</dd></div>
-                      <div><dt>Nights</dt><dd>{leg.nights}</dd></div>
-                    </dl>
-                    <div className="cn-leg-transport">
-                      <p><span>Arrived</span>{leg.arrival}</p>
-                      {leg.rail && <p><span>Left</span>{leg.rail}</p>}
-                    </div>
-                    <ul className="cn-leg-highlights">
-                      {leg.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                    </ul>
+                    <p className="cn-chapter-tagline">{chapter.title}</p>
+                    <p className="cn-chapter-desc">{chapter.description}</p>
                   </div>
-                  {photo && (
-                    <figure className="cn-leg-media">
-                      <TravelImage photo={photo} wide sizes="(max-width: 1000px) 100vw, 48vw" />
-                      <figcaption>{photo.caption}</figcaption>
+                  {cityPhoto && (
+                    <figure className="cn-chapter-media">
+                      <TravelImage photo={cityPhoto} wide sizes="(max-width: 1000px) 100vw, 50vw" />
+                      <figcaption>{cityPhoto.caption}</figcaption>
                     </figure>
                   )}
-                </li>
-              )
-            })}
-          </ol>
+                </div>
+                <ul className="cn-place-grid">
+                  {chapter.placeIds.map((placeId) => {
+                    const place = trip.places.find((item) => item.id === placeId)
+                    if (!place) return null
+                    const photo = media.placePhotos[place.id]
+                    return (
+                      <li className="cn-place" key={place.id}>
+                        <a
+                          className="cn-place-link"
+                          href={googleMapsPlaceUrl(place, trip)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${place.name} in Google Maps`}
+                        >
+                          <span className="cn-place-thumb">
+                            {photo ? (
+                              <TravelImage photo={photo} sizes="(max-width: 640px) 45vw, 180px" />
+                            ) : (
+                              <span className="cn-place-fallback" aria-hidden="true" />
+                            )}
+                            <span className="cn-place-index">{placeNumber(place.id)}</span>
+                          </span>
+                          <span className="cn-place-copy">
+                            <h4>{place.name}</h4>
+                            <p>{place.note}</p>
+                            <span className="cn-place-map">Map <span aria-hidden="true">↗</span></span>
+                          </span>
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            )
+          })}
         </section>
 
         <section className="cn-days" id="days" aria-labelledby="days-title">
@@ -269,61 +292,10 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
           </section>
         )}
 
-        <section className="cn-places" id="places" aria-labelledby="places-title">
-          <SectionHead
-            label="04 / The places"
-            title="Where the days went."
-            note={`${stats.places} places, grouped by city: the streets, gardens, towers and halls the days were built around.`}
-            id="places-title"
-          />
-
-          {trip.chapters.map((chapter) => (
-            <div className="cn-chapter" key={chapter.id}>
-              <div className="cn-chapter-head">
-                <p className="studio-label">{chapter.label}</p>
-                <h3>{chapter.title}</h3>
-                <p>{chapter.description}</p>
-              </div>
-              <ul className="cn-place-grid">
-                {chapter.placeIds.map((placeId) => {
-                  const place = trip.places.find((item) => item.id === placeId)
-                  if (!place) return null
-                  const photo = media.placePhotos[place.id]
-                  return (
-                    <li className="cn-place" key={place.id}>
-                      <a
-                        className="cn-place-link"
-                        href={googleMapsPlaceUrl(place, trip)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open ${place.name} in Google Maps`}
-                      >
-                        <span className="cn-place-thumb">
-                          {photo ? (
-                            <TravelImage photo={photo} sizes="(max-width: 640px) 45vw, 180px" />
-                          ) : (
-                            <span className="cn-place-fallback" aria-hidden="true" />
-                          )}
-                          <span className="cn-place-index">{placeNumber(place.id)}</span>
-                        </span>
-                        <span className="cn-place-copy">
-                          <h4>{place.name}</h4>
-                          <p>{place.note}</p>
-                          <span className="cn-place-map">Map <span aria-hidden="true">↗</span></span>
-                        </span>
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          ))}
-        </section>
-
         <section className="cn-numbers" id="numbers" aria-labelledby="numbers-title">
           <div className="cn-numbers-head">
             <div>
-              <p className="studio-label">05 / The numbers</p>
+              <p className="studio-label">04 / The numbers</p>
               <h2 id="numbers-title">The trip, in numbers.</h2>
               <p className="cn-numbers-lede">
                 A long way south and back: {legs.length} cities, {nights} nights, and one camera roll.

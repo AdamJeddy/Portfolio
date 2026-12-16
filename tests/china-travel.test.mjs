@@ -204,12 +204,25 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /cn-hero/)
   assert.match(component, /ChinaHeroMedia/)
   assert.match(component, /media\.heroEnd/)
-  assert.match(component, /cn-leg-list/)
+  assert.match(component, /cn-chapter-intro/)
+  assert.match(component, /cn-chapter-local/)
+  assert.match(component, /cn-place-grid/)
   assert.match(component, /media\.cityPhotos/)
   assert.match(component, /media\.food/)
   assert.match(component, /googleMapsPlaceUrl\(place, trip\)/)
   assert.match(component, /trip\.photoCount/)
   assert.match(component, /trip\.railKm/)
+
+  // The route is now the places chapter: cities only, all places grouped by
+  // city, no arrival/left transport notes and no second places section.
+  assert.match(component, /label="01 \/ The places"/)
+  assert.match(component, /id="places"/)
+  assert.equal([...component.matchAll(/id="places"/g)].length, 1, 'one places section')
+  assert.doesNotMatch(component, /Arrived|First stop|Last stop|cn-leg-list|04 \/ The places|The route/)
+  for (const leg of chinaTrip.legs ?? []) {
+    assert.deepEqual(Object.keys(leg).sort(), ['city', 'id', 'localName'], 'legs no longer carry transport notes')
+  }
+  assert.doesNotMatch(css, /\.cn-leg|\.cn-route|\.cn-chapter-head/)
 
   // The wordmark plays a one-time seal-to-wordmark intro, then stays still.
   assert.match(component, /cn-hero-word/)
@@ -242,7 +255,9 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.travel-page--china/)
   assert.match(css, /\.cn-hero/)
   assert.match(css, /\.cn-hero-video/)
-  assert.match(css, /\.cn-leg/)
+  assert.match(css, /\.cn-chapter-intro/)
+  assert.match(css, /\.cn-chapter-local/)
+  assert.match(css, /\.cn-place-grid/)
   assert.match(css, /\.cn-day/)
   assert.match(css, /\.cn-food-grid/)
   assert.match(css, /\.cn-number-ledger/)
