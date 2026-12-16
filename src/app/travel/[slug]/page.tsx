@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import ChinaTrip from '@/components/travel/ChinaTrip'
 import NewYorkTrip from '@/components/travel/NewYorkTrip'
 import TravelCover from '@/components/travel/TravelCover'
 import TravelImage from '@/components/travel/TravelImage'
@@ -27,7 +28,8 @@ export function generateStaticParams() {
 }
 
 function tripTitle(trip: Trip) {
-  return `${trip.name}, ${trip.country} | Travel notes by Adam Ahsan`
+  const place = trip.name === trip.country ? trip.name : `${trip.name}, ${trip.country}`
+  return `${place} | Travel notes by Adam Ahsan`
 }
 
 export async function generateMetadata({ params }: TripPageProps): Promise<Metadata> {
@@ -56,6 +58,10 @@ export default async function TripPage({ params }: TripPageProps) {
 
   const stats = getTripStats(trip)
   const graph = serializeJsonLd(createTravelGraph({ trip, photo: media.hero }))
+
+  if (trip.layout === 'route') {
+    return <ChinaTrip trip={trip} media={media} graph={graph} />
+  }
 
   if (trip.layout === 'log') {
     return <NewYorkTrip trip={trip} media={media} graph={graph} />
