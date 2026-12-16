@@ -11,7 +11,7 @@ export const metadata = createPageMetadata({
   title: 'Travel notes: places I\'ve been | Adam Ahsan',
   absoluteTitle: true,
   description:
-    'A travel notebook for the places I go: photographs, notes, and the small details that hold a trip together. A week in Almaty, and five days in New York City for NRF\'s Big Show.',
+    'A travel notebook for the places I go: photographs, notes, and the small details that hold a trip together. A week in Almaty, five days in New York City for NRF\'s Big Show, and twelve days across Shanghai, Guangzhou and Shenzhen.',
 })
 
 const graph = serializeJsonLd(createTravelIndexGraph(trips))
@@ -44,6 +44,7 @@ export default function TravelIndex() {
         {trips.map((trip) => {
           const stats = getTripStats(trip)
           const media = getTripMedia(trip.slug)
+          const cardPhoto = media?.card ?? media?.hero
           const tripHref = `/travel/${trip.slug}`
 
           return (
@@ -72,16 +73,16 @@ export default function TravelIndex() {
                   <span>Last updated {formatTripDate(trip.updatedAt)}</span>
                 </p>
               </div>
-              {media && (
+              {cardPhoto && (
                 <figure className="travel-card-media">
                   <Link className="travel-card-media-link" href={tripHref} aria-label={`Open ${trip.name}`}>
                     <TravelImage
-                      photo={media.hero}
+                      photo={cardPhoto}
                       priority
                       sizes="(max-width: 1000px) 100vw, 420px"
                     />
                   </Link>
-                  <figcaption>{media.hero.caption}</figcaption>
+                  <figcaption>{cardPhoto.caption}</figcaption>
                 </figure>
               )}
             </article>
