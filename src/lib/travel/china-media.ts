@@ -612,34 +612,26 @@ export const chinaMedia: TripMedia = {
     },
     "guangzhou": {
       "src": "/images/travel/china/city-guangzhou",
-      "alt": "The yellow glazed roofs and red columns of Dafo Temple in Guangzhou, with a modern tower behind.",
-      "caption": "Dafo Temple, Guangzhou",
+      "alt": "Crowds, red taxis and wholesale market blocks on Zhanxi Road in Guangzhou.",
+      "caption": "Zhanxi Road: wholesale crowds and red taxis",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABgAPu1qrlCppaQiqAqpMB2JQBadBp2HhmLhXNoXUcOgF2e6Cv+MDao2AAD+6nmdISOIAmo7PkajZ7UR0FzucysVcxRU1pYxG4RdSO08bB3IvqDyDZccKvalQgMupAIFE1jBBT6Ts/9gxr692sodEVkgYDg47FSAnNSFsAAAAA=="
+      "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1ur1IppiQiqAgBMB2JZQC2yFLuWZun+5pjSNpqDIfvkFbKwTpJMqoAAP7adamIHFxuD1qS3w0m4PLhgrgpF5c2XuzLESia6e+sWLLLpgUVrEY9b07eh7jyiv9am1XC7NjHJHM+sr+TUrAT0f7Hy46uPtfKNPDAAAA="
     },
     "shenzhen": {
       "src": "/images/travel/china/city-shenzhen",
-      "alt": "A curved white footbridge with a giant inflatable character on top, between high-rise towers in Shenzhen.",
-      "caption": "The sky-bridge at Gangxia, Shenzhen",
+      "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of the Museum of Contemporary Art and Urban Planning in Shenzhen.",
+      "caption": "The Cloud at the Museum of Contemporary Art and Urban Planning",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASogABgAPt1UpE2opCOiN/qoARAbiWUAxzAY2Gm9YQP2H9eBzoreOZeokJvEAAD1E9QzC+QKEkmbOSeTzADXRDhN1m1qDAFdboJT/WLevoF0HOpEsdo1xyIRNepmDIyau8FSCs/1IPDTo09gWuz3lcAA"
+      "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1oqU6ppiOiMAgBMB2JZQDM0B+Mfly5TtoyHdIOqQBP891sLD/YP2dyAP4ylIh013vW5D25XUwQiS2JnpM4Ll2x/OmEhqnNUpOhVnHlR7+O/k6yb140eYRWLUc1SdPxq2f7RhM/iv981JGA2b/2Dv7diZwqxvdqcAA="
     }
   },
   "food": {
     "label": "03 / The table",
-    "title": "Noodles, bakeries and a barbecue.",
-    "body": "Two bowls of noodles before one Shanghai dinner, a bakery detour in the French Concession, outlet-mall lunches in Guangzhou, and a Uyghur barbecue in Shenzhen at the end of a street of scooters.",
+    "title": "Pastries, noodles and a scoop of berry tea.",
+    "body": "A pastry stop in the French Concession, two bowls of beef noodles, a scoop of forest berry fruit tea from a Shanghai specialty stall, and sunflower seeds straight from the wok.",
     "photos": [
-      {
-        "src": "/images/travel/china/food-noodles",
-        "alt": "A bowl of hand-pulled beef noodles with chopsticks resting on the rim.",
-        "caption": "The ¥18 lunch that wins",
-        "width": 3000,
-        "height": 4000,
-        "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBwCdASogACsAPtVaok2oJaMiOrmYAQAaiWIAnTMNAXDH+iFulvxniJVz7lD/bmRHFB1R1RMxScSaW1jYPLpbFAAA/Z1ggvBTI6Wl+XtUipjKzBrXsjb/ANKVTO/AZ6TKrdmZO1cfsIt3jgeOqPWed7LOfxOr8qOzjIknOfoWsiNvRmSPOHzVIShH1PlCvXykfZCImCbFyTIsARyCNBO7hK4Se/UOIZ1yGyH1vAGyC14AAAA="
-      },
       {
         "src": "/images/travel/china/food-bakery",
         "alt": "A bakery case filled with croissants, canelés and iced buns, with staff working behind the counter.",
@@ -647,6 +639,14 @@ export const chinaMedia: TripMedia = {
         "width": 4000,
         "height": 3000,
         "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBQCdASogABgAPu1kq0+ppSOiMBgIATAdiWIAnS/WR+IUVpMW2wu/6wicucyBzM273FgRaDcAAP7kPtPPSr68H5vb042aixQfZnwSi5eUjlSkJn4DUTV6luuNYBm1RIOxP0igLtvU/ht2LdSLJ/dyPxbrnzXaGBVJjMHw/LiE2e9BSebFjCmcLyAmaeFUliPt4NdOEZVjR2HC5v3uTu9DlOAAAA=="
+      },
+      {
+        "src": "/images/travel/china/food-noodles",
+        "alt": "A bowl of hand-pulled beef noodles with chopsticks resting on the rim.",
+        "caption": "The ¥18 lunch that wins",
+        "width": 3000,
+        "height": 4000,
+        "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBwCdASogACsAPtVaok2oJaMiOrmYAQAaiWIAnTMNAXDH+iFulvxniJVz7lD/bmRHFB1R1RMxScSaW1jYPLpbFAAA/Z1ggvBTI6Wl+XtUipjKzBrXsjb/ANKVTO/AZ6TKrdmZO1cfsIt3jgeOqPWed7LOfxOr8qOzjIknOfoWsiNvRmSPOHzVIShH1PlCvXykfZCImCbFyTIsARyCNBO7hK4Se/UOIZ1yGyH1vAGyC14AAAA="
       },
       {
         "src": "/images/travel/china/food-mulan",
@@ -657,12 +657,12 @@ export const chinaMedia: TripMedia = {
         "lqip": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABQBwCdASogACsAPu1ip02ppaMiMAgBMB2JbACdMvbKRc/mbzVdMqt4tTmpPp0Z2zC4qwvuUOkorHt8QBjSskQEEEOAAP7rGk5ZXCbkEyYo9fHs+yF1CE/0ZejC4XdrgvEI0YcJJsGlZT1ZATwboyXlDkeP9abrlXQUMzw/ZXAh+v+i+ink8r2fEWi72QqAIY9wsTc/YVCSYFdsHxjfFxnX7lArrtwJNnPEBeyWPh5S12b0pVpKwN9HxgyuHH2ISA3zV8XMpJOIcGHWSlYr5Ik8eGmAeCt9V5cNjTnzzec3gAAA"
       },
       {
-        "src": "/images/travel/china/food-uyghur",
-        "alt": "A round flatbread, bowls of greens with chilli dip and bottled water on a table in Shenzhen.",
-        "caption": "Flatbread and chilli dip",
+        "src": "/images/travel/china/food-tea",
+        "alt": "Steel bowls of dried forest berry tea and osmanthus jasmine tea at a Shanghai specialty stall, with a metal scoop and small tasting cups.",
+        "caption": "Forest berry fruit tea, ¥75 per 50g",
         "width": 3000,
-        "height": 4000,
-        "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADQBgCdASogACsAPu1orlCppaQipWzJMB2JQBfnBzvjYg1Gf95rQeOUP0t7U95qHrCAmJ7+zY/vT0k2aSGLcAAA/umksWrRW2SQYtuKlrncNVAuCh16JQzDRBFl3O9pBiJiCqTZwJIX2qWmVAlUlJQu+M47UMF94SjxU7f50c2SF5eShfLPKFmIPk50A+1Ro+gtYIvVpYR5O7800mt6/p1z5iKbEvBiNpnQeKV1iZkx5haya9LNMDsDQAA="
+        "height": 2250,
+        "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASogABgAPu1yrU+pp6QiMBgIATAdiUAVhmq4kGu21hkdVjTcBv+VffRMHXw4vwAA/s98T7VneXTl892Bf1ve8n2hpA3VZtu/Rc4Ozid9GavAmSeZx2FgjsvvcK0jRLUBiQMe5jcieJAzqpNEXEAKaxNP95wmceP7Z65idBVVXFsWDrPfeYw+iz3amQYpuT3KarsAAA=="
       },
       {
         "src": "/images/travel/china/food-seeds",

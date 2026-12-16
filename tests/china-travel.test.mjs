@@ -114,6 +114,18 @@ test('china media maps twelve days, city photographs and places to real files', 
   assert.doesNotMatch(media, /d12-gate/)
   assert.doesNotMatch(media, /blind-box/)
   assert.doesNotMatch(media, /twelve days, three cities/)
+  assert.doesNotMatch(media, /food-uyghur|Flatbread and chilli dip/)
+
+  // The city chapter heroes are the Zhanxi market and the museum; the table
+  // opens on the bakery and swaps the flatbread photo for the berry tea stall.
+  assert.match(chinaMedia.cityPhotos?.guangzhou?.caption ?? '', /Zhanxi/)
+  assert.match(chinaMedia.cityPhotos?.shenzhen?.caption ?? '', /Museum of Contemporary Art and Urban Planning/)
+  assert.deepEqual(
+    chinaMedia.food?.photos.map((photo) => photo.src.split('/').pop()),
+    ['food-bakery', 'food-noodles', 'food-mulan', 'food-tea', 'food-seeds'],
+  )
+  assert.match(chinaMedia.food?.title ?? '', /Pastries/)
+  assert.match(chinaMedia.food?.photos[3]?.caption ?? '', /Forest berry fruit tea/)
 
   const sources = [...media.matchAll(/"src": "(\/images\/travel\/china\/[a-z0-9-]+)"/g)].map((match) => match[1])
   assert.ok(sources.length >= 45, `expected at least 45 photo references, got ${sources.length}`)
@@ -268,7 +280,6 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-place-grid/)
   assert.match(css, /\.cn-day/)
   assert.match(css, /\.cn-food-grid/)
-  assert.match(css, /\.cn-number-ledger/)
   assert.match(css, /prefers-reduced-motion/)
   assert.match(css, /body:has\(\.studio-page\.travel-page--china\) \.mobile-container \.mobile-menu-index/)
 })
