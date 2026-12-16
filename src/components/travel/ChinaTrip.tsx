@@ -120,7 +120,9 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
 
             <div className="cn-hero-main">
               <h1 id="china-title">
-                China<span className="cn-hero-dot">.</span>
+                <span className="cn-hero-word">
+                  China<span className="cn-hero-dot">.</span>
+                </span>
               </h1>
               <p className="cn-hero-lede">{trip.headline}</p>
               <p className="cn-hero-meta">{trip.routeLabel}</p>

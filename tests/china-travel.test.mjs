@@ -183,6 +183,15 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /trip\.photoCount/)
   assert.match(component, /trip\.railKm/)
 
+  // The wordmark plays a one-time seal-to-wordmark intro, then stays still.
+  assert.match(component, /cn-hero-word/)
+  assert.match(css, /\.cn-hero h1::before/)
+  assert.match(css, /@keyframes cn-cn-in/)
+  assert.match(css, /@keyframes cn-word-in/)
+  assert.match(css, /@keyframes cn-dot-in/)
+  assert.match(css, /\.cn-hero h1::before\s*\{\s*content: none;/)
+  assert.match(css, /\.cn-hero-word,\s*\.cn-hero-dot\s*\{\s*animation: none;/)
+
   // The hero clip plays once and settles into a still instead of looping.
   assert.match(hero, /cn-hero-video/)
   assert.match(hero, /cn-hero-still/)

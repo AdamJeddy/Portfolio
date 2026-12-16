@@ -184,14 +184,100 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 .cn-hero h1 {
+  position: relative;
   margin: 0;
   font-size: clamp(96px, 19vw, 300px);
   line-height: 0.76;
   letter-spacing: -0.085em;
 }
 
-.cn-hero-dot {
+/* On load the Chinese name lands like a seal, then lifts away as the
+   wordmark resolves and the red full stop stamps in last. The characters
+   live in a pseudo-element so the accessible name and page text stay
+   "China." and the reduced-motion state is simply the static title. */
+.cn-hero h1::before {
+  content: '中国';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 2;
+  font-family: 'STKaiti', 'Kaiti SC', 'KaiTi', 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  font-weight: 700;
+  font-size: 0.96em;
+  line-height: 1;
+  letter-spacing: 0.06em;
   color: var(--cn-red-bright);
+  pointer-events: none;
+  animation: cn-cn-in 1500ms cubic-bezier(0.22, 0.8, 0.24, 1) 140ms both;
+}
+
+.cn-hero-word {
+  display: inline-block;
+  transform-origin: 0 80%;
+  animation: cn-word-in 820ms cubic-bezier(0.2, 0.75, 0.2, 1) 760ms both;
+}
+
+.cn-hero-dot {
+  display: inline-block;
+  color: var(--cn-red-bright);
+  transform-origin: 50% 62%;
+  animation: cn-dot-in 520ms cubic-bezier(0.3, 1.5, 0.5, 1) 1360ms both;
+}
+
+@keyframes cn-cn-in {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(-50% + 0.1em)) scale(0.94);
+    letter-spacing: 0.16em;
+    filter: blur(10px);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    letter-spacing: 0.06em;
+    filter: blur(0);
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    letter-spacing: 0.06em;
+    filter: blur(0);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-50% - 0.12em)) scale(1.03);
+    letter-spacing: 0.08em;
+    filter: blur(8px);
+  }
+}
+
+@keyframes cn-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(0.12em);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cn-dot-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .cn-hero-lede {
@@ -261,6 +347,18 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .cn-hero-video {
     display: none;
+  }
+
+  .cn-hero h1::before {
+    content: none;
+  }
+
+  .cn-hero-word,
+  .cn-hero-dot {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
 
