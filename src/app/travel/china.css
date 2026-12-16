@@ -1150,13 +1150,17 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 @media (max-width: 640px) {
-  /* Phones show the hero frame whole: the 16:9 media gets its own row
-     between the trip stamp and the title, so none of the aquarium is
-     cropped off the sides. */
+  /* Phones: a full-width 4:3 frame of the aquarium with the wordmark
+     overlapping its lower edge. The shot now shows three quarters of
+     the 16:9 source width (the old cover crop showed only the centre
+     third), and the title sits over the dark reflection at the foot of
+     the picture, so the two read as one composition rather than two
+     stacked bands. The credit moves to the dark ceiling at the top. */
   .cn-hero {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
   }
 
   .cn-hero-copy {
@@ -1173,24 +1177,35 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 
   .cn-hero-media {
     order: 2;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     margin-top: clamp(8px, 2vw, 12px);
   }
 
   .cn-hero-media::after {
     background: linear-gradient(
       180deg,
-      rgba(22, 18, 13, 0.35) 0%,
-      rgba(22, 18, 13, 0) 24%,
-      rgba(22, 18, 13, 0) 76%,
-      rgba(22, 18, 13, 0.42) 100%
+      rgba(22, 18, 13, 0.46) 0%,
+      rgba(22, 18, 13, 0.06) 18%,
+      rgba(22, 18, 13, 0) 42%,
+      rgba(22, 18, 13, 0.35) 72%,
+      rgba(22, 18, 13, 0.88) 100%
     );
+  }
+
+  .cn-hero-media figcaption {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    max-width: 74%;
+    text-shadow: 0 1px 8px rgba(22, 18, 13, 0.8);
   }
 
   .cn-hero-main {
     order: 3;
-    margin-top: 0;
-    padding: clamp(4px, 1.2vw, 8px) var(--studio-gutter) clamp(28px, 6vw, 36px);
+    position: relative;
+    z-index: 2;
+    margin-top: -52px;
+    padding: 0 var(--studio-gutter) clamp(28px, 6vw, 36px);
   }
 
   .cn-stamp {
