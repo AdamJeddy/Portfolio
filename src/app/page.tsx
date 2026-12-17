@@ -90,6 +90,7 @@ export default function Home() {
         <ol className="signal-trip-list">
           {trips.map((trip) => {
             const media = getTripMedia(trip.slug)
+            const cardPhoto = media?.card ?? media?.hero
             return (
               <li key={trip.slug}>
                 <Link className="signal-trip" href={`/travel/${trip.slug}`}>
@@ -99,9 +100,9 @@ export default function Home() {
                     <p>{trip.summary}</p>
                     <span className="signal-trip-open signal-label">Open the trip <Arrow light /></span>
                   </div>
-                  {media && (
+                  {cardPhoto && (
                     <figure className="signal-trip-media">
-                      <TravelImage photo={media.hero} wide sizes="(max-width: 768px) 100vw, 26vw" />
+                      <TravelImage photo={cardPhoto} wide sizes="(max-width: 768px) 100vw, 26vw" />
                     </figure>
                   )}
                 </Link>

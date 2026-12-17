@@ -27,6 +27,7 @@ const studioTheme: SignalSweepTheme = { background: '#ddf46a', foreground: '#080
 const laylaTheme: SignalSweepTheme = { background: '#003b32', foreground: '#fff8ed' }
 const qeematTheme: SignalSweepTheme = { background: '#0047ff', foreground: '#ffffff' }
 const travelTheme: SignalSweepTheme = { background: '#0e2721', foreground: '#f4efe4' }
+const chinaTheme: SignalSweepTheme = { background: '#b7341f', foreground: '#f5eee1' }
 
 /**
  * Single route table for the transition overlay: the destination palette and the
@@ -38,6 +39,7 @@ const presentations: ReadonlyArray<{ prefix: string; presentation: SignalSweepPr
   { prefix: '/projects/qeemat', presentation: { theme: qeematTheme, label: 'Qeemat' } },
   { prefix: '/projects', presentation: { theme: studioTheme, label: 'Projects' } },
   { prefix: '/travel/almaty', presentation: { theme: travelTheme, label: 'Almaty' } },
+  { prefix: '/travel/china', presentation: { theme: chinaTheme, label: 'China' } },
   { prefix: '/travel', presentation: { theme: travelTheme, label: 'Travel' } },
   { prefix: '/writing', presentation: { theme: studioTheme, label: 'Commentary' } },
   { prefix: '/about', presentation: { theme: studioTheme, label: 'About' } },
