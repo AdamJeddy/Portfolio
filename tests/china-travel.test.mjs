@@ -256,15 +256,15 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-hero h1::before\s*\{\s*content: none;/)
   assert.match(css, /\.cn-hero-word,\s*\.cn-hero-dot\s*\{\s*animation: none;/)
 
-  // Phones show a full-width 4:3 frame with the wordmark overlapping its
-  // lower edge; the credit moves up to the dark ceiling.
+  // Phones show the whole 16:9 frame full-bleed with the wordmark riding on
+  // its lower edge; the credit moves up to the dark ceiling.
   const mobileCss = css.slice(css.indexOf('@media (max-width: 640px)'))
   assert.match(mobileCss, /\.cn-hero-copy\s*\{\s*display: contents;/)
-  assert.match(mobileCss, /\.cn-hero-media\s*\{[^}]*order: 2;[^}]*aspect-ratio: 4 \/ 3;/)
-  assert.match(mobileCss, /\.cn-hero-media\s*\{[^}]*aspect-ratio: 4 \/ 3;/)
+  assert.match(mobileCss, /\.cn-hero-media\s*\{[^}]*order: 2;[^}]*aspect-ratio: 16 \/ 9;/)
+  assert.match(mobileCss, /\.cn-hero-media\s*\{[^}]*aspect-ratio: 16 \/ 9;/)
   assert.match(
     mobileCss,
-    /\.cn-hero-main\s*\{[^}]*order: 3;[^}]*position: relative;[^}]*z-index: 2;[^}]*margin-top: -52px;/,
+    /\.cn-hero-main\s*\{[^}]*order: 3;[^}]*position: relative;[^}]*z-index: 2;[^}]*margin-top: calc\(-1 \* clamp\(80px, 21\.5vw, 112px\)\);/,
   )
   assert.match(mobileCss, /\.cn-hero-media figcaption\s*\{[^}]*top: 12px;[^}]*bottom: auto;/)
 

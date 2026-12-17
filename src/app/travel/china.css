@@ -1150,12 +1150,11 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 @media (max-width: 640px) {
-  /* Phones: a full-width 4:3 frame of the aquarium with the wordmark
-     overlapping its lower edge. The shot now shows three quarters of
-     the 16:9 source width (the old cover crop showed only the centre
-     third), and the title sits over the dark reflection at the foot of
-     the picture, so the two read as one composition rather than two
-     stacked bands. The credit moves to the dark ceiling at the top. */
+  /* Phones: the whole 16:9 frame sits full-bleed and the wordmark rides on
+     its lower edge, like the desktop cover; the lede and route follow
+     straight after it. All of the aquarium is visible (100% of the source
+     width) and the hero stays short enough that The Trip starts on the
+     first screen. The credit moves to the dark ceiling at the top. */
   .cn-hero {
     display: flex;
     flex-direction: column;
@@ -1177,18 +1176,18 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 
   .cn-hero-media {
     order: 2;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     margin-top: clamp(8px, 2vw, 12px);
   }
 
   .cn-hero-media::after {
     background: linear-gradient(
       180deg,
-      rgba(22, 18, 13, 0.46) 0%,
-      rgba(22, 18, 13, 0.06) 18%,
-      rgba(22, 18, 13, 0) 42%,
-      rgba(22, 18, 13, 0.35) 72%,
-      rgba(22, 18, 13, 0.88) 100%
+      rgba(22, 18, 13, 0.42) 0%,
+      rgba(22, 18, 13, 0) 20%,
+      rgba(22, 18, 13, 0) 44%,
+      rgba(22, 18, 13, 0.5) 72%,
+      rgba(22, 18, 13, 0.94) 100%
     );
   }
 
@@ -1204,7 +1203,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
     order: 3;
     position: relative;
     z-index: 2;
-    margin-top: -52px;
+    margin-top: calc(-1 * clamp(80px, 21.5vw, 112px));
     padding: 0 var(--studio-gutter) clamp(28px, 6vw, 36px);
   }
 
