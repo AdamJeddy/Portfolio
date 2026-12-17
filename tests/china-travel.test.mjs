@@ -260,27 +260,26 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-hero h1::before\s*\{\s*content: none;/)
   assert.match(css, /\.cn-hero-word,\s*\.cn-hero-dot\s*\{\s*animation: none;/)
 
-  // Phones keep the desktop overlay hero but use the clip's final shot as a
-  // static full-bleed still: the video is hidden and never loaded there.
+  // Phones keep the full-bleed overlay hero: the same wide clip plays behind
+  // the wordmark (cover-cropped) and settles on its last frame as the still.
   const mobileCss = css.slice(css.indexOf('@media (max-width: 640px)'))
   assert.match(mobileCss, /\.cn-hero\s*\{\s*min-height: clamp\(560px, 82vh, 760px\);/)
-  assert.match(mobileCss, /\.cn-hero-video\s*\{\s*display: none;/)
+  assert.doesNotMatch(mobileCss, /\.cn-hero-video\s*\{\s*display: none;/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.cn-hero-video\s*\{\s*display: none;/)
   assert.doesNotMatch(css, /display: contents/)
   assert.doesNotMatch(mobileCss, /aspect-ratio/)
 
   // The hero clip plays once and settles into a still instead of looping.
   assert.match(hero, /cn-hero-video/)
   assert.match(hero, /cn-hero-still/)
+  assert.match(hero, /<source src=\{video\.src\} type="video\/mp4" \/>/)
+  assert.match(hero, /autoPlay/)
   assert.match(hero, /onEnded/)
   assert.match(hero, /is-ended/)
   assert.match(hero, /endPhoto/)
   assert.doesNotMatch(hero, /\bloop\b/)
   assert.match(hero, /use client/)
-  assert.match(hero, /matchMedia\('\(max-width: 640px\)'\)/)
-  assert.match(hero, /showEndStill/)
-  assert.match(hero, /isPhone \|\| ended/)
-  assert.match(hero, /prefers-reduced-motion/)
-  assert.doesNotMatch(hero, /mobileVideo|china-hero-mobile/)
+  assert.doesNotMatch(hero, /matchMedia\('\(max-width: 640px\)'\)|mobileVideo|china-hero-mobile/)
   assert.doesNotMatch(component, /heroVideoMobile|mobileVideo/)
 
   assert.match(page, /ChinaTrip/)
