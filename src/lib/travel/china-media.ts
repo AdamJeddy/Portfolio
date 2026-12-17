@@ -34,6 +34,12 @@ export const chinaMedia: TripMedia = {
     "width": 1920,
     "height": 1080
   },
+  "heroVideoMobile": {
+    "src": "/video/travel/china-hero-mobile-full.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "/video/travel/china-hero-mobile-full-poster.webp"
+  },
   "days": [
     {
       "id": "day-24",
