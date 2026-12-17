@@ -84,12 +84,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
       <article>
         <header className="cn-hero" aria-labelledby="china-title">
           <figure className="cn-hero-media">
-            <ChinaHeroMedia
-              photo={media.hero}
-              endPhoto={media.heroEnd}
-              video={media.heroVideo}
-              mobileVideo={media.heroVideoMobile}
-            />
+            <ChinaHeroMedia photo={media.hero} endPhoto={media.heroEnd} video={media.heroVideo} />
             <figcaption>
               {media.hero.caption} · {media.heroVideo ? 'footage' : 'photograph'} by Adam Ahsan
             </figcaption>

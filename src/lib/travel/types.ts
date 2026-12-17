@@ -97,11 +97,6 @@ export interface TripMedia {
   card?: TravelPhoto
   /** Optional background video for the hero, with the hero photo as its poster. */
   heroVideo?: { src: string; width: number; height: number }
-  /**
-   * Optional phone-specific cut of the hero clip (e.g. a portrait re-cut) with
-   * its own poster. Used below the mobile breakpoint instead of heroVideo.
-   */
-  heroVideoMobile?: { src: string; width: number; height: number; poster?: string }
   days: TravelDay[]
   placePhotos: Record<string, TravelPhoto>
   aside?: TripAside

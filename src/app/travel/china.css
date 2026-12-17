@@ -1150,12 +1150,16 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 @media (max-width: 640px) {
-  /* Phones play a portrait re-cut of the hero clip (see ChinaHeroMedia): the
-     full-bleed hero keeps the desktop composition — wordmark over the footage —
-     while the phone cut pans across the whole tank and settles on the centre
-     framing. The hero height tracks 9:16 so the portrait cut is not cropped. */
+  /* Phones keep the desktop composition — full-bleed still behind the
+     wordmark — but use the clip's final shot as a static hero: no video is
+     loaded below 640px, so the 16:9 footage never has to be cropped into a
+     portrait frame. */
   .cn-hero {
     min-height: clamp(560px, 82vh, 760px);
+  }
+
+  .cn-hero-video {
+    display: none;
   }
 
   .cn-hero-top {

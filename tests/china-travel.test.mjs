@@ -100,10 +100,7 @@ test('china media maps twelve days, city photographs and places to real files', 
   assert.match(media, /"heroVideo": \{/)
   assert.match(media, /"src": "\/video\/travel\/china-hero\.mp4"/)
   assert.match(media, /"width": 1920/)
-  assert.match(media, /"heroVideoMobile": \{/)
-  assert.match(media, /"src": "\/video\/travel\/china-hero-mobile\.mp4"/)
-  assert.match(media, /"height": 1920/)
-  assert.match(media, /"poster": "\/video\/travel\/china-hero-mobile-poster\.webp"/)
+  assert.doesNotMatch(media, /heroVideoMobile|china-hero-mobile/)
   assert.match(media, /"leg": "shanghai"/)
   assert.match(media, /"leg": "guangzhou"/)
   assert.match(media, /"leg": "shenzhen"/)
@@ -178,23 +175,9 @@ test('china media maps twelve days, city photographs and places to real files', 
   const video = await stat(videoUrl)
   assert.ok(video.size > 1_000_000, `hero video unexpectedly small: ${video.size} bytes`)
   assert.ok(video.size < 6_500_000, `hero video too heavy for a header: ${video.size} bytes`)
-
-  // Phones get a portrait re-cut of the same clip and its own poster.
-  const mobileVideoUrl = new URL('../public/video/travel/china-hero-mobile.mp4', import.meta.url)
-  assert.ok(await exists(mobileVideoUrl), 'missing mobile hero video')
-  const mobileVideoStat = await stat(mobileVideoUrl)
-  assert.ok(
-    mobileVideoStat.size > 1_000_000 && mobileVideoStat.size < 4_500_000,
-    `mobile hero video size unexpected: ${mobileVideoStat.size} bytes`,
-  )
-  const mobilePosterUrl = new URL('../public/video/travel/china-hero-mobile-poster.webp', import.meta.url)
-  assert.ok(await exists(mobilePosterUrl), 'missing mobile hero poster')
-  const posterMeta = await sharp(fileURLToPath(mobilePosterUrl)).metadata()
-  assert.equal(posterMeta.format, 'webp')
-  assert.equal(posterMeta.width, 720)
-  assert.equal(posterMeta.height, 1280)
-  assert.equal(posterMeta.exif, undefined)
-  assert.equal(posterMeta.icc, undefined)
+  // Phones get a still hero, so no second cut ships alongside the wide clip.
+  const videoFiles = (await readdir(new URL('../public/video/travel/', import.meta.url))).filter((file) => file.endsWith('.mp4'))
+  assert.deepEqual(videoFiles, ['china-hero.mp4'], 'only the wide hero cut ships')
 
   // Place keys correspond to real places, and every chapter place has one.
   const dataIds = new Set([...data.matchAll(/id: '([a-z0-9-]+)'/g)].map((match) => match[1]))
@@ -277,10 +260,11 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-hero h1::before\s*\{\s*content: none;/)
   assert.match(css, /\.cn-hero-word,\s*\.cn-hero-dot\s*\{\s*animation: none;/)
 
-  // Phones play a portrait re-cut behind the full-bleed overlay hero: the
-  // desktop composition stays, and the hero tracks 9:16 so the cut is not cropped.
+  // Phones keep the desktop overlay hero but use the clip's final shot as a
+  // static full-bleed still: the video is hidden and never loaded there.
   const mobileCss = css.slice(css.indexOf('@media (max-width: 640px)'))
   assert.match(mobileCss, /\.cn-hero\s*\{\s*min-height: clamp\(560px, 82vh, 760px\);/)
+  assert.match(mobileCss, /\.cn-hero-video\s*\{\s*display: none;/)
   assert.doesNotMatch(css, /display: contents/)
   assert.doesNotMatch(mobileCss, /aspect-ratio/)
 
@@ -293,9 +277,11 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.doesNotMatch(hero, /\bloop\b/)
   assert.match(hero, /use client/)
   assert.match(hero, /matchMedia\('\(max-width: 640px\)'\)/)
-  assert.match(hero, /mobileVideo/)
+  assert.match(hero, /showEndStill/)
+  assert.match(hero, /isPhone \|\| ended/)
   assert.match(hero, /prefers-reduced-motion/)
-  assert.match(component, /mobileVideo=\{media\.heroVideoMobile\}/)
+  assert.doesNotMatch(hero, /mobileVideo|china-hero-mobile/)
+  assert.doesNotMatch(component, /heroVideoMobile|mobileVideo/)
 
   assert.match(page, /ChinaTrip/)
   assert.match(page, /trip\.layout === 'route'/)

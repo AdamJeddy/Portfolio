@@ -9,22 +9,20 @@ interface ChinaHeroMediaProps {
   photo: TravelPhoto
   endPhoto?: TravelPhoto
   video?: TripMedia['heroVideo']
-  mobileVideo?: TripMedia['heroVideoMobile']
 }
 
 /**
  * The hero media for the China page: the aquarium clip plays once, then
- * settles into the chosen still (the five-second frame of the cut). The still
- * underneath is always present, so reduced-motion visitors and blocked
- * autoplay see a photograph instead.
+ * settles into the chosen still (the five-second frame of the cut).
  *
- * Phones get their own cut of the same five seconds: a portrait re-cut that
- * pans across the whole tank. The source is chosen after mount so only one
- * video file is ever fetched; the phone cut ends on the centre framing, so the
- * settle still underneath lines up exactly.
+ * Phones get that final shot as a full-bleed still: no video is requested
+ * there, which keeps the hero light and avoids squeezing a 16:9 clip into a
+ * portrait frame. The still underneath is always present, so reduced-motion
+ * visitors and blocked autoplay see a photograph instead.
  */
-export default function ChinaHeroMedia({ photo, endPhoto, video, mobileVideo }: ChinaHeroMediaProps) {
+export default function ChinaHeroMedia({ photo, endPhoto, video }: ChinaHeroMediaProps) {
   const [ended, setEnded] = useState(false)
+  const [isPhone, setIsPhone] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   // If the clip finished before hydration, settle straight onto the still
@@ -34,24 +32,33 @@ export default function ChinaHeroMedia({ photo, endPhoto, video, mobileVideo }: 
     if (element?.ended) setEnded(true)
   }, [])
 
+  // Desktop and tablet stream the wide clip. Phones skip the download and
+  // hold on the last shot (the frame the clip settles on) as the hero.
   useEffect(() => {
     const element = videoRef.current
     if (!element || !video) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const phone = window.matchMedia('(max-width: 640px)')
-    // No motion: leave the video empty (CSS hides it) and let the still stand.
-    if (reduceMotion.matches) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let loaded = false
 
-    let currentSource = ''
     const apply = () => {
-      const usePhoneCut = phone.matches && Boolean(mobileVideo)
-      const source = usePhoneCut && mobileVideo ? mobileVideo.src : video.src
-      if (source === currentSource) return
-      currentSource = source
-      element.poster = usePhoneCut && mobileVideo?.poster ? mobileVideo.poster : heroPhotoSrc(photo)
+      const stillOnly = phone.matches || reduceMotion.matches
+      setIsPhone(phone.matches)
+      if (stillOnly) {
+        if (loaded) {
+          loaded = false
+          element.pause()
+          element.removeAttribute('src')
+          element.load()
+        }
+        return
+      }
+      if (loaded) return
+      loaded = true
       setEnded(false)
-      element.src = source
+      element.poster = heroPhotoSrc(photo)
+      element.src = video.src
       element.load()
       // The autoplay attribute starts playback; this call just nudges browsers
       // that wait for a gesture after a source change. A rejection here does
@@ -62,13 +69,17 @@ export default function ChinaHeroMedia({ photo, endPhoto, video, mobileVideo }: 
     apply()
     phone.addEventListener('change', apply)
     return () => phone.removeEventListener('change', apply)
-  }, [mobileVideo, photo, video])
+  }, [photo, video])
+
+  // Phones hold on the final shot of the clip; desktop holds on it once the
+  // clip has played through.
+  const showEndStill = Boolean(endPhoto && (isPhone || ended))
 
   return (
     <>
       <div className={`cn-hero-still${ended ? ' is-ended' : ''}`}>
         <TravelImage
-          photo={ended && endPhoto ? endPhoto : photo}
+          photo={showEndStill && endPhoto ? endPhoto : photo}
           priority
           wide
           sizes="100vw"
