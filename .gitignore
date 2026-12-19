@@ -47,3 +47,6 @@ next-env.d.ts
 .audit/travel-data/
 .audit/travel-concept/
 .audit/travel-research/
+
+# local image-curation and screenshot scratch for travel pages (not shipped)
+/china-work/
