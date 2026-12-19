@@ -62,6 +62,18 @@ test('china trip data is the November–December route through three cities', as
   assert.doesNotMatch(intro, /\b(?:days?|nights?)\b/i)
   assert.doesNotMatch(data, /escalator/i)
 
+  // The days are read per city now: every day sits under its chapter and the
+  // global day numbers stay in trip order (01–12).
+  const chapterIds = new Set(chinaTrip.chapters.map((chapter) => chapter.id))
+  for (const day of chinaMedia.days) {
+    assert.ok(day.leg && chapterIds.has(day.leg), `${day.id} is not assigned to a city chapter`)
+  }
+  assert.deepEqual(
+    chinaTrip.chapters.map((chapter) => chinaMedia.days.filter((day) => day.leg === chapter.id).length),
+    [5, 4, 3],
+    'days are grouped under Shanghai, Guangzhou and Shenzhen',
+  )
+
   // Every place sits in the right part of the country.
   const blocks = [...data.matchAll(/id: '([a-z0-9-]+)',\s*\n\s*name: '([^']+)',\s*\n\s*area: '(shanghai|guangzhou|shenzhen)',\s*\n\s*coordinates: \[\s*([\d.]+),\s*([\d.]+)\s*\]/g)]
   assert.ok(blocks.length >= 20, `expected at least 20 places, got ${blocks.length}`)
@@ -247,19 +259,27 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /cn-place-grid/)
   assert.match(component, /media\.cityPhotos/)
   assert.match(component, /media\.food/)
-  assert.match(component, /googleMapsPlaceUrl\(place, trip\)/)
+  // Places are a plain photo index now — names and notes only, no map links.
+  assert.doesNotMatch(component, /googleMapsPlaceUrl|cn-place-link|cn-place-map|Open .* in Google Maps|target="_blank"/)
   assert.match(component, /trip\.photoCount/)
   assert.match(component, /trip\.railKm/)
 
-  // The route is now the places chapter: cities only, all places grouped by
-  // city, no arrival/left transport notes and no second places section.
+  // The old standalone days chapter is folded into the city chapters: places
+  // and days sit together under 01 / The places, and the table moves up to 02.
   assert.match(component, /label="01 \/ The places"/)
   assert.match(component, /id="places"/)
   assert.equal([...component.matchAll(/id="places"/g)].length, 1, 'one places section')
   assert.doesNotMatch(component, /Arrived|First stop|Last stop|cn-leg-list|04 \/ The places|The route/)
-  assert.doesNotMatch(component, /0[4-9] \/ The/, 'the page ends at section 03')
-  assert.ok(component.indexOf('01 / The places') < component.indexOf('02 / The days'), 'places come before days')
-  assert.ok(component.indexOf('02 / The days') < component.indexOf('03 / The table'), 'days come before the table')
+  assert.match(component, /media\.days\.filter\(\(day\) => day\.leg === chapter\.id\)/, 'days are grouped by city')
+  assert.match(component, /dayNumber\.get\(day\.id\)/, 'day numbers stay global while days are read per city')
+  assert.doesNotMatch(
+    component,
+    /02 \/ The days|03 \/ The table|cn-days|id="days"|The days, in order/,
+    'the standalone days chapter is gone',
+  )
+  assert.match(component, /label="02 \/ The table"/)
+  assert.doesNotMatch(component, /0[3-9] \/ The/, 'the page ends at section 02')
+  assert.ok(component.indexOf('01 / The places') < component.indexOf('02 / The table'), 'places come before the table')
   for (const leg of chinaTrip.legs ?? []) {
     assert.deepEqual(Object.keys(leg).sort(), ['city', 'id', 'localName'], 'legs no longer carry transport notes')
   }
@@ -313,9 +333,15 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-hero-video/)
   assert.match(css, /\.cn-chapter-intro/)
   assert.match(css, /\.cn-chapter-local/)
+  assert.match(css, /\.cn-subhead/)
   assert.match(css, /\.cn-place-grid/)
+  assert.match(css, /\.cn-place-figure/)
   assert.match(css, /\.cn-day/)
   assert.match(css, /\.cn-food-grid/)
+  // The days are part of the dark places chapter, and both photo sets are full-width.
+  assert.match(css, /\.cn-day-photo img\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 4 \/ 3;/)
+  assert.match(css, /\.cn-place-figure img\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 4 \/ 3;/)
+  assert.doesNotMatch(css, /\.cn-place-link|\.cn-place-map|\.cn-place-thumb|\.cn-days\b|#days\b/)
   assert.doesNotMatch(component, /cn-numbers|#numbers|The trip, in numbers/)
   assert.doesNotMatch(css, /cn-number|#numbers/)
   assert.match(css, /prefers-reduced-motion/)

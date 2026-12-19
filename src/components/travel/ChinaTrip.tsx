@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import ChinaHeroMedia from '@/components/travel/ChinaHeroMedia'
 import TravelImage from '@/components/travel/TravelImage'
-import { getTripStats, googleMapsPlaceUrl, trips } from '@/lib/travel'
+import { getTripStats, trips } from '@/lib/travel'
 import type { Trip, TripMedia } from '@/lib/travel/types'
 
 interface ChinaTripProps {
@@ -67,6 +67,9 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
     }
   }
   const placeNumber = (placeId: string) => String(placeOrder.get(placeId) ?? 0).padStart(2, '0')
+
+  // Day numbers stay global (01–12) even though the days are read per city.
+  const dayNumber = new Map(media.days.map((day, index) => [day.id, index + 1]))
 
   const tickerItems = [
     `${stats.days} days`,
@@ -168,6 +171,9 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
           {trip.chapters.map((chapter) => {
             const leg = cityByLeg.get(chapter.id)
             const cityPhoto = media.cityPhotos?.[chapter.id]
+            // The days belong to the city they were spent in; their numbers
+            // stay global (01–12) so the trip still reads in order.
+            const cityDays = media.days.filter((day) => day.leg === chapter.id)
             return (
               <div className="cn-chapter" key={chapter.id}>
                 <div className="cn-chapter-intro">
@@ -189,90 +195,94 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
                     </figure>
                   )}
                 </div>
-                <ul className="cn-place-grid">
-                  {chapter.placeIds.map((placeId) => {
-                    const place = trip.places.find((item) => item.id === placeId)
-                    if (!place) return null
-                    const photo = media.placePhotos[place.id]
-                    return (
-                      <li className="cn-place" key={place.id}>
-                        <a
-                          className="cn-place-link"
-                          href={googleMapsPlaceUrl(place, trip)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open ${place.name} in Google Maps`}
-                        >
-                          <span className="cn-place-thumb">
+
+                <div className="cn-chapter-places">
+                  <div className="cn-subhead">
+                    <p className="studio-label">The places</p>
+                    <p className="cn-subhead-meta">{chapter.placeIds.length} places</p>
+                  </div>
+                  <ul className="cn-place-grid">
+                    {chapter.placeIds.map((placeId) => {
+                      const place = trip.places.find((item) => item.id === placeId)
+                      if (!place) return null
+                      const photo = media.placePhotos[place.id]
+                      return (
+                        <li className="cn-place" key={place.id}>
+                          <div className="cn-place-figure">
                             {photo ? (
-                              <TravelImage photo={photo} sizes="(max-width: 640px) 45vw, 180px" />
+                              <TravelImage
+                                photo={photo}
+                                sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw"
+                              />
                             ) : (
                               <span className="cn-place-fallback" aria-hidden="true" />
                             )}
                             <span className="cn-place-index">{placeNumber(place.id)}</span>
-                          </span>
-                          <span className="cn-place-copy">
+                          </div>
+                          <div className="cn-place-copy">
                             <h4>{place.name}</h4>
                             <p>{place.note}</p>
-                            <span className="cn-place-map">Map <span aria-hidden="true">↗</span></span>
-                          </span>
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+
+                {cityDays.length > 0 && (
+                  <div className="cn-chapter-days">
+                    <div className="cn-subhead">
+                      <p className="studio-label">The days</p>
+                      <p className="cn-subhead-meta">Day by day</p>
+                    </div>
+                    <ol className="cn-day-list">
+                      {cityDays.map((day) => {
+                        const number = String(dayNumber.get(day.id) ?? 0).padStart(2, '0')
+                        return (
+                          <li className="cn-day" key={day.id}>
+                            <div className="cn-day-rail">
+                              <span className="cn-day-num">{number}</span>
+                              <span className="cn-day-date">{day.label}</span>
+                            </div>
+                            <div className="cn-day-head">
+                              <h4>{day.title}</h4>
+                              <p>{day.summary}</p>
+                            </div>
+
+                            {day.photos.length > 0 && (
+                              <div className={`cn-day-photos cn-day-photos--${day.photos.length}`}>
+                                {day.photos.map((photo) => (
+                                  <figure className="cn-day-photo" key={photo.src}>
+                                    <TravelImage
+                                      photo={photo}
+                                      sizes={
+                                        day.photos.length === 2
+                                          ? '(max-width: 640px) 92vw, 46vw'
+                                          : '(max-width: 640px) 92vw, 31vw'
+                                      }
+                                    />
+                                    <figcaption>{photo.caption}</figcaption>
+                                  </figure>
+                                ))}
+                              </div>
+                            )}
+
+                            {day.note && <p className="cn-day-note">{day.note}</p>}
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  </div>
+                )}
               </div>
             )
           })}
         </section>
 
-        <section className="cn-days" id="days" aria-labelledby="days-title">
-          <SectionHead
-            label="02 / The days"
-            title="The days, in order."
-            note="From the first airport breakfast to the red-eye home: notes and places from the camera roll, day by day."
-            id="days-title"
-          />
-
-          <ol className="cn-day-list">
-            {media.days.map((day, index) => {
-              const city = day.leg ? cityByLeg.get(day.leg) : undefined
-              return (
-                <li className="cn-day" key={day.id}>
-                  <div className="cn-day-rail">
-                    <span className="cn-day-num">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="cn-day-date">{day.label}</span>
-                    {city && <span className="cn-day-city">{city.city}</span>}
-                  </div>
-                  <div className="cn-day-body">
-                    <div className="cn-day-head">
-                      <h3>{day.title}</h3>
-                      <p>{day.summary}</p>
-                    </div>
-
-                    {day.photos.length > 0 && (
-                      <div className={`cn-day-photos cn-day-photos--${day.photos.length}`}>
-                        {day.photos.map((photo) => (
-                          <figure className="cn-day-photo" key={photo.src}>
-                            <TravelImage photo={photo} sizes="(max-width: 1000px) 90vw, 30vw" />
-                            <figcaption>{photo.caption}</figcaption>
-                          </figure>
-                        ))}
-                      </div>
-                    )}
-
-                    {day.note && <p className="cn-day-note">{day.note}</p>}
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
-
         {media.food && (
           <section className="cn-food" id="food" aria-labelledby="food-title">
             <SectionHead
-              label="03 / The table"
+              label="02 / The table"
               title={media.food.title}
               note={media.food.body}
               id="food-title"
