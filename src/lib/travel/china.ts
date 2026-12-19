@@ -172,7 +172,7 @@ export const chinaTrip: Trip = {
       name: 'OneLink Plaza',
       area: 'guangzhou',
       coordinates: [113.25706, 23.11719],
-      note: 'The toy-and-gift wholesale mall (万菱广场) at Yide Road and Jiefang South Road: floors of plush toys, figurines and stationery, with a “large toy superstore” on the 11th floor.',
+      note: 'The toy-and-gift wholesale mall at Yide Road and Jiefang South Road: floors of plush toys, figurines and stationery, with a “large toy superstore” on the 11th floor.',
       mapsQuery: 'OneLink Plaza, 39 Jiefang South Road, Guangzhou',
       source: 'manual',
     },
