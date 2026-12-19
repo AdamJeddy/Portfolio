@@ -90,3 +90,19 @@ body:has(.project-studio) :focus-visible { outline: 3px solid currentColor; outl
   .studio-next h2 img { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .project-studio * { transition: none !important; } }
+
+.studio-case--qeemat .studio-case-grid > div { min-width: 0; }
+.studio-case--qeemat h1 { font-size: clamp(64px, 9vw, 144px); }
+.studio-case--qeemat .studio-case-links { align-items: center; }
+.studio-case--qeemat .studio-action--primary { padding: 0 16px; background: #fff; color: var(--studio-blue); border: 1px solid #fff; }
+.studio-case--qeemat .studio-action--primary:hover { background: var(--studio-paper); }
+.studio-case--qeemat .studio-action--primary:focus-visible { outline-color: #fff; }
+.studio-case--qeemat .studio-action--primary img { filter: none; }
+.studio-product-note { font-size: 14px; line-height: 1.5; margin-top: 20px; max-width: 42ch; }
+.studio-case-grid .studio-product-shot { width: min(100%, 300px); justify-self: center; text-align: center; }
+.studio-product-shot img { border: 1px solid #08090740; border-radius: 20px; background: #fff; }
+.studio-product-features .studio-decisions p { font-size: clamp(18px, 1.65vw, 24px); }
+@media (max-width: 768px) {
+  .studio-case--qeemat h1 { font-size: clamp(52px, 17vw, 100px); }
+  .studio-case-grid .studio-product-shot { width: min(100%, 280px); }
+}
