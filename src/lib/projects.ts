@@ -40,12 +40,9 @@ export const projects: ProjectItem[] = [
   {
     slug: 'qeemat',
     title: 'Qeemat',
-    description: 'Android-first, local-first price tracker for UAE shopping sites with background checks and notifications.',
-    details: [
-      'Qeemat is a React Native + TypeScript price tracking app built for UAE shoppers. Add a product URL from supported stores — Noon, Nike UAE, Sun & Sand Sports, Level Shoes, Ounass, and more — and Qeemat tracks prices locally on-device with AsyncStorage, Android WorkManager background checks, and local notifications for price drops.',
-      'There is no backend, account, or cloud sync. It is a focused tool that keeps product and price data on the device.',
-    ],
+    description: 'Qeemat is an Android app for tracking price drops, watching store pages, and comparing offers across UAE stores.',
     links: [
+      { label: 'Get the Android alpha', href: 'https://github.com/AdamJeddy/Qeemat/releases/tag/v0.7.0-alpha' },
       { label: 'View code', href: 'https://github.com/AdamJeddy/Qeemat' },
     ],
     year: 2026,

@@ -14,7 +14,7 @@ export const homepageProjects = [
   {
     slug: 'qeemat',
     label: 'Featured project',
-    summary: 'A local-first price tracker for UAE shopping.',
+    summary: 'Track prices and watch for new arrivals at UAE stores.',
     src: '/images/signal/qeemat-showcase.webp',
     width: 1200, height: 1100,
     alt: 'Qeemat concept presentation showing a product watchlist and price history.',
