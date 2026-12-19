@@ -14,6 +14,7 @@ interface TravelPageGraphInput {
  */
 export function createTravelGraph({ trip, photo }: TravelPageGraphInput) {
   const url = `${SITE_URL}/travel/${trip.slug}`
+  const tripName = trip.name === trip.country ? trip.name : `${trip.name}, ${trip.country}`
 
   return {
     '@context': 'https://schema.org',
@@ -21,7 +22,7 @@ export function createTravelGraph({ trip, photo }: TravelPageGraphInput) {
       {
         '@type': 'TouristTrip',
         '@id': `${url}#trip`,
-        name: `${trip.name}, ${trip.country}`,
+        name: tripName,
         description: trip.summary,
         url,
         datePublished: toIsoDateTime(trip.publishedAt),
@@ -100,7 +101,7 @@ export function createTravelIndexGraph(trips: Trip[]) {
             position: index + 1,
             item: {
               '@type': 'TouristTrip',
-              name: `${trip.name}, ${trip.country}`,
+              name: trip.name === trip.country ? trip.name : `${trip.name}, ${trip.country}`,
               url: `${SITE_URL}/travel/${trip.slug}`,
               description: trip.summary,
             },

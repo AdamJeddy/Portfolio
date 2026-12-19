@@ -1,4 +1,5 @@
 import { almatyTrip } from './travel/almaty'
+import { chinaTrip } from './travel/china'
 import { newYorkTrip } from './travel/new-york'
 
 export type {
@@ -10,7 +11,7 @@ export type {
 
 import type { TravelPlace, Trip } from './travel/types'
 
-export const trips: Trip[] = [almatyTrip, newYorkTrip].sort((a, b) =>
+export const trips: Trip[] = [almatyTrip, newYorkTrip, chinaTrip].sort((a, b) =>
   b.dates.from.localeCompare(a.dates.from),
 )
 
