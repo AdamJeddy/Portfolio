@@ -462,14 +462,6 @@ export const chinaMedia: TripMedia = {
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQBQCdASogABgAPuFYpk2opSOiN/qoARAcCWMAvkgh0diTf7VhurpBtZ1zCJ+Kq9bzLvWvzfgAAP7TA70o1bL7Cb7DPY+zOhP59xszXc9qrqwQBSve1nYMHgDHEZeHyxQwREDt7aswUPrFzIeciNwaYEw5rJq0L8MAAA=="
     },
-    "shanghai-old-street": {
-      "src": "/images/travel/china/shanghai-old-street",
-      "alt": "The Shanghai Old Street paifang gate spanning the road in the old city.",
-      "caption": "Shanghai Old Street",
-      "width": 3000,
-      "height": 4000,
-      "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBQCdASogACsAPu1gqU6ppSOiNVQIATAdiUAZQAbCoiR/qzNdw2ADv3Q/gp6n2k9wJURjBIAA9wnKDPPcWbSa8k+oPkcvU4MqutMIi+7gkh6hVtU8JP5GbT80aCqYe6tfpvrHdxfW4PKnZTsmMAWDUUc1RMPbBKzTgQt40pPdEG6+ZeQoGHQg+1dfZGO1kmT/MsW2f9Vtlj0OcAAAAA=="
-    },
     "yuyuan-bazaar": {
       "src": "/images/travel/china/yuyuan-bazaar",
       "alt": "The gold-lit upturned roofs and lanterns of the Yuyuan Bazaar at dusk.",
@@ -512,11 +504,11 @@ export const chinaMedia: TripMedia = {
     },
     "french-concession": {
       "src": "/images/travel/china/french-concession",
-      "alt": "Red-brick lane houses draped in wisteria along Wukang Road in the French Concession.",
-      "caption": "Wukang Road, French Concession",
+      "alt": "Golden plane trees shading the lane houses and shopfronts at a Wukang Road corner in the French Concession.",
+      "caption": "Plane trees and lane houses, French Concession",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASogABgAPulmqU2pJiQiMBgMASAdCUAYZor7CcZ1HLrk3HJzPMjNsgAA/jNVot/ux7P5Z0gxMr5yts/A3R7RBThiR6vlW26UhGvWubCM9bm26J3wG+CkKJAOxDTFBDpMx24oojTuLF5EeQAA"
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASogABgAPu1wsFKppiSiqAgBMB2JZACxDTuBI+hVWyxQqYA5XIhKBxGIAAD+jOoC9mpalvMV0n5u0vegvJjMRctvoHJk8z13/yfAvvTSRpSyS1T0Y53mk44Y2hi8onF+a7SjG2Mqz3k278Pwy+a+0YiaZ0mhdu/veyCf1mmsecAAAA=="
     },
     "apoli-itabakery": {
       "src": "/images/travel/china/apoli-itabakery",
@@ -533,14 +525,6 @@ export const chinaMedia: TripMedia = {
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASogABgAPuVgqk2pJaQiMAwBIByJZQC98UaHrLp7vULzXcQyY4KkzCpStQHPfRsgAP7ppL6Rz455U4i6qtt3A9Ye3irQMrWWoCyUc0e1xZ5jo1Ri9YDHFxZeszeW4KRMCngwUpfilzM2PuAAAAA="
-    },
-    "huanlong-camera-market": {
-      "src": "/images/travel/china/d05-cameras",
-      "alt": "Camera bodies and lenses in a glass display counter at Huanlong Camera Market.",
-      "caption": "Camera counters at Huanlong Camera Market",
-      "width": 3000,
-      "height": 4000,
-      "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBgCdASogACsAPu1sqVAppiOiqqoBMB2JYgC1G4oAU1NwCi4VVID5Nyyve9B91/H51Epsc8wLDXM4HdgAAFxn5x5vQAt/eBgURe5xpZebWelNCrnA59P4aC5RSxOccBDqykaR3JRa1WEhp4h4hW5zY8xKTqHzenQ/T0nfyl0PMEgVH8+O7d8mtPWRhBqMwhWVo8I2s0kpgSgpIlXgqEd9NigD7wlKjou9QzQf7jeKWKIAAAA="
     },
     "beijing-road": {
       "src": "/images/travel/china/beijing-road-am",
@@ -566,29 +550,21 @@ export const chinaMedia: TripMedia = {
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABgAPu1qrlCppaQiqAqpMB2JQBadBp2HhmLhXNoXUcOgF2e6Cv+MDao2AAD+6nmdISOIAmo7PkajZ7UR0FzucysVcxRU1pYxG4RdSO08bB3IvqDyDZccKvalQgMupAIFE1jBBT6Ts/9gxr692sodEVkgYDg47FSAnNSFsAAAAA=="
     },
-    "yanyun-west": {
-      "src": "/images/travel/china/d09-yanyun",
-      "alt": "A grey stone archway carved with the characters for Yanyun West, under a canopy of banyan trees.",
-      "caption": "Yanyun West",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASogABgAPu1sr1CppiQiqAqpMB2JYgCuHC73cdY47+ANVI7AXmMDZEOoE1AA7x83jgtvuG0NC5bXRVHKe8/a4iiHqlRvUEPW62GuS1Y772SPheazu68bL4il8yl5Ffao5hX0EtdZFvlTizZwbBnbEvLc+ZpLcYBM7HYCkjLrYA57T4AA"
-    },
-    "zhanxi-market": {
-      "src": "/images/travel/china/zhanxi-night",
-      "alt": "Racks of clothing and red sale signs on the pavement outside the Zhanxi clothing markets at night.",
-      "caption": "Zhanxi Clothing Markets at night",
+    "wantong-market": {
+      "src": "/images/travel/china/wantong-night",
+      "alt": "Racks of clothing and red 50-yuan sale signs outside Wantong Plaza at night, with big billboards above.",
+      "caption": "Wantong Plaza at night",
       "width": 3000,
       "height": 4000,
       "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBgCdASogACsAPulepk2pJSOiMBqtUSAdCUAYfQuvGDc1UR1Ls2J1FmoZYPvfHR+teL4qJVWXFwzUshcvggD++G88KZH5pC8dMgGWblJC/B4C6IoTip3mP+I+K4c9HzpblTSpFI37EJSn3x6RgTKPMjfBI5izCjQSElSyjBB2z8yBqCMwOzg4k3GDv7J57thcVMFPY/KLPg+vxz+qf0Aywlq6kX6zAgtDYobwgAA="
     },
     "wanguo-outlets": {
-      "src": "/images/travel/china/wanguo-street",
-      "alt": "Shoppers outside the Wanguo Outlets mall in Guangzhou, with a red bus at the kerb.",
+      "src": "/images/travel/china/wanguo-outlets",
+      "alt": "The curved glass frontage and gold 万国奥特莱斯 WANGUO OUTLETS sign at the West Gate of the mall, with shoppers on the pavement.",
       "caption": "Wanguo Outlets",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASogABgAPu1op02ppiOiMBgMATAdiWcAzNWvQn5pXqPkcD+fgD9etBONsSe/IAD+8zTOYyFL/tnrkGm5V3rVNWnfSW8rDMUiOwVdbpKLYClLrsMpSKuex5eK36Qc/AAyJ9WbdA0hO7DFdEY8D72msxqw3hIyHJjbcf/70nwOPGh9eGfY5OZgAAAA"
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADQBgCdASogACsAPu1srVIppaQipWsxMB2JaAC7MsdIgHfANrVtYe6ZVu012R1jtIMMhodM/WduPx/y6NLtMgAA/p41MnGKfYf4RRrz175Ek1109ZapF2dMHALV7jjhTrCz+9zHx4GbJTOococS4kvL07zFuUz4vBGoTHbtwuSEIxG6Pn3W90XLMIk5GO6vRyVp0NT78dJn7gL/ucibCI9EnSctEccdpIXWaWxjD74DIWPVM6X5lvT64AA="
     },
     "zhujiang-new-town": {
       "src": "/images/travel/china/d08-river",

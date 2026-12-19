@@ -143,7 +143,6 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
               <span>CN / 01</span>
             </div>
             <dl className="cn-pass-rows">
-              <div><dt>Traveller</dt><dd>Adam Ahsan</dd></div>
               <div><dt>Route</dt><dd>{trip.routeLabel}</dd></div>
               <div><dt>Dates</dt><dd>{trip.dates.label}</dd></div>
               <div><dt>Nights</dt><dd>{nights} across {legs.length} cities</dd></div>

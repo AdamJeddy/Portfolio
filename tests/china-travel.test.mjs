@@ -63,25 +63,32 @@ test('china trip data is the November–December route through three cities', as
   assert.doesNotMatch(data, /escalator/i)
 
   // The page is a city-by-city catalogue now: every chapter lists its places,
-  // and the travel-only stops have been dropped.
+  // and the travel-only stops and cut places have been dropped.
   assert.deepEqual(
     chinaTrip.chapters.map((chapter) => chapter.placeIds.length),
-    [14, 8, 7],
+    [12, 7, 7],
     'places are grouped under Shanghai, Guangzhou and Shenzhen',
   )
   const catalogueIds = new Set(chinaTrip.places.map((place) => place.id))
   for (const chapter of chinaTrip.chapters) {
     for (const id of chapter.placeIds) assert.ok(catalogueIds.has(id), `unknown place id in ${chapter.id}: ${id}`)
   }
-  for (const gone of ['hongqiao-station', 'guangzhou-south', 'shenzhen-airport']) {
+  for (const gone of [
+    'hongqiao-station',
+    'guangzhou-south',
+    'shenzhen-airport',
+    'shanghai-old-street',
+    'huanlong-camera-market',
+    'yanyun-west',
+    'zhanxi-market',
+  ]) {
     assert.ok(!catalogueIds.has(gone), `${gone} should no longer be listed`)
   }
   for (const added of [
-    'shanghai-old-street',
     'yuyuan-bazaar',
     'french-concession',
     'apoli-itabakery',
-    'huanlong-camera-market',
+    'wantong-market',
     'yide-road',
     'canton-tower',
     'lianhua-hill-park',
@@ -90,6 +97,11 @@ test('china trip data is the November–December route through three cities', as
   ]) {
     assert.ok(catalogueIds.has(added), `missing new place: ${added}`)
   }
+  // The night-stall card is Wantong Plaza; the Zhanxi Road crowd stays the city hero.
+  assert.match(data, /name: 'Wantong Clothing Market'/)
+  assert.match(data, /id: 'wanguo-outlets'/)
+  assert.match(data, /Shanghai’s flagship shopping street/)
+  assert.doesNotMatch(data, /Shanghai Old Street|Huanlong|Yanyun West|Zhanxi Clothing Markets/)
 
   // Every place sits in the right part of the country.
   const blocks = [...data.matchAll(/id: '([a-z0-9-]+)',\s*\n\s*name: '([^']+)',\s*\n\s*area: '(shanghai|guangzhou|shenzhen)',\s*\n\s*coordinates: \[\s*([\d.]+),\s*([\d.]+)\s*\]/g)]
@@ -227,7 +239,7 @@ test('china media maps twelve days, city photographs and places to real files', 
   const dataIds = new Set([...data.matchAll(/id: '([a-z0-9-]+)'/g)].map((match) => match[1]))
   const placeBlock = media.match(/"placePhotos": \{([\s\S]*?)\n  \}/)?.[1] ?? ''
   const placeIds = [...placeBlock.matchAll(/^\s{4}"([a-z0-9-]+)":/gm)].map((match) => match[1])
-  assert.equal(placeIds.length, 29, 'twenty-nine place photographs')
+  assert.equal(placeIds.length, 26, 'twenty-six place photographs')
   for (const placeId of placeIds) {
     assert.ok(dataIds.has(placeId), `unknown place id in media map: ${placeId}`)
   }
@@ -279,6 +291,8 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /media\.food/)
   // Places are a plain photo index now — names and notes only, no map links.
   assert.doesNotMatch(component, /googleMapsPlaceUrl|cn-place-link|cn-place-map|Open .* in Google Maps|target="_blank"/)
+  assert.doesNotMatch(component, /<dt>Traveller<\/dt>/, 'the Traveller row is gone from the trip record')
+  assert.match(component, /<dt>Route<\/dt>/)
   assert.match(component, /trip\.photoCount/)
   assert.match(component, /trip\.railKm/)
 
