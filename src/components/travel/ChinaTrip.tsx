@@ -161,7 +161,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
           <SectionHead
             label="01 / The places"
             title="Three cities, north to south."
-            note="Shanghai first, then the high-speed line south to Guangzhou, and a short hop to Shenzhen. Every place the trip stopped, grouped by city."
+            note="First Shanghai then a high speed line south to Guangzhou and a short hop to Shenzhen grouped by city."
             id="places-title"
           />
 

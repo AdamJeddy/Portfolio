@@ -26,8 +26,7 @@ export const chinaTrip: Trip = {
   photoCount: 2014,
   railKm: 1890,
   intro: [
-    'A one-way trip from Shanghai’s old city to Shenzhen’s harbour, with the high-speed line between: the Bund and Yu Garden, glasshouses and plane-tree streets, Zhanxi’s wholesale floors and Dafo’s yellow roofs, the Cloud at the Museum of Contemporary Art and Urban Planning, and a mall in Christmas lights.',
-    'I brought home 2,014 files on two cameras and a phone; these are the frames that survived the cut.',
+    'A one-way trip from Shanghai’s old city to Shenzhen’s harbour, with the high-speed line between: the Bund and Yu Garden, glasshouses and plane-tree streets, Zhanxi’s wholesale floors and Dafo’s yellow roofs.',
   ],
   publishedAt: '2026-12-13',
   updatedAt: '2026-12-16',
@@ -275,7 +274,7 @@ export const chinaTrip: Trip = {
       label: '02 / Guangzhou',
       title: 'Markets and the Pearl River.',
       description:
-        'Four nights of wholesale blocks, old-city lanes and the river: shopping through the day, the skyline after dark.',
+        'Five days of wholesale blocks, old-city lanes and the river: shopping through the day, staring at the skyline after dark.',
       placeIds: [
         'beijing-road',
         'yanyun-west',

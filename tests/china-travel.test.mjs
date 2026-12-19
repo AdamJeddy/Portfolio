@@ -57,7 +57,7 @@ test('china trip data is the November–December route through three cities', as
 
   // The intro is a short, high-level summary without day counts.
   const intro = chinaTrip.intro.join(' ')
-  assert.equal(chinaTrip.intro.length, 2, 'intro is two short paragraphs')
+  assert.equal(chinaTrip.intro.length, 1, 'intro is a single short paragraph')
   assert.ok(intro.split(/\s+/).length <= 90, `intro should stay short, got ${intro.split(/\s+/).length} words`)
   assert.doesNotMatch(intro, /\b(?:days?|nights?)\b/i)
   assert.doesNotMatch(data, /escalator/i)
