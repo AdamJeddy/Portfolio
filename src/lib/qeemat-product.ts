@@ -2,11 +2,11 @@ export const qeematProduct = {
   headline: 'Track price drops, compare offers, and see what’s new at UAE stores.',
   note: 'No account required. Your watchlist and price history stay on your device.',
   screenshot: {
-    src: '/images/projects/qeemat-watched-list.webp',
+    src: '/images/projects/qeemat-watchlist.webp',
     width: 720,
-    height: 1457,
-    alt: 'Qeemat’s Android app showing a watched Zara list with new arrivals marked NEW.',
-    caption: 'A watched Zara list in the Android app',
+    height: 1460,
+    alt: 'Qeemat’s Android Watchlist showing new products from several watched store pages.',
+    caption: 'New finds from multiple stores in the Qeemat Watchlist',
   },
   features: [
     {
