@@ -16,6 +16,8 @@ export interface TravelPlace {
   /** [longitude, latitude] */
   coordinates: [number, number]
   note: string
+  /** Optional plazas or buildings in the same market block, shown as chips under the note. */
+  plazas?: string[]
   /** Overrides the Google Maps search query when the display name is not the POI name. */
   mapsQuery?: string
   source: '2gis' | 'manual'

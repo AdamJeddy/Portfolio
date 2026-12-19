@@ -66,7 +66,7 @@ test('china trip data is the November–December route through three cities', as
   // and the travel-only stops and cut places have been dropped.
   assert.deepEqual(
     chinaTrip.chapters.map((chapter) => chapter.placeIds.length),
-    [12, 7, 7],
+    [12, 8, 7],
     'places are grouped under Shanghai, Guangzhou and Shenzhen',
   )
   const catalogueIds = new Set(chinaTrip.places.map((place) => place.id))
@@ -91,6 +91,7 @@ test('china trip data is the November–December route through three cities', as
     'apoli-itabakery',
     'wantong-market',
     'onelink-plaza',
+    'zhanxi-clothing-city',
     'canton-tower',
     'lianhua-hill-park',
     'shenzhen-civic-center',
@@ -101,6 +102,11 @@ test('china trip data is the November–December route through three cities', as
   // The night-stall card is Wantong Plaza; the Zhanxi Clothing City crowd stays the city hero.
   assert.match(data, /name: 'Wantong Clothing Market'/)
   assert.match(data, /name: 'OneLink Plaza'/)
+  assert.match(data, /name: 'Zhanxi Clothing City'/)
+  assert.ok(
+    /plazas: \['Kindo \(International\) Clothing City', 'Huimei International Clothing City'\]/.test(data),
+    'Zhanxi Clothing City lists Kindo and Huimei as the plazas in its block',
+  )
   assert.match(data, /id: 'wanguo-outlets'/)
   assert.match(data, /Shanghai’s flagship shopping street/)
   assert.doesNotMatch(data, /Shanghai Old Street|Huanlong|Yanyun West|Zhanxi Clothing Markets/)
@@ -241,7 +247,7 @@ test('china media maps twelve days, city photographs and places to real files', 
   const dataIds = new Set([...data.matchAll(/id: '([a-z0-9-]+)'/g)].map((match) => match[1]))
   const placeBlock = media.match(/"placePhotos": \{([\s\S]*?)\n  \}/)?.[1] ?? ''
   const placeIds = [...placeBlock.matchAll(/^\s{4}"([a-z0-9-]+)":/gm)].map((match) => match[1])
-  assert.equal(placeIds.length, 26, 'twenty-six place photographs')
+  assert.equal(placeIds.length, 27, 'twenty-seven place photographs')
   for (const placeId of placeIds) {
     assert.ok(dataIds.has(placeId), `unknown place id in media map: ${placeId}`)
   }
@@ -289,6 +295,8 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /cn-chapter-intro/)
   assert.match(component, /cn-chapter-local/)
   assert.match(component, /cn-place-grid/)
+  assert.match(component, /cn-place-plazas/)
+  assert.match(component, /place\.plazas/)
   assert.match(component, /media\.cityPhotos/)
   assert.match(component, /media\.food/)
   // Places are a plain photo index now — names and notes only, no map links.
@@ -370,6 +378,7 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-subhead/)
   assert.match(css, /\.cn-place-grid/)
   assert.match(css, /\.cn-place-figure/)
+  assert.match(css, /\.cn-place-plazas/)
   assert.match(css, /\.cn-food-grid/)
   // Place photos are full-width 4:3 tiles; the day-by-day styles are gone.
   assert.match(css, /\.cn-place-figure img\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 4 \/ 3;/)

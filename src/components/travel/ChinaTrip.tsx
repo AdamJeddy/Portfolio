@@ -215,6 +215,16 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
                           <div className="cn-place-copy">
                             <h4>{place.name}</h4>
                             <p>{place.note}</p>
+                            {place.plazas && place.plazas.length > 0 && (
+                              <div className="cn-place-plazas">
+                                <p className="cn-place-plazas-label">Plazas in this block</p>
+                                <ul>
+                                  {place.plazas.map((plaza) => (
+                                    <li key={plaza}>{plaza}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
                           </div>
                         </li>
                       )

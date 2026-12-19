@@ -861,6 +861,42 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   color: var(--cn-muted-inverse);
 }
 
+.cn-place-plazas {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cn-line-inverse);
+}
+
+.cn-place-copy .cn-place-plazas-label {
+  margin: 0 0 7px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8.5px;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cn-red-bright);
+}
+
+.cn-place-plazas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cn-place-plazas li {
+  padding: 4px 8px;
+  border: 1px solid var(--cn-line-inverse);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cn-paper);
+}
+
 /* Next -------------------------------------------------------------------- */
 
 .cn-next {

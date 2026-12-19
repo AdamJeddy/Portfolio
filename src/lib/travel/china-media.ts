@@ -550,6 +550,14 @@ export const chinaMedia: TripMedia = {
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABgAPu1qrlCppaQiqAqpMB2JQBadBp2HhmLhXNoXUcOgF2e6Cv+MDao2AAD+6nmdISOIAmo7PkajZ7UR0FzucysVcxRU1pYxG4RdSO08bB3IvqDyDZccKvalQgMupAIFE1jBBT6Ts/9gxr692sodEVkgYDg47FSAnNSFsAAAAA=="
     },
+    "zhanxi-clothing-city": {
+      "src": "/images/travel/china/zhanxi-clothing-city",
+      "alt": "The yellow columns and entrance of Zhanxi Clothing City (Zhanxi Fashion Wholesale Center, Building 2) on Zhanxi Road, with shoppers outside.",
+      "caption": "Zhanxi Clothing City",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBgCdASogACsAPuVcpU2pJSOiOrM4ASAciWQAsR6ABi66OBrqr7Q3QO7XVYRWHpKvSllYywvU9wAA/FLvD+tM7Ntu4ZJP9YmwlZmXIukPR5yRwU+yzK4gjkcKciYoytcOkYzRbQUF3qErOvsA5oZnVcE+4QA2fCIBuL0LE5VLVPwkSmSexKKiA/iaVS7NJDu8vkgNI+bwOK6wAAA="
+    },
     "wantong-market": {
       "src": "/images/travel/china/wantong-night",
       "alt": "Racks of clothing and red 50-yuan sale signs outside Wantong Plaza at night, with big billboards above.",
