@@ -62,17 +62,34 @@ test('china trip data is the November–December route through three cities', as
   assert.doesNotMatch(intro, /\b(?:days?|nights?)\b/i)
   assert.doesNotMatch(data, /escalator/i)
 
-  // The days are read per city now: every day sits under its chapter and the
-  // global day numbers stay in trip order (01–12).
-  const chapterIds = new Set(chinaTrip.chapters.map((chapter) => chapter.id))
-  for (const day of chinaMedia.days) {
-    assert.ok(day.leg && chapterIds.has(day.leg), `${day.id} is not assigned to a city chapter`)
-  }
+  // The page is a city-by-city catalogue now: every chapter lists its places,
+  // and the travel-only stops have been dropped.
   assert.deepEqual(
-    chinaTrip.chapters.map((chapter) => chinaMedia.days.filter((day) => day.leg === chapter.id).length),
-    [5, 4, 3],
-    'days are grouped under Shanghai, Guangzhou and Shenzhen',
+    chinaTrip.chapters.map((chapter) => chapter.placeIds.length),
+    [14, 8, 7],
+    'places are grouped under Shanghai, Guangzhou and Shenzhen',
   )
+  const catalogueIds = new Set(chinaTrip.places.map((place) => place.id))
+  for (const chapter of chinaTrip.chapters) {
+    for (const id of chapter.placeIds) assert.ok(catalogueIds.has(id), `unknown place id in ${chapter.id}: ${id}`)
+  }
+  for (const gone of ['hongqiao-station', 'guangzhou-south', 'shenzhen-airport']) {
+    assert.ok(!catalogueIds.has(gone), `${gone} should no longer be listed`)
+  }
+  for (const added of [
+    'shanghai-old-street',
+    'yuyuan-bazaar',
+    'french-concession',
+    'apoli-itabakery',
+    'huanlong-camera-market',
+    'yide-road',
+    'canton-tower',
+    'lianhua-hill-park',
+    'shenzhen-civic-center',
+    'ping-an-finance-centre',
+  ]) {
+    assert.ok(catalogueIds.has(added), `missing new place: ${added}`)
+  }
 
   // Every place sits in the right part of the country.
   const blocks = [...data.matchAll(/id: '([a-z0-9-]+)',\s*\n\s*name: '([^']+)',\s*\n\s*area: '(shanghai|guangzhou|shenzhen)',\s*\n\s*coordinates: \[\s*([\d.]+),\s*([\d.]+)\s*\]/g)]
@@ -89,14 +106,15 @@ test('china trip data is the November–December route through three cities', as
     assert.ok(Number(lat) >= range.lat[0] && Number(lat) <= range.lat[1], `${name} latitude out of range: ${lat}`)
   }
 
-  // The day and city copy attributes the photographs and the corrected clock.
+  // Place and city copy attributes the photographs and the corrected clock.
   assert.match(data, /corrected timestamps/)
   assert.match(data, /Photographs by Adam Ahsan/)
   assert.match(data, /id: 'the-bund'/)
   assert.match(data, /id: 'yu-garden'/)
   assert.match(data, /id: 'dafo-temple'/)
   assert.match(data, /id: 'mocape'/)
-  assert.match(data, /id: 'guangzhou-south'/)
+  assert.match(data, /id: 'canton-tower'/)
+  assert.match(data, /id: 'apoli-itabakery'/)
   assert.doesNotMatch(data, /&apos;/)
 })
 
@@ -209,7 +227,7 @@ test('china media maps twelve days, city photographs and places to real files', 
   const dataIds = new Set([...data.matchAll(/id: '([a-z0-9-]+)'/g)].map((match) => match[1]))
   const placeBlock = media.match(/"placePhotos": \{([\s\S]*?)\n  \}/)?.[1] ?? ''
   const placeIds = [...placeBlock.matchAll(/^\s{4}"([a-z0-9-]+)":/gm)].map((match) => match[1])
-  assert.equal(placeIds.length, 22, 'twenty-two place photographs')
+  assert.equal(placeIds.length, 29, 'twenty-nine place photographs')
   for (const placeId of placeIds) {
     assert.ok(dataIds.has(placeId), `unknown place id in media map: ${placeId}`)
   }
@@ -264,19 +282,19 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(component, /trip\.photoCount/)
   assert.match(component, /trip\.railKm/)
 
-  // The old standalone days chapter is folded into the city chapters: places
-  // and days sit together under 01 / The places, and the table moves up to 02.
+  // The page is a city-by-city catalogue: the standalone days chapter and the
+  // in-chapter day-by-day lists are gone; the table moves up to 02.
   assert.match(component, /label="01 \/ The places"/)
   assert.match(component, /id="places"/)
   assert.equal([...component.matchAll(/id="places"/g)].length, 1, 'one places section')
   assert.doesNotMatch(component, /Arrived|First stop|Last stop|cn-leg-list|04 \/ The places|The route/)
-  assert.match(component, /media\.days\.filter\(\(day\) => day\.leg === chapter\.id\)/, 'days are grouped by city')
-  assert.match(component, /dayNumber\.get\(day\.id\)/, 'day numbers stay global while days are read per city')
+  assert.doesNotMatch(component, /media\.days|cn-day|The days|Day by day|dayNumber/, 'the page is no longer day by day')
   assert.doesNotMatch(
     component,
     /02 \/ The days|03 \/ The table|cn-days|id="days"|The days, in order/,
     'the standalone days chapter is gone',
   )
+  assert.match(component, /chapter\.placeIds\.map/)
   assert.match(component, /label="02 \/ The table"/)
   assert.doesNotMatch(component, /0[3-9] \/ The/, 'the page ends at section 02')
   assert.ok(component.indexOf('01 / The places') < component.indexOf('02 / The table'), 'places come before the table')
@@ -336,12 +354,10 @@ test('the china route layout is wired into the trip route, media registry and si
   assert.match(css, /\.cn-subhead/)
   assert.match(css, /\.cn-place-grid/)
   assert.match(css, /\.cn-place-figure/)
-  assert.match(css, /\.cn-day/)
   assert.match(css, /\.cn-food-grid/)
-  // The days are part of the dark places chapter, and both photo sets are full-width.
-  assert.match(css, /\.cn-day-photo img\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 4 \/ 3;/)
+  // Place photos are full-width 4:3 tiles; the day-by-day styles are gone.
   assert.match(css, /\.cn-place-figure img\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 4 \/ 3;/)
-  assert.doesNotMatch(css, /\.cn-place-link|\.cn-place-map|\.cn-place-thumb|\.cn-days\b|#days\b/)
+  assert.doesNotMatch(css, /\.cn-place-link|\.cn-place-map|\.cn-place-thumb|\.cn-day|\.cn-days\b|#days\b/)
   assert.doesNotMatch(component, /cn-numbers|#numbers|The trip, in numbers/)
   assert.doesNotMatch(css, /cn-number|#numbers/)
   assert.match(css, /prefers-reduced-motion/)

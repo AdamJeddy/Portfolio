@@ -79,27 +79,27 @@ export const chinaMedia: TripMedia = {
       "photos": [
         {
           "src": "/images/travel/china/d02-roof",
-          "alt": "The red-painted steel facades and planted terraces of the Roof building in Shanghai.",
-          "caption": "The Roof, and its two thousand five hundred planters",
+          "alt": "The red-painted steel facades and planted terraces of The Roof in Xintiandi.",
+          "caption": "The Roof, Xintiandi",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACwBQCdASogABgAPu1irVAppSQisBgIATAdiWYAnTKEfgA597gYDJTghrRXOWUYhe3/VouNjAAA8/Hrlo8tRVc2m72GQH/1BUyc1HizNGLcrDAaOKCLQmQL52UYa3PHMVymgmFBZaBjnJm0anIndidz0eAZarrV2lInFKGrHDvPdKMM0pquZz9foAA="
         },
         {
           "src": "/images/travel/china/d02-trees",
-          "alt": "The stepped concrete building of 1,000 Trees on Suzhou Creek, with a tree on every column top.",
-          "caption": "1,000 Trees on Suzhou Creek",
-          "width": 4000,
-          "height": 3000,
-          "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBQCdASogABgAPu1qq0+ppiOiKA1RMB2JYwCuVUE50AP7NadRBfMK/FTwIcZmjTJD7vmeAADC0770fmqJcUSP1vBjkxJy07SMlwUVVByADYfoSHfE24P1R3hW0qZqbtc4+z7hvJzU0h4sei2lLtXIRJimQ4AA"
+          "alt": "The terraced, tree-planted facade of 1000 Trees rising above Suzhou Creek under a clear blue sky.",
+          "caption": "1000 Trees from across Suzhou Creek",
+          "width": 3000,
+          "height": 4000,
+          "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBgCdASogACsAPuVeo02pLqMiNVgMAdAciUAWWYmxyPGT7TBf28UOnJRdfxMPujd2oCVnvNTjUW6AAP7owqvDhmXdnaLTHH8GyRTmwLpweA+rPOy1t7R65B9vKTTROSd+i3jfqq4gFsSSDzYWy6ERAnvtXQy4rgHezNb4wWYxRfq0JNtQSPaaU9NS8LRNNBZ1VnAwgAA="
         },
         {
           "src": "/images/travel/china/d02-nanjing",
-          "alt": "A gold-lit Beaux-Arts department store on Nanjing Road at night, with crowds on the street.",
-          "caption": "Nanjing Road after dark",
+          "alt": "Crowds on Nanjing Road pedestrian street at night, with gold-lit buildings on either side.",
+          "caption": "Nanjing Road at night",
           "width": 4000,
           "height": 3000,
-          "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABgAPu1mqk2ppaQiMAgBMB2JaACxDL/JWACY6l9dtD9OqK7zOTeU/+SZaIAA/v4WBnpKOEFCKd+wJQKxk6oKhQ0zeH5SKfrS/f74yZpU/cmRnNxPA1lf2hUsgpCdNE8KP1/zVLEOFe/rNPCGdIrKWxriKNxUwgfDPMwxjyKBPIrGtRV9k27Kb2AAAA=="
+          "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASogABgAPu1krE4ppaSiKA1RMB2JaACw7EVmUqTWaFpBJsXsYSZobMzfi14kAAD+5Mo+q/Bd+EWl7CsQzHe19TZqjl1WonJxntB7H5amwv9yXmbUl2INylbAtft3t566HITdAO2lf5W9sDFU+W3ElRVMp/lIMH1Sb1td7xPAPuqJ0pMPhgA="
         }
       ]
     },
@@ -122,16 +122,16 @@ export const chinaMedia: TripMedia = {
         },
         {
           "src": "/images/travel/china/d03-wukang",
-          "alt": "Wukang Mansion, the flatiron apartment block, seen from across the junction under plane trees.",
+          "alt": "Wukang Mansion, the wedge-shaped brick apartment block, seen from across the junction under a blue sky.",
           "caption": "Wukang Mansion",
           "width": 4000,
           "height": 3000,
-          "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASogABgAPu1oqk2ppqQiMAgBMB2JZQCw7CHUvmmM21WxYwv0yPFjDekIdCrhQAAA/suGaa+hRjrIkPzu4zpkdxSAGvXwGMc4SUtAVCHOOD0TpBP81LmQVvcKNwr4CQTKt479j+YPT+lJBLK4K9ddGRH9KHeHPkAA"
+          "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASogABgAPu1mqE2ppiOiMBgMATAdiWoAnSDIAS+vvi9ghnE7OkhQEQjAwAD+FImSGMaIfsn5dY5olRfG3tSTESX64xYISE0CANavNhXV4f/ZzZsPd0TnnQdpzuag6Ky0/Jlhn+FgTyq+qMW60NSe3Mo8XVcrFqOPdUitIO3Y4Ijf/E/18y0PgxKZUzU5pe1AAAA="
         },
         {
           "src": "/images/travel/china/d03-huaihai",
-          "alt": "The UNIQLO flagship billboard on Huaihai Road at night, with a busy pavement below.",
-          "caption": "Huaihai Road, where every third shop is a flagship",
+          "alt": "A flagship billboard on Huaihai Road at night, with a busy pavement below.",
+          "caption": "Huaihai Road at night",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASogABgAPuVgqk2pJaQiMAwBIByJZQC98UaHrLp7vULzXcQyY4KkzCpStQHPfRsgAP7ppL6Rz455U4i6qtt3A9Ye3irQMrWWoCyUc0e1xZ5jo1Ri9YDHFxZeszeW4KRMCngwUpfilzM2PuAAAAA="
@@ -157,16 +157,16 @@ export const chinaMedia: TripMedia = {
         },
         {
           "src": "/images/travel/china/d04-garden",
-          "alt": "The classical entrance gate of Yu Garden, dark eaves and a bronze figure at the threshold.",
-          "caption": "Through the moon gate",
-          "width": 4000,
-          "height": 3000,
-          "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQBQCdASogABgAPuFYpk2opSOiN/qoARAcCWMAvkgh0diTf7VhurpBtZ1zCJ+Kq9bzLvWvzfgAAP7TA70o1bL7Cb7DPY+zOhP59xszXc9qrqwQBSve1nYMHgDHEZeHyxQwREDt7aswUPrFzIeciNwaYEw5rJq0L8MAAA=="
+          "alt": "Pavilions and a rock garden reflected in the pond at Yu Garden, with a modern tower behind.",
+          "caption": "Yu Garden",
+          "width": 3000,
+          "height": 4000,
+          "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBwCdASogACsAPulapE2pJKMiNVgMASAdCWMAnTP8AkYxiRUNTaAS99o1Z/gjy8xhGwCbIWrxeggynTUiT1vNKAAA/q6KcKpGfkUaKswT89jg7fR/Q4u+GRWyvSITtyALkooi2YFADBhrFQAgtnwr6K0Av1jRidlAu5jfM1LRD4jVIF+GP2NvP1MjoXv9rlfol8Lk9w5sWmwi40drBR+wygCEsAAA"
         },
         {
           "src": "/images/travel/china/d04-bund",
           "alt": "The Pudong skyline at night from the Bund, with the Oriental Pearl Tower and a lit river below.",
-          "caption": "Shanghai's postcard, from the other side of the water",
+          "caption": "The Bund at night",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASogABgAPu1kqk4ppaQiMAgBMB2JZwAAetJ4R8K6w68AAP7wdHcQYPRR7muFSnNv+bMP60vnxRe7FpPed08IiUrXohWUyViAAAA="
@@ -192,8 +192,8 @@ export const chinaMedia: TripMedia = {
         },
         {
           "src": "/images/travel/china/d05-cameras",
-          "alt": "Camera bodies and lenses on a glass counter in a Shanghai camera shop.",
-          "caption": "A serious camera shop",
+          "alt": "Camera bodies and lenses in a glass display counter at Huanlong Camera Market.",
+          "caption": "Camera counters at Huanlong Camera Market",
           "width": 3000,
           "height": 4000,
           "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBgCdASogACsAPu1sqVAppiOiqqoBMB2JYgC1G4oAU1NwCi4VVID5Nyyve9B91/H51Epsc8wLDXM4HdgAAFxn5x5vQAt/eBgURe5xpZebWelNCrnA59P4aC5RSxOccBDqykaR3JRa1WEhp4h4hW5zY8xKTqHzenQ/T0nfyl0PMEgVH8+O7d8mtPWRhBqMwhWVo8I2s0kpgSgpIlXgqEd9NigD7wlKjou9QzQf7jeKWKIAAAA="
@@ -305,11 +305,11 @@ export const chinaMedia: TripMedia = {
         },
         {
           "src": "/images/travel/china/d08-river",
-          "alt": "The Zhujiang New Town skyline at night from across the Pearl River, with the IFC and CTF towers lit.",
-          "caption": "Zhujiang New Town across the water",
+          "alt": "The IFC and CTF towers of Zhujiang New Town lit up at night.",
+          "caption": "Zhujiang New Town at night",
           "width": 4000,
           "height": 3000,
-          "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASogABgAPu1kqk+ppSOiMBgIATAdiUAWHY0rioMWgKHKIp1YiRPRjrvp2S2uAAD+/EXyvusY72kqdWaWoMjNxNsBvQjd+8fEFflpNTLoxH6ArPsck+CnMYder0uJDuDSBIoRrgOr0jAj0bP0cEJfb1tfp5QSPTRouKOjW90WnAKO3U4OeeAAAA=="
+          "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASogABgAPuVepU2pJSOiMAwBIByJZQAAccFufSF7Se0AUPJAAAD+7+h89NGYlgQ+VcFF477i86nsXS6gdFOkZ/svFzbnhHBeKAA="
         }
       ]
     },
@@ -324,8 +324,8 @@ export const chinaMedia: TripMedia = {
       "photos": [
         {
           "src": "/images/travel/china/d09-lanterns",
-          "alt": "Red lanterns strung over a crowded food street in old Guangzhou.",
-          "caption": "Red lanterns over the food street",
+          "alt": "Stalls hung with red lanterns under the arcade on Yide Road.",
+          "caption": "Red lanterns on Yide Road",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASogABgAPu1qrVCppaQiqAqpMB2JbAC06A863FaStsC90PfuxINUJO/AohAA/rvxuiN6RZPYG9w6pTC/DcT6S9UaShMQnm3rwuZrIabikVsOiRHM4xRTNk0aIePBDJJVwDox1hjY+EhKPSz854miuYZ/83TUdqk+4MJoAA=="
@@ -333,7 +333,7 @@ export const chinaMedia: TripMedia = {
         {
           "src": "/images/travel/china/d09-yanyun",
           "alt": "A grey stone archway carved with the characters for Yanyun West, under a canopy of banyan trees.",
-          "caption": "Under the banyans of Yanyun West",
+          "caption": "Yanyun West",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASogABgAPu1sr1CppiQiqAqpMB2JYgCuHC73cdY47+ANVI7AXmMDZEOoE1AA7x83jgtvuG0NC5bXRVHKe8/a4iiHqlRvUEPW62GuS1Y772SPheazu68bL4il8yl5Ffao5hX0EtdZFvlTizZwbBnbEvLc+ZpLcYBM7HYCkjLrYA57T4AA"
@@ -341,7 +341,7 @@ export const chinaMedia: TripMedia = {
         {
           "src": "/images/travel/china/d09-dafo",
           "alt": "The yellow-glazed double-eaved halls of Dafo Temple, with incense smoke and worshippers in the courtyard.",
-          "caption": "Incense and yellow roofs at Dafo Temple",
+          "caption": "Dafo Temple",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABgAPu1qrlCppaQiqAqpMB2JQBadBp2HhmLhXNoXUcOgF2e6Cv+MDao2AAD+6nmdISOIAmo7PkajZ7UR0FzucysVcxRU1pYxG4RdSO08bB3IvqDyDZccKvalQgMupAIFE1jBBT6Ts/9gxr692sodEVkgYDg47FSAnNSFsAAAAA=="
@@ -375,8 +375,8 @@ export const chinaMedia: TripMedia = {
         },
         {
           "src": "/images/travel/china/d10-shennan",
-          "alt": "A wide banyan-shaded pavement along Shennan Boulevard in Shenzhen, with a traffic-control board on the kerb.",
-          "caption": "Banyan shade on Shennan Boulevard",
+          "alt": "A wide banyan-shaded pavement along Shennan Boulevard in Shenzhen.",
+          "caption": "Shennan Boulevard",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1mpk4ppaMiMBgMATAdiWMAwNxY/9zSnnjZvcNGfeJC5fNadF2uu9YwAP7pVSn/3lJmlUYh0Gr+YInrdGYgtitZMsmiGx/RW7Oon0pZLCbxxyF0PRYQ18yVaUwMsMvnVRGbGUCZuZOUX9XZFXInHd7LtyHXOy0ZAAA="
@@ -403,18 +403,18 @@ export const chinaMedia: TripMedia = {
         {
           "src": "/images/travel/china/d11-mosque",
           "alt": "The white star-patterned facade and needle minaret of the Shenzhen Mosque above the trees.",
-          "caption": "The minaret at Meilin",
+          "caption": "Shenzhen Mosque",
           "width": 4000,
           "height": 3000,
           "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASogABgAPuVcpE2pJSOiMAwBIByJZQC90BuMo2XfiIKGUZmWQuSbwQ3ml/OtkAAA/r+My2f3XaWq/Sv9Pn81sUXroiADH8RBpW6nu2evsfNxKsdLGfpAvH1wBrTdzeLFJd/TDM3kVuvjPtUwjhAAAA=="
         },
         {
           "src": "/images/travel/china/d11-mixc",
-          "alt": "A mall street with a huge red Christmas screen, palm trees and storefronts in Shenzhen.",
-          "caption": "Christmas on the mall street, thirty degrees",
-          "width": 4000,
-          "height": 3000,
-          "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASogABgAPuVep02pJSOiN/VYASAciUAYmwFvVdti58nVZx9+O0HwnINoWAD9mjwrinOSUZzw6earw7/hMx0rjMLsyOp4r9fQNSIGnRHy9n4agEnApXEmoOTYKuN7RRZZzzADKvqFfICAYPnPHFTAAA=="
+          "alt": "An elevated walkway and palm-lined street outside the MixC Shenzhen mall.",
+          "caption": "MixC Shenzhen",
+          "width": 3000,
+          "height": 4000,
+          "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBgCdASogACsAPtVao02oJaMiOrmYAQAaiWcAyNRbLnqgieEHsPaP6PJWSeYPzcneyIlQ2eV8sG/qwAD+8rStbHgcmxLA9oeRuU2LwD0JlwIIaw8ahAXIULE71aj9omRseGcIgJnAt2ZtgPg7LjyqvWaTIqzgNfexyHynlqpQEBWx2j6rA4H/rWazOd1NLMiFRmJ8CXagAA=="
         }
       ]
     },
@@ -433,151 +433,215 @@ export const chinaMedia: TripMedia = {
     "the-bund": {
       "src": "/images/travel/china/d04-bund",
       "alt": "The Pudong skyline at night from the Bund, with the Oriental Pearl Tower and a lit river below.",
-      "caption": "Shanghai's postcard, from the other side of the water",
+      "caption": "The Bund at night",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASogABgAPu1kqk4ppaQiMAgBMB2JZwAAetJ4R8K6w68AAP7wdHcQYPRR7muFSnNv+bMP60vnxRe7FpPed08IiUrXohWUyViAAAA="
     },
+    "nanjing-road": {
+      "src": "/images/travel/china/d02-nanjing",
+      "alt": "Crowds on Nanjing Road pedestrian street at night, with gold-lit buildings on either side.",
+      "caption": "Nanjing Road at night",
+      "width": 4000,
+      "height": 3000,
+      "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASogABgAPu1krE4ppaSiKA1RMB2JaACw7EVmUqTWaFpBJsXsYSZobMzfi14kAAD+5Mo+q/Bd+EWl7CsQzHe19TZqjl1WonJxntB7H5amwv9yXmbUl2INylbAtft3t566HITdAO2lf5W9sDFU+W3ElRVMp/lIMH1Sb1td7xPAPuqJ0pMPhgA="
+    },
     "yu-garden": {
       "src": "/images/travel/china/d04-garden",
-      "alt": "The classical entrance gate of Yu Garden, dark eaves and a bronze figure at the threshold.",
-      "caption": "Through the moon gate",
+      "alt": "Pavilions and a rock garden reflected in the pond at Yu Garden, with a modern tower behind.",
+      "caption": "Yu Garden",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBwCdASogACsAPulapE2pJKMiNVgMASAdCWMAnTP8AkYxiRUNTaAS99o1Z/gjy8xhGwCbIWrxeggynTUiT1vNKAAA/q6KcKpGfkUaKswT89jg7fR/Q4u+GRWyvSITtyALkooi2YFADBhrFQAgtnwr6K0Av1jRidlAu5jfM1LRD4jVIF+GP2NvP1MjoXv9rlfol8Lk9w5sWmwi40drBR+wygCEsAAA"
+    },
+    "city-god-temple": {
+      "src": "/images/travel/china/city-god-temple",
+      "alt": "The carved stone gate and upturned roof of the City God Temple on Fangbang Road.",
+      "caption": "City God Temple",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQBQCdASogABgAPuFYpk2opSOiN/qoARAcCWMAvkgh0diTf7VhurpBtZ1zCJ+Kq9bzLvWvzfgAAP7TA70o1bL7Cb7DPY+zOhP59xszXc9qrqwQBSve1nYMHgDHEZeHyxQwREDt7aswUPrFzIeciNwaYEw5rJq0L8MAAA=="
     },
-    "city-god-temple": {
-      "src": "/images/travel/china/city-god-temple",
-      "alt": "The chandelier and gilded shrines inside a hall of the City God Temple, with worshippers bowing.",
-      "caption": "Incense, gilt and quiet",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBQCdASogABgAPu1mqU2ppaQiMBgMATAdiUAXYAaLvrKoq5dQsd9nJ/LrCWPQQehWAb2oDAD+9COw7WQGLAL/d20ccjbcRySvay7+amGt2LWCTUREEplkwnAbu4JcCfyPk3wH9igOC0FrH68rF3mLxOmJF2zo7wJ1sMyAHgQ/vM9u7RIvYrzwgYAAAA=="
+    "shanghai-old-street": {
+      "src": "/images/travel/china/shanghai-old-street",
+      "alt": "The Shanghai Old Street paifang gate spanning the road in the old city.",
+      "caption": "Shanghai Old Street",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBQCdASogACsAPu1gqU6ppSOiNVQIATAdiUAZQAbCoiR/qzNdw2ADv3Q/gp6n2k9wJURjBIAA9wnKDPPcWbSa8k+oPkcvU4MqutMIi+7gkh6hVtU8JP5GbT80aCqYe6tfpvrHdxfW4PKnZTsmMAWDUUc1RMPbBKzTgQt40pPdEG6+ZeQoGHQg+1dfZGO1kmT/MsW2f9Vtlj0OcAAAAA=="
     },
-    "nanjing-road": {
-      "src": "/images/travel/china/d02-nanjing",
-      "alt": "A gold-lit Beaux-Arts department store on Nanjing Road at night, with crowds on the street.",
-      "caption": "Nanjing Road after dark",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABgAPu1mqk2ppaQiMAgBMB2JaACxDL/JWACY6l9dtD9OqK7zOTeU/+SZaIAA/v4WBnpKOEFCKd+wJQKxk6oKhQ0zeH5SKfrS/f74yZpU/cmRnNxPA1lf2hUsgpCdNE8KP1/zVLEOFe/rNPCGdIrKWxriKNxUwgfDPMwxjyKBPIrGtRV9k27Kb2AAAA=="
-    },
-    "wukang-mansion": {
-      "src": "/images/travel/china/d03-wukang",
-      "alt": "Wukang Mansion, the flatiron apartment block, seen from across the junction under plane trees.",
-      "caption": "Wukang Mansion",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASogABgAPu1oqk2ppqQiMAgBMB2JZQCw7CHUvmmM21WxYwv0yPFjDekIdCrhQAAA/suGaa+hRjrIkPzu4zpkdxSAGvXwGMc4SUtAVCHOOD0TpBP81LmQVvcKNwr4CQTKt479j+YPT+lJBLK4K9ddGRH9KHeHPkAA"
-    },
-    "huaihai-road": {
-      "src": "/images/travel/china/d03-huaihai",
-      "alt": "The UNIQLO flagship billboard on Huaihai Road at night, with a busy pavement below.",
-      "caption": "Huaihai Road, where every third shop is a flagship",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASogABgAPuVgqk2pJaQiMAwBIByJZQC98UaHrLp7vULzXcQyY4KkzCpStQHPfRsgAP7ppL6Rz455U4i6qtt3A9Ye3irQMrWWoCyUc0e1xZ5jo1Ri9YDHFxZeszeW4KRMCngwUpfilzM2PuAAAAA="
-    },
-    "thousand-trees": {
-      "src": "/images/travel/china/d02-trees",
-      "alt": "The stepped concrete building of 1,000 Trees on Suzhou Creek, with a tree on every column top.",
-      "caption": "1,000 Trees on Suzhou Creek",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBQCdASogABgAPu1qq0+ppiOiKA1RMB2JYwCuVUE50AP7NadRBfMK/FTwIcZmjTJD7vmeAADC0770fmqJcUSP1vBjkxJy07SMlwUVVByADYfoSHfE24P1R3hW0qZqbtc4+z7hvJzU0h4sei2lLtXIRJimQ4AA"
+    "yuyuan-bazaar": {
+      "src": "/images/travel/china/yuyuan-bazaar",
+      "alt": "The gold-lit upturned roofs and lanterns of the Yuyuan Bazaar at dusk.",
+      "caption": "Yuyuan Bazaar",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBgCdASogACsAPu1ip04ppaMiMBVdUTAdiUAVyf5RI/JpP5ayFmf9he7gWpOnS3PFshoMB8mmx+ZK6X7jp3gA/vHMjbuySD/wAhrXW9EiT10FpLfkk0FlTPWzpPihCiv/oRvoEmzVzcZSsyUsRk8YSLkpefCd9C+WBMwM1EKHXVQ5eeKHEd+fjxA2EEEVLxhQGCoZnjR0nkZYDn0Mt4OiXvphD+yw8NDrCKlHUAAAAA=="
     },
     "the-roof": {
       "src": "/images/travel/china/d02-roof",
-      "alt": "The red-painted steel facades and planted terraces of the Roof building in Shanghai.",
-      "caption": "The Roof, and its two thousand five hundred planters",
+      "alt": "The red-painted steel facades and planted terraces of The Roof in Xintiandi.",
+      "caption": "The Roof, Xintiandi",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACwBQCdASogABgAPu1irVAppSQisBgIATAdiWYAnTKEfgA597gYDJTghrRXOWUYhe3/VouNjAAA8/Hrlo8tRVc2m72GQH/1BUyc1HizNGLcrDAaOKCLQmQL52UYa3PHMVymgmFBZaBjnJm0anIndidz0eAZarrV2lInFKGrHDvPdKMM0pquZz9foAA="
     },
+    "thousand-trees": {
+      "src": "/images/travel/china/d02-trees",
+      "alt": "The terraced, tree-planted facade of 1000 Trees rising above Suzhou Creek under a clear blue sky.",
+      "caption": "1000 Trees from across Suzhou Creek",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBgCdASogACsAPuVeo02pLqMiNVgMAdAciUAWWYmxyPGT7TBf28UOnJRdfxMPujd2oCVnvNTjUW6AAP7owqvDhmXdnaLTHH8GyRTmwLpweA+rPOy1t7R65B9vKTTROSd+i3jfqq4gFsSSDzYWy6ERAnvtXQy4rgHezNb4wWYxRfq0JNtQSPaaU9NS8LRNNBZ1VnAwgAA="
+    },
     "shanghai-greenhouse-garden": {
       "src": "/images/travel/china/greenhouse-detail",
-      "alt": "A ceiling of thousands of stainless-steel discs above a palm in the Shanghai Greenhouse Garden visitor centre.",
-      "caption": "The ceiling alone was worth the ticket",
+      "alt": "Tall trees and a walkway under the glass canopy of the rainforest house at Shanghai Greenhouse Garden.",
+      "caption": "Inside the rainforest glasshouse",
       "width": 3000,
       "height": 4000,
-      "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBgCdASogACsAPu1ur1CppqQiqqgBMB2JZwDD6Fw9HNE9FpJ/x87jwcZsBEhti9/+oGg7y6BgwUtaTkAA/vvgp2aSmaEXwY31oXA6SCOVjyPJxNHJkh5GuUeyLfO4vS3lST3DcRFOWtOkD/OXxF8JSXcVCqF/Wk/uWkNTt62bONagcPfHx6QI8Iif79KuhrM/p79VFVrSEDJplNEAAA=="
+      "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBwCdASogACsAPu1mpk2ppaMiMBqqqTAdiWMAv2vHxaqzx8WX4Jtw/TvsFc9rvm3rhA09g/4gZZuos1YO+Yy9YssAAP7L+8p+uR90+Q7VO0jJh4Ch2pBSBX1KalfPgfarMrU+9PFss3ml/vQW043YqrXW4LJ5f77vp7im4WllKm6oSv9DZ+LCWWbz5O7TP/CVpB5knqKMcVfKcJNO4x1JkKGVv9yw10XKAA=="
     },
-    "hongqiao-station": {
-      "src": "/images/travel/china/d06-hongqiao",
-      "alt": "The ribbed concrete roof and skylights of Shanghai Hongqiao Railway Station.",
-      "caption": "Hongqiao's roof does most of the work",
+    "wukang-mansion": {
+      "src": "/images/travel/china/d03-wukang",
+      "alt": "Wukang Mansion, the wedge-shaped brick apartment block, seen from across the junction under a blue sky.",
+      "caption": "Wukang Mansion",
+      "width": 4000,
+      "height": 3000,
+      "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASogABgAPu1mqE2ppiOiMBgMATAdiWoAnSDIAS+vvi9ghnE7OkhQEQjAwAD+FImSGMaIfsn5dY5olRfG3tSTESX64xYISE0CANavNhXV4f/ZzZsPd0TnnQdpzuag6Ky0/Jlhn+FgTyq+qMW60NSe3Mo8XVcrFqOPdUitIO3Y4Ijf/E/18y0PgxKZUzU5pe1AAAA="
+    },
+    "french-concession": {
+      "src": "/images/travel/china/french-concession",
+      "alt": "Red-brick lane houses draped in wisteria along Wukang Road in the French Concession.",
+      "caption": "Wukang Road, French Concession",
+      "width": 4000,
+      "height": 3000,
+      "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASogABgAPulmqU2pJiQiMBgMASAdCUAYZor7CcZ1HLrk3HJzPMjNsgAA/jNVot/ux7P5Z0gxMr5yts/A3R7RBThiR6vlW26UhGvWubCM9bm26J3wG+CkKJAOxDTFBDpMx24oojTuLF5EeQAA"
+    },
+    "apoli-itabakery": {
+      "src": "/images/travel/china/apoli-itabakery",
+      "alt": "The candle-lit stone counter at Apoli Itabakery, covered in trays of breads and pastries.",
+      "caption": "Apoli Itabakery",
       "width": 3000,
       "height": 4000,
-      "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBgCdASogACsAPu1kpk4ppaMiMBVdUTAdiWcA0QiBU+qpBMzFpuFFl+X64E6NtSIpf5jc1aIhEmyjsAD+7pFLuyxoNbH1W0BWqpR0l0QZtSfpZDvM43wodAIAMiJjI6CtYccf023rDVZ+PPiG/1MwpGa25gjOPHVBF8L93knTGdqaPh34ZKCwTvYtnnqGK6AAAA=="
+      "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBgCdASogACsAPtFaok2oJaMiOrmYAQAaCWMAnTOpxFzKECFD+ywVZ/CsH//wFNEp0Z5O4fZE/GkvTzC3AQAA/vaH5SBRmCuBhHr1QqYmVE7IyMhFeaZsa/yfYEQbluVddl5GQsYpm17zykPcPuf9ZQhMQFLuhXToOUpFVh9Py3wcnxQdOVaBtxTTk/pgFwdDtRE9FKpnW8arylqV0+NiA+jgAA=="
+    },
+    "huaihai-road": {
+      "src": "/images/travel/china/d03-huaihai",
+      "alt": "A flagship billboard on Huaihai Road at night, with a busy pavement below.",
+      "caption": "Huaihai Road at night",
+      "width": 4000,
+      "height": 3000,
+      "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASogABgAPuVgqk2pJaQiMAwBIByJZQC98UaHrLp7vULzXcQyY4KkzCpStQHPfRsgAP7ppL6Rz455U4i6qtt3A9Ye3irQMrWWoCyUc0e1xZ5jo1Ri9YDHFxZeszeW4KRMCngwUpfilzM2PuAAAAA="
+    },
+    "huanlong-camera-market": {
+      "src": "/images/travel/china/d05-cameras",
+      "alt": "Camera bodies and lenses in a glass display counter at Huanlong Camera Market.",
+      "caption": "Camera counters at Huanlong Camera Market",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBgCdASogACsAPu1sqVAppiOiqqoBMB2JYgC1G4oAU1NwCi4VVID5Nyyve9B91/H51Epsc8wLDXM4HdgAAFxn5x5vQAt/eBgURe5xpZebWelNCrnA59P4aC5RSxOccBDqykaR3JRa1WEhp4h4hW5zY8xKTqHzenQ/T0nfyl0PMEgVH8+O7d8mtPWRhBqMwhWVo8I2s0kpgSgpIlXgqEd9NigD7wlKjou9QzQf7jeKWKIAAAA="
     },
     "beijing-road": {
       "src": "/images/travel/china/beijing-road-am",
-      "alt": "A wide tree-lined street in old Guangzhou in the morning, with shuttered shopfronts and a cyclist.",
-      "caption": "Old-town morning, before the shops open",
+      "alt": "The pedestrian street on Beijing Road under banyan trees and strings of orange lanterns.",
+      "caption": "Beijing Road pedestrian street",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABgAPu1qrVCppaQiqAqpMB2JZgCdISAA0Dz09Jpkt7SjZ6IjC5Jbu+FpRAAA/c6wBvTDcj7xCNjy+QJELYt/FsfSKw5X16UMML04cy4uNGY1deeZ3IlTMVCZjIcLGE0q2kcqcUbVeFQFzC7DWWVDq+/33Yraqs7rytVDJfCWTprxndoqnY7SFtgAAA=="
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASogABgAPu1grU+ppSQiMBgIATAdiUAY3oFhHe1UY//pu99tWHaGWfI2gADgpDDcq4/g69T6mH1MAZo8qyiy/NamizspVvNxA7hD9Yz8/g5Fl2b6F+urnTZWX4HpGIqaRKVy4kWp0lYoI0T1antljc7uKtr3pioes676l5Dz0gAAAA=="
     },
-    "yanyun-west": {
-      "src": "/images/travel/china/d09-yanyun",
-      "alt": "A grey stone archway carved with the characters for Yanyun West, under a canopy of banyan trees.",
-      "caption": "Under the banyans of Yanyun West",
+    "yide-road": {
+      "src": "/images/travel/china/d09-lanterns",
+      "alt": "Stalls hung with red lanterns under the arcade on Yide Road.",
+      "caption": "Red lanterns on Yide Road",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASogABgAPu1sr1CppiQiqAqpMB2JYgCuHC73cdY47+ANVI7AXmMDZEOoE1AA7x83jgtvuG0NC5bXRVHKe8/a4iiHqlRvUEPW62GuS1Y772SPheazu68bL4il8yl5Ffao5hX0EtdZFvlTizZwbBnbEvLc+ZpLcYBM7HYCkjLrYA57T4AA"
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASogABgAPu1qrVCppaQiqAqpMB2JbAC06A863FaStsC90PfuxINUJO/AohAA/rvxuiN6RZPYG9w6pTC/DcT6S9UaShMQnm3rwuZrIabikVsOiRHM4xRTNk0aIePBDJJVwDox1hjY+EhKPSz854miuYZ/83TUdqk+4MJoAA=="
     },
     "dafo-temple": {
       "src": "/images/travel/china/d09-dafo",
       "alt": "The yellow-glazed double-eaved halls of Dafo Temple, with incense smoke and worshippers in the courtyard.",
-      "caption": "Incense and yellow roofs at Dafo Temple",
+      "caption": "Dafo Temple",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABgAPu1qrlCppaQiqAqpMB2JQBadBp2HhmLhXNoXUcOgF2e6Cv+MDao2AAD+6nmdISOIAmo7PkajZ7UR0FzucysVcxRU1pYxG4RdSO08bB3IvqDyDZccKvalQgMupAIFE1jBBT6Ts/9gxr692sodEVkgYDg47FSAnNSFsAAAAA=="
     },
-    "zhanxi-market": {
-      "src": "/images/travel/china/d07-street",
-      "alt": "Crowds, red taxis and wholesale market blocks on Zhanxi Road in Guangzhou.",
-      "caption": "Zhanxi Road: wholesale crowds and red taxis",
+    "yanyun-west": {
+      "src": "/images/travel/china/d09-yanyun",
+      "alt": "A grey stone archway carved with the characters for Yanyun West, under a canopy of banyan trees.",
+      "caption": "Yanyun West",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1ur1IppiQiqAgBMB2JZQC2yFLuWZun+5pjSNpqDIfvkFbKwTpJMqoAAP7adamIHFxuD1qS3w0m4PLhgrgpF5c2XuzLESia6e+sWLLLpgUVrEY9b07eh7jyiv9am1XC7NjHJHM+sr+TUrAT0f7Hy46uPtfKNPDAAAA="
+      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASogABgAPu1sr1CppiQiqAqpMB2JYgCuHC73cdY47+ANVI7AXmMDZEOoE1AA7x83jgtvuG0NC5bXRVHKe8/a4iiHqlRvUEPW62GuS1Y772SPheazu68bL4il8yl5Ffao5hX0EtdZFvlTizZwbBnbEvLc+ZpLcYBM7HYCkjLrYA57T4AA"
+    },
+    "zhanxi-market": {
+      "src": "/images/travel/china/zhanxi-night",
+      "alt": "Racks of clothing and red sale signs on the pavement outside the Zhanxi clothing markets at night.",
+      "caption": "Zhanxi Clothing Markets at night",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBgCdASogACsAPulepk2pJSOiMBqtUSAdCUAYfQuvGDc1UR1Ls2J1FmoZYPvfHR+teL4qJVWXFwzUshcvggD++G88KZH5pC8dMgGWblJC/B4C6IoTip3mP+I+K4c9HzpblTSpFI37EJSn3x6RgTKPMjfBI5izCjQSElSyjBB2z8yBqCMwOzg4k3GDv7J57thcVMFPY/KLPg+vxz+qf0Aywlq6kX6zAgtDYobwgAA="
     },
     "wanguo-outlets": {
       "src": "/images/travel/china/wanguo-street",
-      "alt": "The blue-glass entrance of the Wanguo Outlets mall in Guangzhou, with shoppers and a red bus outside.",
-      "caption": "A damp shopping morning in Haizhu",
+      "alt": "Shoppers outside the Wanguo Outlets mall in Guangzhou, with a red bus at the kerb.",
+      "caption": "Wanguo Outlets",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASogABgAPu1op02ppiOiMBgMATAdiWcAzNWvQn5pXqPkcD+fgD9etBONsSe/IAD+8zTOYyFL/tnrkGm5V3rVNWnfSW8rDMUiOwVdbpKLYClLrsMpSKuex5eK36Qc/AAyJ9WbdA0hO7DFdEY8D72msxqw3hIyHJjbcf/70nwOPGh9eGfY5OZgAAAA"
     },
     "zhujiang-new-town": {
       "src": "/images/travel/china/d08-river",
-      "alt": "The Zhujiang New Town skyline at night from across the Pearl River, with the IFC and CTF towers lit.",
-      "caption": "Zhujiang New Town across the water",
+      "alt": "The IFC and CTF towers of Zhujiang New Town lit up at night.",
+      "caption": "Zhujiang New Town at night",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASogABgAPu1kqk+ppSOiMBgIATAdiUAWHY0rioMWgKHKIp1YiRPRjrvp2S2uAAD+/EXyvusY72kqdWaWoMjNxNsBvQjd+8fEFflpNTLoxH6ArPsck+CnMYder0uJDuDSBIoRrgOr0jAj0bP0cEJfb1tfp5QSPTRouKOjW90WnAKO3U4OeeAAAA=="
+      "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASogABgAPuVepU2pJSOiMAwBIByJZQAAccFufSF7Se0AUPJAAAD+7+h89NGYlgQ+VcFF477i86nsXS6gdFOkZ/svFzbnhHBeKAA="
     },
-    "guangzhou-south": {
-      "src": "/images/travel/china/d10-south",
-      "alt": "The pointed-arch glass lattice wall of Guangzhou South Railway Station's waiting hall.",
-      "caption": "Guangzhou South's glass arch",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBQCdASogABgAPu1irVAppSQisBgIATAdiWUAzuxpYdg90E4XiwbCzLjQuC2M5KeRAAD++FSfIgWPXyjfcyBIyHI2o6tbtm/UFcXpj4uWuqaxdi8nimNmsc+t5xI4BxA53xD+GAA="
+    "canton-tower": {
+      "src": "/images/travel/china/canton-tower",
+      "alt": "Canton Tower lit in rainbow colours, seen through the circular opening of the riverside deck.",
+      "caption": "Canton Tower from the deck",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBQCdASogACsAPu1srlEppiQiqqgBMB2JQBihesEh7Tpd004wL8jZehutAsf3j/eL0NUpepcAAP71otjuCNykpImt+bv1XU6GmeWmkn6VDRXYCYOqTCX8vMEkloyD4kJUwFr2DUDf5xRN4RDlRIIcbBBNDKKtUFZpa/TfgPMm+ukyGdjwAAAA"
     },
     "mocape": {
-      "src": "/images/travel/china/d10-mocape",
-      "alt": "The mirror-polished Cloud sculpture under the glass diagrid roof of the Museum of Contemporary Art and Urban Planning in Shenzhen.",
-      "caption": "Inside the Cloud, Museum of Contemporary Art and Urban Planning",
+      "src": "/images/travel/china/mocape-exterior",
+      "alt": "The faceted silver shell of the Museum of Contemporary Art and Urban Planning against a blue sky.",
+      "caption": "Museum of Contemporary Art and Urban Planning",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBgCdASogACsAPu1wrlMppiOipWmZMB2JZgCdAFPRAHYVBFTQrvyp/Z6uwzUantlUah0Zq/G0hbBWWNfAAP5xeFmnlAAjBT/M34UfJ0Lczfr7kbwAYzTqHirako+EdBnINDjNofUN2SZoRh28xUhdRn0Si7rORqrcWHu575Je9S0TVDzp6S09Pqk5QPwvUqA4uoAIDr0bx43mzayJhhMDjsi9C14Eowea10yXfUYcSEAA"
+    },
+    "lianhua-hill-park": {
+      "src": "/images/travel/china/lianhua-hill-park",
+      "alt": "Lianhua Hill rising beyond the paved plaza and palms of Lianhua Hill Park.",
+      "caption": "Lianhua Hill Park",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBgCdASogACsAPuVgqk2pJbGiMAqqMByJZgCuS+EEoPNJNOZlVgNk0lEZlBNCu3HWMZKfBN501R0AAP7nXFmfCKR/ihqTmsD/19rLrKWo/YurxxmSlAzjNckipmNrGorWxrNE1RZHgevADafXRIyyrhVvN9NUHdO65EE3gDtsKaLTrskaPp0D3FmQ0DvFU4BqcI6zwymG3uwgDlidu9iAAAA="
+    },
+    "shenzhen-civic-center": {
+      "src": "/images/travel/china/shenzhen-civic-center",
+      "alt": "The red tower and sweeping silver roof of the Shenzhen Civic Center, with the Ping An tower behind.",
+      "caption": "Shenzhen Civic Center",
       "width": 4000,
       "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1oqU6ppiOiMAgBMB2JZQDM0B+Mfly5TtoyHdIOqQBP891sLD/YP2dyAP4ylIh013vW5D25XUwQiS2JnpM4Ll2x/OmEhqnNUpOhVnHlR7+O/k6yb140eYRWLUc1SdPxq2f7RhM/iv981JGA2b/2Dv7diZwqxvdqcAA="
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQBACdASogABgAPu1mq08ppaOiMBgIATAdiWcAzcAQ3lF8bnHTxKGe6Qocw7i/kAD+w1c7bdReZ1rPeSBBdzc1DjdI9upY/WtdYz9QiDSAkFR2S7LqeuD9akE3ob+whwv1ENtNxRdUAAAA"
+    },
+    "ping-an-finance-centre": {
+      "src": "/images/travel/china/ping-an-finance-centre",
+      "alt": "Ping An Finance Centre rising into a streaked sunset sky above the Futian skyline.",
+      "caption": "Ping An Finance Centre at sunset",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBgCdASogACsAPu1urlCppqQiqqgBMB2JQBdma1EjD9WssqupvVIjPrqMCQFJRfJ3UNAJnU0Bu6vgAAD+sWFD6DsUXkuk8i81TmL9yHxQLXyBFRsCYt1lpRpBsFNuI1fSUb6HA5qgB3VNbTJi+MwiOxHyI0OpMFz2Tev2N1l4L7ddA0UJ7/LkWxdDx0DxPR6/+yx2AASG1ApUmC9HIBl/TWgAAA=="
     },
     "shennan-boulevard": {
       "src": "/images/travel/china/d10-shennan",
-      "alt": "A wide banyan-shaded pavement along Shennan Boulevard in Shenzhen, with a traffic-control board on the kerb.",
-      "caption": "Banyan shade on Shennan Boulevard",
+      "alt": "A wide banyan-shaded pavement along Shennan Boulevard in Shenzhen.",
+      "caption": "Shennan Boulevard",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1mpk4ppaMiMBgMATAdiWMAwNxY/9zSnnjZvcNGfeJC5fNadF2uu9YwAP7pVSn/3lJmlUYh0Gr+YInrdGYgtitZMsmiGx/RW7Oon0pZLCbxxyF0PRYQ18yVaUwMsMvnVRGbGUCZuZOUX9XZFXInHd7LtyHXOy0ZAAA="
@@ -585,26 +649,18 @@ export const chinaMedia: TripMedia = {
     "shenzhen-mosque": {
       "src": "/images/travel/china/d11-mosque",
       "alt": "The white star-patterned facade and needle minaret of the Shenzhen Mosque above the trees.",
-      "caption": "The minaret at Meilin",
+      "caption": "Shenzhen Mosque",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASogABgAPuVcpE2pJSOiMAwBIByJZQC90BuMo2XfiIKGUZmWQuSbwQ3ml/OtkAAA/r+My2f3XaWq/Sv9Pn81sUXroiADH8RBpW6nu2evsfNxKsdLGfpAvH1wBrTdzeLFJd/TDM3kVuvjPtUwjhAAAA=="
     },
     "mixc-shenzhen": {
       "src": "/images/travel/china/d11-mixc",
-      "alt": "A mall street with a huge red Christmas screen, palm trees and storefronts in Shenzhen.",
-      "caption": "Christmas on the mall street, thirty degrees",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASogABgAPuVep02pJSOiN/VYASAciUAYmwFvVdti58nVZx9+O0HwnINoWAD9mjwrinOSUZzw6earw7/hMx0rjMLsyOp4r9fQNSIGnRHy9n4agEnApXEmoOTYKuN7RRZZzzADKvqFfICAYPnPHFTAAA=="
-    },
-    "shenzhen-airport": {
-      "src": "/images/travel/china/airport-wait",
-      "alt": "The gate 301 waiting area at Shenzhen Bao'an airport, with travellers and rucksacks on white benches.",
-      "caption": "Waiting for the red-eye at gate 301",
+      "alt": "An elevated walkway and palm-lined street outside the MixC Shenzhen mall.",
+      "caption": "MixC Shenzhen",
       "width": 3000,
       "height": 4000,
-      "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBgCdASogACsAPu1srlGppaQipWsxMB2JZwDSrGjh50uPSpTFn3BLGIoIBkDABkhSeC3/o5Zz9EE8wAD+6fsIh4G0ysOeXEujfg+DOOcrq22JG9gA5uWGc3v0nVXKeHcAI2MDIObHZkvpM7ujgnzUb6p1B4Zmm96jy996+XyFFQQ1W2ruhsz5lOLoeTXD+Rog8J13wYYeiLdVwAAAAA=="
+      "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBgCdASogACsAPtVao02oJaMiOrmYAQAaiWcAyNRbLnqgieEHsPaP6PJWSeYPzcneyIlQ2eV8sG/qwAD+8rStbHgcmxLA9oeRuU2LwD0JlwIIaw8ahAXIULE71aj9omRseGcIgJnAt2ZtgPg7LjyqvWaTIqzgNfexyHynlqpQEBWx2j6rA4H/rWazOd1NLMiFRmJ8CXagAA=="
     }
   },
   "cityPhotos": {
@@ -641,7 +697,7 @@ export const chinaMedia: TripMedia = {
       {
         "src": "/images/travel/china/food-bakery",
         "alt": "A bakery case filled with croissants, canelés and iced buns, with staff working behind the counter.",
-        "caption": "Pastry stop in the French Concession",
+        "caption": "Pastries at Apoli Itabakery",
         "width": 4000,
         "height": 3000,
         "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBQCdASogABgAPu1kq0+ppSOiMBgIATAdiWIAnS/WR+IUVpMW2wu/6wicucyBzM273FgRaDcAAP7kPtPPSr68H5vb042aixQfZnwSi5eUjlSkJn4DUTV6luuNYBm1RIOxP0igLtvU/ht2LdSLJ/dyPxbrnzXaGBVJjMHw/LiE2e9BSebFjCmcLyAmaeFUliPt4NdOEZVjR2HC5v3uTu9DlOAAAA=="
@@ -649,7 +705,7 @@ export const chinaMedia: TripMedia = {
       {
         "src": "/images/travel/china/food-noodles",
         "alt": "A bowl of hand-pulled beef noodles with chopsticks resting on the rim.",
-        "caption": "The ¥18 lunch that wins",
+        "caption": "Beef noodles, Shanghai",
         "width": 3000,
         "height": 4000,
         "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBwCdASogACsAPtVaok2oJaMiOrmYAQAaiWIAnTMNAXDH+iFulvxniJVz7lD/bmRHFB1R1RMxScSaW1jYPLpbFAAA/Z1ggvBTI6Wl+XtUipjKzBrXsjb/ANKVTO/AZ6TKrdmZO1cfsIt3jgeOqPWed7LOfxOr8qOzjIknOfoWsiNvRmSPOHzVIShH1PlCvXykfZCImCbFyTIsARyCNBO7hK4Se/UOIZ1yGyH1vAGyC14AAAA="
@@ -657,7 +713,7 @@ export const chinaMedia: TripMedia = {
       {
         "src": "/images/travel/china/food-mulan",
         "alt": "The blue-and-yellow shopfront of a halal beef noodle restaurant on a Guangzhou street.",
-        "caption": "Beef noodles before sunset",
+        "caption": "Beef noodles, Guangzhou",
         "width": 3000,
         "height": 4000,
         "lqip": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABQBwCdASogACsAPu1ip02ppaMiMAgBMB2JbACdMvbKRc/mbzVdMqt4tTmpPp0Z2zC4qwvuUOkorHt8QBjSskQEEEOAAP7rGk5ZXCbkEyYo9fHs+yF1CE/0ZejC4XdrgvEI0YcJJsGlZT1ZATwboyXlDkeP9abrlXQUMzw/ZXAh+v+i+ink8r2fEWi72QqAIY9wsTc/YVCSYFdsHxjfFxnX7lArrtwJNnPEBeyWPh5S12b0pVpKwN9HxgyuHH2ISA3zV8XMpJOIcGHWSlYr5Ik8eGmAeCt9V5cNjTnzzec3gAAA"
@@ -665,7 +721,7 @@ export const chinaMedia: TripMedia = {
       {
         "src": "/images/travel/china/food-tea",
         "alt": "Steel bowls of dried forest berry tea and osmanthus jasmine tea at a Shanghai specialty stall, with a metal scoop and small tasting cups.",
-        "caption": "Forest berry fruit tea, ¥75 per 50g",
+        "caption": "Forest berry fruit tea",
         "width": 3000,
         "height": 2250,
         "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASogABgAPu1yrU+pp6QiMBgIATAdiUAVhmq4kGu21hkdVjTcBv+VffRMHXw4vwAA/s98T7VneXTl892Bf1ve8n2hpA3VZtu/Rc4Ozid9GavAmSeZx2FgjsvvcK0jRLUBiQMe5jcieJAzqpNEXEAKaxNP95wmceP7Z65idBVVXFsWDrPfeYw+iz3amQYpuT3KarsAAA=="
@@ -673,7 +729,7 @@ export const chinaMedia: TripMedia = {
       {
         "src": "/images/travel/china/food-seeds",
         "alt": "Freshly roasted sunflower seeds heaped in bamboo baskets at a Shenzhen street stall.",
-        "caption": "Sunflower seeds, straight from the wok",
+        "caption": "Sunflower seeds",
         "width": 3000,
         "height": 4000,
         "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBQCdASogACsAPu1krU+ppSQiKrgMATAdiUAX/YhuOQQC29j5DcuJQqQJv/yPsCEuK6WqonVkAP7lsDOuUKXnmfJ4H42MyggRsiVsAbzfnx403GIz0/zk74KQHoT1QC1N+4GGQwlV7gtFFqirX4t6WRgi9kK7N3jP6eYP2SVEkujTR2QUMqtl0wOd9/Rq8htuxbq05M0DnxHM4pKzIGM/PVwzFj0AAAA="
@@ -696,7 +752,7 @@ export const chinaMedia: TripMedia = {
       "photo": {
         "src": "/images/travel/china/d04-bund",
         "alt": "The Pudong skyline at night from the Bund, with the Oriental Pearl Tower and a lit river below.",
-        "caption": "Shanghai's postcard, from the other side of the water",
+        "caption": "The Bund at night",
         "width": 4000,
         "height": 3000,
         "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASogABgAPu1kqk4ppaQiMAgBMB2JZwAAetJ4R8K6w68AAP7wdHcQYPRR7muFSnNv+bMP60vnxRe7FpPed08IiUrXohWUyViAAAA="
@@ -717,11 +773,11 @@ export const chinaMedia: TripMedia = {
     {
       "photo": {
         "src": "/images/travel/china/d08-river",
-        "alt": "The Zhujiang New Town skyline at night from across the Pearl River, with the IFC and CTF towers lit.",
-        "caption": "Zhujiang New Town across the water",
+        "alt": "The IFC and CTF towers of Zhujiang New Town lit up at night.",
+        "caption": "Zhujiang New Town at night",
         "width": 4000,
         "height": 3000,
-        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASogABgAPu1kqk+ppSOiMBgIATAdiUAWHY0rioMWgKHKIp1YiRPRjrvp2S2uAAD+/EXyvusY72kqdWaWoMjNxNsBvQjd+8fEFflpNTLoxH6ArPsck+CnMYder0uJDuDSBIoRrgOr0jAj0bP0cEJfb1tfp5QSPTRouKOjW90WnAKO3U4OeeAAAA=="
+        "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASogABgAPuVepU2pJSOiMAwBIByJZQAAccFufSF7Se0AUPJAAAD+7+h89NGYlgQ+VcFF477i86nsXS6gdFOkZ/svFzbnhHBeKAA="
       },
       "label": "Pearl River at night"
     },
@@ -729,7 +785,7 @@ export const chinaMedia: TripMedia = {
       "photo": {
         "src": "/images/travel/china/d09-dafo",
         "alt": "The yellow-glazed double-eaved halls of Dafo Temple, with incense smoke and worshippers in the courtyard.",
-        "caption": "Incense and yellow roofs at Dafo Temple",
+        "caption": "Dafo Temple",
         "width": 4000,
         "height": 3000,
         "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogABgAPu1qrlCppaQiqAqpMB2JQBadBp2HhmLhXNoXUcOgF2e6Cv+MDao2AAD+6nmdISOIAmo7PkajZ7UR0FzucysVcxRU1pYxG4RdSO08bB3IvqDyDZccKvalQgMupAIFE1jBBT6Ts/9gxr692sodEVkgYDg47FSAnNSFsAAAAA=="

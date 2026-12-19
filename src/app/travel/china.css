@@ -704,10 +704,9 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   color: var(--cn-muted-inverse);
 }
 
-/* Days — read per city inside 01 / The places ------------------------------ */
+/* Places subhead ---------------------------------------------------------- */
 
-.cn-chapter-places,
-.cn-chapter-days {
+.cn-chapter-places {
   margin-top: clamp(34px, 4.6vw, 64px);
 }
 
@@ -731,116 +730,6 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   font-size: 9px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--cn-muted-inverse);
-}
-
-.cn-day-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cn-day {
-  padding: clamp(26px, 3vw, 40px) 0;
-  border-bottom: 1px solid var(--cn-line-inverse);
-}
-
-.cn-day-rail {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-bottom: 14px;
-}
-
-.cn-day-num {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--cn-red-bright);
-}
-
-.cn-day-date {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cn-muted-inverse);
-}
-
-.cn-day-head {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: baseline;
-  gap: clamp(16px, 3vw, 44px);
-  margin-bottom: clamp(18px, 2vw, 24px);
-}
-
-.cn-day-head h4 {
-  margin: 0;
-  font-size: clamp(24px, 2.9vw, 40px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  color: var(--cn-paper);
-}
-
-.cn-day-head p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--cn-muted-inverse);
-}
-
-.cn-day-photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.2vw, 16px);
-}
-
-.cn-day-photos--1 {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.cn-day-photos--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.cn-day-photos--4 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.cn-day-photo {
-  margin: 0;
-}
-
-.cn-day-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--cn-ink-soft);
-}
-
-.cn-day-photo figcaption {
-  margin-top: 9px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.07em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--cn-muted-inverse);
-}
-
-.cn-day-note {
-  position: relative;
-  margin: 18px 0 0;
-  padding: 12px 16px 12px 20px;
-  background: rgba(245, 238, 225, 0.05);
-  border-left: 2px solid var(--cn-red-bright);
-  font-size: 13px;
-  line-height: 1.6;
   color: var(--cn-muted-inverse);
 }
 
@@ -1034,11 +923,6 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
     max-width: 560px;
   }
 
-  .cn-day-head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
   .cn-place-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1109,12 +993,6 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   .cn-hero-lede {
     margin-top: 22px;
     font-size: 19px;
-  }
-
-  .cn-day-photos,
-  .cn-day-photos--2,
-  .cn-day-photos--4 {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .cn-place-grid {
