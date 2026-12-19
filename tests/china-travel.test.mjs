@@ -81,6 +81,7 @@ test('china trip data is the November–December route through three cities', as
     'huanlong-camera-market',
     'yanyun-west',
     'zhanxi-market',
+    'yide-road',
   ]) {
     assert.ok(!catalogueIds.has(gone), `${gone} should no longer be listed`)
   }
@@ -89,7 +90,7 @@ test('china trip data is the November–December route through three cities', as
     'french-concession',
     'apoli-itabakery',
     'wantong-market',
-    'yide-road',
+    'onelink-plaza',
     'canton-tower',
     'lianhua-hill-park',
     'shenzhen-civic-center',
@@ -97,8 +98,9 @@ test('china trip data is the November–December route through three cities', as
   ]) {
     assert.ok(catalogueIds.has(added), `missing new place: ${added}`)
   }
-  // The night-stall card is Wantong Plaza; the Zhanxi Road crowd stays the city hero.
+  // The night-stall card is Wantong Plaza; the Zhanxi Clothing City crowd stays the city hero.
   assert.match(data, /name: 'Wantong Clothing Market'/)
+  assert.match(data, /name: 'OneLink Plaza'/)
   assert.match(data, /id: 'wanguo-outlets'/)
   assert.match(data, /Shanghai’s flagship shopping street/)
   assert.doesNotMatch(data, /Shanghai Old Street|Huanlong|Yanyun West|Zhanxi Clothing Markets/)
@@ -163,7 +165,7 @@ test('china media maps twelve days, city photographs and places to real files', 
 
   // The city chapter heroes are the Zhanxi market and the museum; the table
   // opens on the bakery and swaps the flatbread photo for the berry tea stall.
-  assert.match(chinaMedia.cityPhotos?.guangzhou?.caption ?? '', /Zhanxi/)
+  assert.match(chinaMedia.cityPhotos?.guangzhou?.caption ?? '', /Zhanxi Clothing City/)
   assert.match(chinaMedia.cityPhotos?.shenzhen?.caption ?? '', /Museum of Contemporary Art and Urban Planning/)
   assert.deepEqual(
     chinaMedia.food?.photos.map((photo) => photo.src.split('/').pop()),

@@ -534,13 +534,13 @@ export const chinaMedia: TripMedia = {
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASogABgAPu1grU+ppSQiMBgIATAdiUAY3oFhHe1UY//pu99tWHaGWfI2gADgpDDcq4/g69T6mH1MAZo8qyiy/NamizspVvNxA7hD9Yz8/g5Fl2b6F+urnTZWX4HpGIqaRKVy4kWp0lYoI0T1antljc7uKtr3pioes676l5Dz0gAAAA=="
     },
-    "yide-road": {
-      "src": "/images/travel/china/d09-lanterns",
-      "alt": "Stalls hung with red lanterns under the arcade on Yide Road.",
-      "caption": "Red lanterns on Yide Road",
-      "width": 4000,
-      "height": 3000,
-      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASogABgAPu1qrVCppaQiqAqpMB2JbAC06A863FaStsC90PfuxINUJO/AohAA/rvxuiN6RZPYG9w6pTC/DcT6S9UaShMQnm3rwuZrIabikVsOiRHM4xRTNk0aIePBDJJVwDox1hjY+EhKPSz854miuYZ/83TUdqk+4MJoAA=="
+    "onelink-plaza": {
+      "src": "/images/travel/china/onelink-plaza",
+      "alt": "The atrium of OneLink Plaza, with a big screen for the “large toy superstore” on the 11th floor and toy stalls on the floors below.",
+      "caption": "OneLink Plaza",
+      "width": 3000,
+      "height": 4000,
+      "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBgCdASogACsAPu1yrFMppqOipWsxMB2JQBWA9VpEs00UIqvxuJ42mObI6FKdgVA/dXiwFrR7NSbQH0jnIAAA/nUjcPGg8D2K+HAAL2zIQhxbs7LIpIsZuhxpCFORiAtF59QTLRVp7b3bPtXA8YKnixDaISJCfp7tjAWLxw3Bv9UFBGy2JARZVgAHPzGA++OuPux5ACgVcgkidJ+Yq1dVXqC+d5J1ksWhjN+9u0FltBsQsIaMaaaVg/zguBWgmGgAAA=="
     },
     "dafo-temple": {
       "src": "/images/travel/china/d09-dafo",
@@ -650,8 +650,8 @@ export const chinaMedia: TripMedia = {
     },
     "guangzhou": {
       "src": "/images/travel/china/city-guangzhou",
-      "alt": "Crowds, red taxis and wholesale market blocks on Zhanxi Road in Guangzhou.",
-      "caption": "Zhanxi Road: wholesale crowds and red taxis",
+      "alt": "Crowds and red taxis outside Zhanxi Clothing City (站西服装城) on Zhanxi Road, seen from the footbridge.",
+      "caption": "Zhanxi Clothing City: wholesale crowds and red taxis",
       "width": 4000,
       "height": 3000,
       "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogABgAPu1ur1IppiQiqAgBMB2JZQC2yFLuWZun+5pjSNpqDIfvkFbKwTpJMqoAAP7adamIHFxuD1qS3w0m4PLhgrgpF5c2XuzLESia6e+sWLLLpgUVrEY9b07eh7jyiv9am1XC7NjHJHM+sr+TUrAT0f7Hy46uPtfKNPDAAAA="
