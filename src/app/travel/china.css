@@ -1215,6 +1215,11 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .cn-food-grid--5 .cn-food-photo:first-child,
+  .cn-food-grid--6 .cn-food-photo:first-child {
+    grid-column: auto;
+  }
+
   .cn-intro-copy h2 {
     max-width: none;
   }
