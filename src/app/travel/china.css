@@ -748,7 +748,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 .cn-food-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px 16px;
 }
 
 .cn-food-grid--1 {
@@ -787,8 +787,8 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 .cn-food-photo figcaption {
   margin-top: 8px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.07em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--cn-muted);
@@ -1256,11 +1256,6 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 
   .cn-food-grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 24px;
-  }
-
-  .cn-food-photo figcaption {
-    font-size: 10px;
   }
 
   .cn-food-grid--5 .cn-food-photo:first-child,
