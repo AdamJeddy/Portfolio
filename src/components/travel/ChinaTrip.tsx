@@ -3,6 +3,7 @@ import Link from 'next/link'
 import ChinaHeroMedia from '@/components/travel/ChinaHeroMedia'
 import TravelImage from '@/components/travel/TravelImage'
 import { getTripStats, trips } from '@/lib/travel'
+import { chinaCostsPath } from '@/lib/travel/china-costs'
 import type { Trip, TripMedia } from '@/lib/travel/types'
 
 interface ChinaTripProps {
@@ -135,6 +136,11 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
             <div className="cn-intro-body">
               {trip.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
+            <section className="cn-costs-link" id="trip-costs" aria-labelledby="trip-costs-title">
+              <h3 id="trip-costs-title">What the trip cost</h3>
+              <p>Spending by city, taxi fares and the trip total with and without shopping.</p>
+              <Link className="cn-costs-cta" href={chinaCostsPath}>See the cost breakdown <span aria-hidden="true">→</span></Link>
+            </section>
           </div>
 
           <aside className="cn-pass" aria-label="Trip record">
@@ -145,7 +151,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
             <dl className="cn-pass-rows">
               <div><dt>Route</dt><dd>{trip.routeLabel}</dd></div>
               <div><dt>Dates</dt><dd>{trip.dates.label}</dd></div>
-              <div><dt>Nights</dt><dd>{nights} across {legs.length} cities</dd></div>
+              <div><dt>Nights away</dt><dd>{nights}</dd></div>
               {trip.railKm ? <div><dt>By rail</dt><dd>{trip.railKm.toLocaleString('en-US')} km</dd></div> : null}
               {trip.photoCount ? <div><dt>Camera roll</dt><dd>{trip.photoCount.toLocaleString('en-US')} files</dd></div> : null}
             </dl>
