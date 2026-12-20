@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import ChinaHeroMedia from '@/components/travel/ChinaHeroMedia'
-import ChinaPlaceVideo from '@/components/travel/ChinaPlaceVideo'
+import ChinaPlaceVideo, { ChinaPlaces } from '@/components/travel/ChinaPlaceVideo'
 import TravelImage from '@/components/travel/TravelImage'
 import { getTripStats, trips } from '@/lib/travel'
 import { chinaCostsPath } from '@/lib/travel/china-costs'
@@ -163,7 +163,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
           </aside>
         </section>
 
-        <section className="cn-places" id="places" aria-labelledby="places-title">
+        <ChinaPlaces>
           <SectionHead
             label="01 / The places"
             title="Three cities, north to south."
@@ -243,7 +243,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
               </div>
             )
           })}
-        </section>
+        </ChinaPlaces>
 
         {media.food && (
           <section className="cn-food" id="food" aria-labelledby="food-title">

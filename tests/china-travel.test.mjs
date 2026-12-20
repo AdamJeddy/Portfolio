@@ -151,8 +151,8 @@ test('china media maps twelve days, city photographs and places to real files', 
   assert.match(media, /"src": "\/video\/travel\/china-hero\.mp4"/)
   assert.match(media, /"width": 1920/)
   assert.match(media, /"heroVideoMobile": \{/)
-  assert.match(media, /"src": "\/video\/travel\/china-hero-mobile-full\.mp4"/)
-  assert.match(media, /"poster": "\/video\/travel\/china-hero-mobile-full-poster\.webp"/)
+  assert.match(media, /"src": "\/video\/travel\/china-hero-mobile-720p\.mp4"/)
+  assert.match(media, /"poster": "\/video\/travel\/china-hero-mobile-720p-poster\.webp"/)
   assert.match(media, /"leg": "shanghai"/)
   assert.match(media, /"leg": "guangzhou"/)
   assert.match(media, /"leg": "shenzhen"/)
@@ -227,13 +227,12 @@ test('china media maps twelve days, city photographs and places to real files', 
   const video = await stat(videoUrl)
   assert.ok(video.size > 1_000_000, `hero video unexpectedly small: ${video.size} bytes`)
   assert.ok(video.size < 6_500_000, `hero video too heavy for a header: ${video.size} bytes`)
-  // Phones get the full editor's cut of the same footage and its own poster.
-  const mobileVideoUrl = new URL('../public/video/travel/china-hero-mobile-full.mp4', import.meta.url)
-  assert.ok(await exists(mobileVideoUrl), 'missing mobile full hero cut')
+  // Phones get a smaller cut of the same footage and its own poster.
+  const mobileVideoUrl = new URL('../public/video/travel/china-hero-mobile-720p.mp4', import.meta.url)
+  assert.ok(await exists(mobileVideoUrl), 'missing mobile hero cut')
   const mobileVideo = await stat(mobileVideoUrl)
-  assert.ok(mobileVideo.size > 4_000_000, `mobile full cut unexpectedly small: ${mobileVideo.size} bytes`)
-  assert.ok(mobileVideo.size < 12_000_000, `mobile full cut too heavy: ${mobileVideo.size} bytes`)
-  const mobilePosterUrl = new URL('../public/video/travel/china-hero-mobile-full-poster.webp', import.meta.url)
+  assert.ok(mobileVideo.size > 0 && mobileVideo.size < 1_500_000, `mobile hero cut exceeds its size budget: ${mobileVideo.size} bytes`)
+  const mobilePosterUrl = new URL('../public/video/travel/china-hero-mobile-720p-poster.webp', import.meta.url)
   assert.ok(await exists(mobilePosterUrl), 'missing mobile hero poster')
   const posterMeta = await sharp(fileURLToPath(mobilePosterUrl)).metadata()
   assert.equal(posterMeta.format, 'webp')
@@ -255,7 +254,7 @@ test('china media maps twelve days, city photographs and places to real files', 
     assert.ok(clip.size > 0 && clip.size < 1_500_000, `place video exceeds its size budget: ${src}`)
   }
   assert.deepEqual(videoFiles, [
-    'china-hero-mobile-full.mp4',
+    'china-hero-mobile-720p.mp4',
     'china-hero.mp4',
     ...placeVideos.map(([, src]) => src.split('/').at(-1)),
   ].sort(), 'only referenced hero and place clips ship')
@@ -294,9 +293,10 @@ test('china photos ship without camera, location or colour metadata', async () =
 })
 
 test('the china route layout is wired into the trip route, media registry and sitemap data', async () => {
-  const [component, hero, page, travel, registry, layout, css, index, home] = await Promise.all([
+  const [component, hero, places, page, travel, registry, layout, css, index, home] = await Promise.all([
     readFile(componentPath, 'utf8'),
     readFile(heroComponentPath, 'utf8'),
+    readFile(new URL('../src/components/travel/ChinaPlaceVideo.tsx', import.meta.url), 'utf8'),
     readFile(tripPagePath, 'utf8'),
     readFile(travelLibPath, 'utf8'),
     readFile(mediaRegistryPath, 'utf8'),
@@ -326,8 +326,8 @@ test('the china route layout is wired into the trip route, media registry and si
   // The page is a city-by-city catalogue: the standalone days chapter and the
   // in-chapter day-by-day lists are gone; the table moves up to 02.
   assert.match(component, /label="01 \/ The places"/)
-  assert.match(component, /id="places"/)
-  assert.equal([...component.matchAll(/id="places"/g)].length, 1, 'one places section')
+  assert.equal([...component.matchAll(/<ChinaPlaces>/g)].length, 1, 'one places section')
+  assert.match(places, /id="places"/)
   assert.doesNotMatch(component, /Arrived|First stop|Last stop|cn-leg-list|04 \/ The places|The route/)
   assert.doesNotMatch(component, /media\.days|cn-day|The days|Day by day|dayNumber/, 'the page is no longer day by day')
   assert.doesNotMatch(
@@ -365,7 +365,8 @@ test('the china route layout is wired into the trip route, media registry and si
   // The hero clip plays once and settles into a still instead of looping.
   assert.match(hero, /cn-hero-video/)
   assert.match(hero, /cn-hero-still/)
-  assert.match(hero, /autoPlay/)
+  assert.match(hero, /element\.play\(\)/)
+  assert.match(hero, /IntersectionObserver/)
   assert.match(hero, /onEnded/)
   assert.match(hero, /is-ended/)
   assert.match(hero, /endPhoto/)
