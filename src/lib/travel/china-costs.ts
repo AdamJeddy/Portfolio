@@ -32,6 +32,7 @@ const shoppingCategories = [
   { label: 'Accessories and gifts', cents: 51656 },
   { label: 'Shoes', cents: 36012 },
 ]
+const shoppingSubtotalCents = shoppingCategories.reduce((total, row) => total + row.cents, 0)
 const shoppingTaxCreditsCents = 16781
 
 export const chinaCosts = {
@@ -45,7 +46,8 @@ export const chinaCosts = {
   foodCents,
   transportAndHotelCents: transportAndHotels.reduce((total, row) => total + row.cents, 0),
   shoppingCategories,
-  shoppingCents: shoppingCategories.reduce((total, row) => total + row.cents, 0) - shoppingTaxCreditsCents,
+  shoppingSubtotalCents,
+  shoppingCents: shoppingSubtotalCents - shoppingTaxCreditsCents,
   cities: [
     { label: 'Shanghai', hotelNights: 5, cents: 449657, withoutShoppingCents: 239028 },
     { label: 'Guangzhou', hotelNights: 4, cents: 514193, withoutShoppingCents: 116647 },
