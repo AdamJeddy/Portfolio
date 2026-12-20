@@ -57,7 +57,7 @@ export default function ChinaCostsPage() {
 
         <section className="cn-costs-section" aria-labelledby="costs-category-title">
           <h2 id="costs-category-title">Where the money went</h2>
-          <p>The 13-day breakdown includes one set of train tickets, one visa, and the full cost of hotels and taxis.</p>
+          <p>The 13-day breakdown includes 2 train tickets, visa, and the full cost of hotels and taxis.</p>
           <table className="cn-costs-table" aria-labelledby="costs-category-title">
             <thead><tr><th scope="col">Category</th><th scope="col">My cost (AED)</th></tr></thead>
             <tbody>
@@ -72,7 +72,7 @@ export default function ChinaCostsPage() {
                   <td>{formatChinaCost(cents)}</td>
                 </tr>
               ))}
-              <tr><th scope="row">Shopping</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
+              <tr><th scope="row">Shopping <small><a href="#shopping-breakdown">See shopping breakdown</a></small></th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
               <tr><th scope="row">Shopping tax refunds</th><td>{formatChinaCost(chinaCosts.shoppingRefundCents)}</td></tr>
             </tbody>
             <tfoot>
@@ -113,6 +113,24 @@ export default function ChinaCostsPage() {
                 </tr>
               ))}
             </tbody>
+          </table>
+        </section>
+
+        <section className="cn-costs-section" id="shopping-breakdown" aria-labelledby="costs-shopping-title">
+          <h2 id="costs-shopping-title">Shopping breakdown</h2>
+          <table className="cn-costs-table" aria-labelledby="costs-shopping-title">
+            <thead><tr><th scope="col">Category</th><th scope="col">My cost (AED)</th></tr></thead>
+            <tbody>
+              {chinaCosts.shoppingCategories.map(({ label, cents, detail }) => (
+                <tr key={label}>
+                  <th scope="row">{label}{detail && <> <small>{detail}</small></>}</th><td>{formatChinaCost(cents)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Before tax refunds</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
+              <tr><th scope="row">After tax refunds</th><td>{formatChinaCost(chinaCosts.shoppingCents + chinaCosts.shoppingRefundCents)}</td></tr>
+            </tfoot>
           </table>
         </section>
       </article>

@@ -25,6 +25,14 @@ const transportAndHotels = [
   { id: 'taxis', label: 'Taxi fares', cents: chinaTaxiRides.totalCents },
 ]
 
+const shoppingCategories = [
+  { label: 'Clothing', cents: 221724 },
+  { label: 'Electronics', cents: 220505, detail: 'COROS watch and heart-rate monitor, a power bank, a screen protector and two fans.' },
+  { label: 'Beauty and perfume', cents: 105833, detail: 'Perfumes, including Tamburins, and beauty purchases from Harmay.' },
+  { label: 'Accessories and gifts', cents: 51656, detail: 'Souvenirs, Pop Mart and Jellycat toys, chopsticks, sunglasses and small gifts.' },
+  { label: 'Shoes', cents: 36012 },
+]
+
 export const chinaCosts = {
   categories: [
     ...transportAndHotels,
@@ -35,7 +43,8 @@ export const chinaCosts = {
   ],
   foodCents,
   transportAndHotelCents: transportAndHotels.reduce((total, row) => total + row.cents, 0),
-  shoppingCents: 635730,
+  shoppingCategories,
+  shoppingCents: shoppingCategories.reduce((total, row) => total + row.cents, 0),
   shoppingRefundCents: -16781,
   cities: [
     { label: 'Shanghai', hotelNights: 5, cents: 449657, withoutShoppingCents: 239028 },

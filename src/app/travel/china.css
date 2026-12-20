@@ -949,7 +949,8 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   margin-top: 0;
 }
 
-#taxi-fares {
+#taxi-fares,
+#shopping-breakdown {
   scroll-margin-top: 92px;
 }
 
