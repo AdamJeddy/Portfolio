@@ -127,7 +127,8 @@ export default function ChinaCostsPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr><th scope="row">Total shopping spend</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
+              <tr><th scope="row">Purchases subtotal</th><td>{formatChinaCost(chinaCosts.shoppingSubtotalCents)}</td></tr>
+              <tr><th scope="row">Net shopping spend</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
             </tfoot>
           </table>
         </section>
