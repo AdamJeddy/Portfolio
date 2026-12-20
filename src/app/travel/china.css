@@ -765,6 +765,8 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 .cn-food-photo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   margin: 0;
 }
 
@@ -1172,6 +1174,19 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
     min-height: clamp(560px, 82vh, 760px);
   }
 
+  .cn-hero-copy {
+    padding-bottom: 76px;
+  }
+
+  .cn-hero-media figcaption {
+    right: var(--studio-gutter);
+    bottom: 18px;
+    left: var(--studio-gutter);
+    max-width: none;
+    font-size: 9px;
+    text-align: left;
+  }
+
   .cn-hero-top {
     flex-wrap: wrap;
     row-gap: 10px;
@@ -1200,6 +1215,34 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   .cn-hero-lede {
     margin-top: 22px;
     font-size: 19px;
+    text-wrap: balance;
+  }
+
+  .cn-ticker-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    animation: none;
+  }
+
+  .cn-ticker-item {
+    display: grid;
+    place-items: center;
+    padding: 9px 6px;
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .cn-ticker-item:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--cn-line-inverse);
+  }
+
+  .cn-ticker-item[aria-hidden='true'],
+  .cn-ticker-dot {
+    display: none;
   }
 
   .cn-place-grid {
@@ -1213,6 +1256,11 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 
   .cn-food-grid {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .cn-food-photo figcaption {
+    font-size: 10px;
   }
 
   .cn-food-grid--5 .cn-food-photo:first-child,

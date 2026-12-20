@@ -120,9 +120,9 @@ export default function ChinaCostsPage() {
           <table className="cn-costs-table" aria-labelledby="costs-shopping-title">
             <thead><tr><th scope="col">Category</th><th scope="col">Purchases (AED)</th></tr></thead>
             <tbody>
-              {chinaCosts.shoppingCategories.map(({ label, cents, detail }) => (
+              {chinaCosts.shoppingCategories.map(({ label, cents }) => (
                 <tr key={label}>
-                  <th scope="row">{label}{detail && <> <small>{detail}</small></>}</th><td>{formatChinaCost(cents)}</td>
+                  <th scope="row">{label}</th><td>{formatChinaCost(cents)}</td>
                 </tr>
               ))}
             </tbody>
