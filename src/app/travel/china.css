@@ -822,6 +822,26 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   object-fit: cover;
 }
 
+.cn-place-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cn-place-video.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-place-video {
+    display: none;
+  }
+}
+
 .cn-place-fallback {
   display: block;
   width: 100%;

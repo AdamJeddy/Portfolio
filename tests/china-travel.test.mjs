@@ -241,7 +241,24 @@ test('china media maps twelve days, city photographs and places to real files', 
   assert.equal(posterMeta.exif, undefined)
   assert.equal(posterMeta.icc, undefined)
   const videoFiles = (await readdir(new URL('../public/video/travel/', import.meta.url))).filter((file) => file.endsWith('.mp4')).sort()
-  assert.deepEqual(videoFiles, ['china-hero-mobile-full.mp4', 'china-hero.mp4'], 'wide and phone cuts ship')
+  const placeVideos = Object.entries(chinaMedia.placeVideos ?? {})
+  assert.deepEqual(placeVideos.map(([placeId]) => placeId).sort(), [
+    'huaihai-road',
+    'shanghai-greenhouse-garden',
+    'the-bund',
+    'wukang-mansion',
+    'yuyuan-bazaar',
+  ])
+  for (const [placeId, src] of placeVideos) {
+    assert.ok(chinaMedia.placePhotos[placeId], `missing fallback photo for ${placeId}`)
+    const clip = await stat(new URL(`../public${src}`, import.meta.url))
+    assert.ok(clip.size > 0 && clip.size < 1_500_000, `place video exceeds its size budget: ${src}`)
+  }
+  assert.deepEqual(videoFiles, [
+    'china-hero-mobile-full.mp4',
+    'china-hero.mp4',
+    ...placeVideos.map(([, src]) => src.split('/').at(-1)),
+  ].sort(), 'only referenced hero and place clips ship')
 
   // Place keys correspond to real places, and every chapter place has one.
   const dataIds = new Set([...data.matchAll(/id: '([a-z0-9-]+)'/g)].map((match) => match[1]))

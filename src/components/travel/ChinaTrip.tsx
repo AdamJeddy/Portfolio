@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import ChinaHeroMedia from '@/components/travel/ChinaHeroMedia'
+import ChinaPlaceVideo from '@/components/travel/ChinaPlaceVideo'
 import TravelImage from '@/components/travel/TravelImage'
 import { getTripStats, trips } from '@/lib/travel'
 import { chinaCostsPath } from '@/lib/travel/china-costs'
@@ -205,6 +206,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
                       const place = trip.places.find((item) => item.id === placeId)
                       if (!place) return null
                       const photo = media.placePhotos[place.id]
+                      const video = media.placeVideos?.[place.id]
                       return (
                         <li className="cn-place" key={place.id}>
                           <div className="cn-place-figure">
@@ -216,6 +218,7 @@ export default function ChinaTrip({ trip, media, graph }: ChinaTripProps) {
                             ) : (
                               <span className="cn-place-fallback" aria-hidden="true" />
                             )}
+                            {photo && video && <ChinaPlaceVideo src={video} />}
                             <span className="cn-place-index">{placeNumber(place.id)}</span>
                           </div>
                           <div className="cn-place-copy">
