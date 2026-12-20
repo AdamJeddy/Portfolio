@@ -35,10 +35,10 @@ export const chinaMedia: TripMedia = {
     "height": 1080
   },
   "heroVideoMobile": {
-    "src": "/video/travel/china-hero-mobile-full.mp4",
-    "width": 1920,
-    "height": 1080,
-    "poster": "/video/travel/china-hero-mobile-full-poster.webp"
+    "src": "/video/travel/china-hero-mobile-720p.mp4",
+    "width": 1280,
+    "height": 720,
+    "poster": "/video/travel/china-hero-mobile-720p-poster.webp"
   },
   "days": [
     {
@@ -430,11 +430,11 @@ export const chinaMedia: TripMedia = {
     }
   ],
   "placeVideos": {
-    "the-bund": "/video/travel/china-the-bund.mp4",
-    "yuyuan-bazaar": "/video/travel/china-yuyuan-bazaar.mp4",
-    "wukang-mansion": "/video/travel/china-wukang-mansion.mp4",
-    "shanghai-greenhouse-garden": "/video/travel/china-shanghai-greenhouse-garden.mp4",
-    "huaihai-road": "/video/travel/china-huaihai-road.mp4"
+    "the-bund": "/video/travel/china-the-bund-30fps.mp4",
+    "yuyuan-bazaar": "/video/travel/china-yuyuan-bazaar-30fps.mp4",
+    "wukang-mansion": "/video/travel/china-wukang-mansion-30fps.mp4",
+    "shanghai-greenhouse-garden": "/video/travel/china-shanghai-greenhouse-garden-30fps.mp4",
+    "huaihai-road": "/video/travel/china-huaihai-road-30fps.mp4"
   },
   "placePhotos": {
     "the-bund": {
