@@ -73,7 +73,6 @@ export default function ChinaCostsPage() {
                 </tr>
               ))}
               <tr><th scope="row">Shopping <small><a href="#shopping-breakdown">See shopping breakdown</a></small></th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
-              <tr><th scope="row">Shopping tax refunds</th><td>{formatChinaCost(chinaCosts.shoppingRefundCents)}</td></tr>
             </tbody>
             <tfoot>
               <tr><th scope="row">Total without shopping</th><td>{formatChinaCost(chinaWithoutShoppingCents)}</td></tr>
@@ -119,7 +118,7 @@ export default function ChinaCostsPage() {
         <section className="cn-costs-section" id="shopping-breakdown" aria-labelledby="costs-shopping-title">
           <h2 id="costs-shopping-title">Shopping breakdown</h2>
           <table className="cn-costs-table" aria-labelledby="costs-shopping-title">
-            <thead><tr><th scope="col">Category</th><th scope="col">My cost (AED)</th></tr></thead>
+            <thead><tr><th scope="col">Category</th><th scope="col">Purchases (AED)</th></tr></thead>
             <tbody>
               {chinaCosts.shoppingCategories.map(({ label, cents, detail }) => (
                 <tr key={label}>
@@ -128,8 +127,7 @@ export default function ChinaCostsPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr><th scope="row">Before tax refunds</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
-              <tr><th scope="row">After tax refunds</th><td>{formatChinaCost(chinaCosts.shoppingCents + chinaCosts.shoppingRefundCents)}</td></tr>
+              <tr><th scope="row">Total shopping spend</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
             </tfoot>
           </table>
         </section>

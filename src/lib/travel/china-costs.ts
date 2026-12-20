@@ -32,6 +32,7 @@ const shoppingCategories = [
   { label: 'Accessories and gifts', cents: 51656 },
   { label: 'Shoes', cents: 36012 },
 ]
+const shoppingTaxCreditsCents = 16781
 
 export const chinaCosts = {
   categories: [
@@ -44,8 +45,7 @@ export const chinaCosts = {
   foodCents,
   transportAndHotelCents: transportAndHotels.reduce((total, row) => total + row.cents, 0),
   shoppingCategories,
-  shoppingCents: shoppingCategories.reduce((total, row) => total + row.cents, 0),
-  shoppingRefundCents: -16781,
+  shoppingCents: shoppingCategories.reduce((total, row) => total + row.cents, 0) - shoppingTaxCreditsCents,
   cities: [
     { label: 'Shanghai', hotelNights: 5, cents: 449657, withoutShoppingCents: 239028 },
     { label: 'Guangzhou', hotelNights: 4, cents: 514193, withoutShoppingCents: 116647 },
@@ -55,7 +55,7 @@ export const chinaCosts = {
 }
 
 export const chinaWithoutShoppingCents = chinaCosts.categories.reduce((total, category) => total + category.cents, 0)
-export const chinaWithShoppingCents = chinaWithoutShoppingCents + chinaCosts.shoppingCents + chinaCosts.shoppingRefundCents
+export const chinaWithShoppingCents = chinaWithoutShoppingCents + chinaCosts.shoppingCents
 
 const aed = new Intl.NumberFormat('en-AE', {
   style: 'currency', currency: 'AED', minimumFractionDigits: 0, maximumFractionDigits: 0,
