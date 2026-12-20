@@ -28,7 +28,7 @@ const transportAndHotels = [
 const shoppingCategories = [
   { label: 'Clothing', cents: 221724 },
   { label: 'Electronics', cents: 220505 },
-  { label: 'Beauty and perfume', cents: 105833, detail: 'Perfumes, including Tamburins, and beauty purchases from Harmay.' },
+  { label: 'Beauty and perfume', cents: 105833 },
   { label: 'Accessories and gifts', cents: 51656 },
   { label: 'Shoes', cents: 36012 },
 ]

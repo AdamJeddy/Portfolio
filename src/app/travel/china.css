@@ -748,7 +748,7 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 .cn-food-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px 16px;
 }
 
 .cn-food-grid--1 {
@@ -765,6 +765,8 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 }
 
 .cn-food-photo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   margin: 0;
 }
 
@@ -785,8 +787,8 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
 .cn-food-photo figcaption {
   margin-top: 8px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.07em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--cn-muted);
@@ -818,6 +820,26 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cn-place-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cn-place-video.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-place-video {
+    display: none;
+  }
 }
 
 .cn-place-fallback {
@@ -1172,6 +1194,19 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
     min-height: clamp(560px, 82vh, 760px);
   }
 
+  .cn-hero-copy {
+    padding-bottom: 76px;
+  }
+
+  .cn-hero-media figcaption {
+    right: var(--studio-gutter);
+    bottom: 18px;
+    left: var(--studio-gutter);
+    max-width: none;
+    font-size: 9px;
+    text-align: left;
+  }
+
   .cn-hero-top {
     flex-wrap: wrap;
     row-gap: 10px;
@@ -1200,6 +1235,34 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   .cn-hero-lede {
     margin-top: 22px;
     font-size: 19px;
+    text-wrap: balance;
+  }
+
+  .cn-ticker-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    animation: none;
+  }
+
+  .cn-ticker-item {
+    display: grid;
+    place-items: center;
+    padding: 9px 6px;
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .cn-ticker-item:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--cn-line-inverse);
+  }
+
+  .cn-ticker-item[aria-hidden='true'],
+  .cn-ticker-dot {
+    display: none;
   }
 
   .cn-place-grid {
