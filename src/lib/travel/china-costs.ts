@@ -27,9 +27,9 @@ const transportAndHotels = [
 
 const shoppingCategories = [
   { label: 'Clothing', cents: 221724 },
-  { label: 'Electronics', cents: 220505, detail: 'COROS watch and heart-rate monitor, a power bank, a screen protector and two fans.' },
+  { label: 'Electronics', cents: 220505 },
   { label: 'Beauty and perfume', cents: 105833, detail: 'Perfumes, including Tamburins, and beauty purchases from Harmay.' },
-  { label: 'Accessories and gifts', cents: 51656, detail: 'Souvenirs, Pop Mart and Jellycat toys, chopsticks, sunglasses and small gifts.' },
+  { label: 'Accessories and gifts', cents: 51656 },
   { label: 'Shoes', cents: 36012 },
 ]
 
