@@ -429,6 +429,13 @@ export const chinaMedia: TripMedia = {
       "photos": []
     }
   ],
+  "placeVideos": {
+    "the-bund": "/video/travel/china-the-bund.mp4",
+    "yuyuan-bazaar": "/video/travel/china-yuyuan-bazaar.mp4",
+    "wukang-mansion": "/video/travel/china-wukang-mansion.mp4",
+    "shanghai-greenhouse-garden": "/video/travel/china-shanghai-greenhouse-garden.mp4",
+    "huaihai-road": "/video/travel/china-huaihai-road.mp4"
+  },
   "placePhotos": {
     "the-bund": {
       "src": "/images/travel/china/d04-bund",

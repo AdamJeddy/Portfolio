@@ -106,6 +106,8 @@ export interface TripMedia {
   heroVideoMobile?: { src: string; width: number; height: number; poster?: string }
   days: TravelDay[]
   placePhotos: Record<string, TravelPhoto>
+  /** Short silent clips keyed by place id, with the place photos as fallbacks. */
+  placeVideos?: Record<string, string>
   aside?: TripAside
   /** Wide city photographs for the places chapters, keyed by leg id. */
   cityPhotos?: Record<string, TravelPhoto>
