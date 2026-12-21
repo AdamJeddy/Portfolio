@@ -18,7 +18,7 @@ export const chinaTaxiRides = {
 export const chinaHotelStay = 'Double bed · 10 nights'
 const foodCents = 52489
 const transportAndHotels = [
-  { id: 'outbound-flight', label: 'Outbound flight', cents: 116500, detail: 'Dubai to Shanghai via Doha.' },
+  { id: 'outbound-flight', label: 'Outbound flight', cents: 116500, detail: 'Sharjah to Shanghai via Doha.' },
   { id: 'return-flight', label: 'Return flight', cents: 261700, detail: 'Shenzhen to Dubai.' },
   { id: 'hotels', label: 'Hotels', cents: 276976, detail: 'Homeinn Plus in Shanghai, Libai Hotel in Guangzhou and Wanao Hotel in Shenzhen.' },
   { id: 'trains', label: 'Intercity trains', cents: 56344, detail: 'My ticket from Shanghai Hongqiao to Guangzhou Xintang (AED 520) and from Guangzhou South to Shenzhen North (AED 46).' },
