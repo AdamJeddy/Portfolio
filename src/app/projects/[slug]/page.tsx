@@ -9,6 +9,7 @@ import { createProjectGraph, serializeJsonLd, type ProjectSlug } from '@/lib/sch
 import { homepageProjects } from '@/lib/homepage-projects'
 import { getProjectStudy } from '@/lib/project-studies'
 import { getProjectBySlug, projects } from '@/lib/projects'
+import { qeematProduct } from '@/lib/qeemat-product'
 import { PERSON_NAME } from '@/lib/site'
 
 interface ProjectPageProps {
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound()
   const feature = homepageProjects.find(item => item.slug === slug)
   const study = getProjectStudy(slug)
+  const product = slug === 'qeemat' ? qeematProduct : null
   const otherProjects = projects.filter(item => item.slug !== slug)
   const structuredData = serializeJsonLd(createProjectGraph(project.slug as ProjectSlug, project.description))
 
@@ -56,11 +58,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="studio-case-grid">
           <div>
             <div className="studio-case-kicker">
-              <p className="studio-label">{feature?.label ?? 'Project'} / {project.year}</p>
+              <p className="studio-label">{product ? 'Android app' : (feature?.label ?? 'Project')} / {project.year}</p>
               {feature && 'brand' in feature && <Image src={feature.brand.src} alt={feature.brand.alt} width={feature.brand.width} height={feature.brand.height} className="studio-case-brand" unoptimized />}
             </div>
             <h1 id="case-title">{project.title}</h1>
-            <p className="studio-case-summary">{feature?.summary ?? project.description}</p>
+            <p className="studio-case-summary">{product?.headline ?? feature?.summary ?? project.description}</p>
             <p className="studio-case-author">
               Built by <Link href="/about">{PERSON_NAME}</Link>.
             </p>
@@ -69,15 +71,32 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <div><dt>Focus</dt><dd>{study.focus}</dd></div>
             </dl>}
             <div className="studio-case-links">
-              {project.links.map(link => <a className="studio-action" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+              {project.links.map((link, index) => <a className={product && index === 0 ? "studio-action studio-action--primary" : "studio-action"} key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}<Image src="/icons/arrow-up-right.svg" alt="" width={20} height={20} />
               </a>)}
             </div>
+            {product && <p className="studio-product-note">{product.note}</p>}
           </div>
-          <ProjectShowcase slug={slug} priority />
+          {product ? <figure className="studio-showcase studio-product-shot">
+            <Image
+              src={product.screenshot.src}
+              width={product.screenshot.width}
+              height={product.screenshot.height}
+              alt={product.screenshot.alt}
+              preload
+              unoptimized
+            />
+            <figcaption>{product.screenshot.caption}</figcaption>
+          </figure> : <ProjectShowcase slug={slug} priority />}
         </div>
       </section>
-      {study ? <>
+      {product ? <section className="studio-story studio-product-features" aria-labelledby="features-title">
+        <h2 id="features-title">What you can do.</h2>
+        <ol className="studio-decisions">{product.features.map((feature, index) => <li key={feature.title}>
+          <span className="studio-label" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div><h3>{feature.title}</h3><p>{feature.description}</p></div>
+        </li>)}</ol>
+      </section> : study ? <>
         <nav className="studio-case-nav studio-label" aria-label="Case study sections">
           <a href="#challenge">Challenge</a><a href="#contribution">My role</a><a href="#approach">Approach</a><a href="#outcome">Outcome</a>
         </nav>
@@ -87,7 +106,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
         <section id="contribution" className="studio-story" aria-labelledby="contribution-title">
           <div><p className="studio-label">02 / Contribution</p><h2 id="contribution-title">My role.</h2></div>
-          <div><p>{study.contribution}</p><ul className="studio-tags" aria-label={slug === 'qeemat' ? 'Technology' : 'Focus areas'}>
+          <div><p>{study.contribution}</p><ul className="studio-tags" aria-label="Focus areas">
             {study.technologies.map(item => <li key={item}>{item}</li>)}
           </ul></div>
         </section>

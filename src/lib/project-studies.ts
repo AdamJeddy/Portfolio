@@ -34,29 +34,6 @@ export const projectStudies: ProjectStudy[] = [
     outcome: 'Layla’s AI features — conversation, personalisation, and product guidance — run on the backend I built, while the FACES app team owned the app experience.',
     technologies: ['Backend services', 'AI features', 'Frontier AI evaluation', 'Context & prompt design', 'Conversational AI'],
   },
-  {
-    slug: 'qeemat',
-    role: 'Creator & owner',
-    focus: 'Local-first price tracking',
-    challenge: 'Checking the same product across UAE shopping sites takes repeated visits. Qeemat brings those checks into a personal watchlist with price history and alerts.',
-    contribution: 'I built and own Qeemat end to end: the product, Android app, retailer product parsing, on-device price storage, background checks, and local price-drop notifications.',
-    decisions: [
-      {
-        title: 'Keep the data on the device',
-        description: 'Products and price history are stored locally with AsyncStorage. The app does not require an account, backend, or cloud sync.',
-      },
-      {
-        title: 'Make checking a background task',
-        description: 'Android WorkManager schedules price checks, while local notifications bring price drops back to the shopper.',
-      },
-      {
-        title: 'Start with a product link',
-        description: 'Shoppers add a URL from a supported retailer. Store-specific parsing turns that page into a product Qeemat can track.',
-      },
-    ],
-    outcome: 'A focused Android-first tool for tracking supported UAE product links, retaining price history on-device, and receiving local price-drop alerts. The GitHub repository documents the implementation; the portfolio artwork is a product concept.',
-    technologies: ['React Native', 'TypeScript', 'AsyncStorage', 'Android WorkManager'],
-  },
 ]
 
 export function getProjectStudy(slug: string) {
