@@ -41,8 +41,10 @@ export function ChinaCurrencySelector() {
         ))}
       </select>
       <p id="cn-costs-rate-note" role="status">
-        {currency === 'AED' ? 'Original costs in AED.' : `Approximate ${currency} conversions.`}{' '}
-        Rates: <a href={chinaCurrencyRateSource}>{chinaCurrencyRateDate}</a>.
+        {currency === 'AED' ? 'Original costs in AED. Reference rates: ' : (
+          <>1 AED ≈ {chinaCurrencies[currency].rate.toLocaleString('en-AE', { maximumFractionDigits: 4 })} {currency} · as of </>
+        )}
+        <a href={chinaCurrencyRateSource}>{chinaCurrencyRateDate}</a>.
       </p>
     </div>
   )
