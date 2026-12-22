@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { createPageMetadata } from '@/lib/metadata'
 import { chinaTrip } from '@/lib/travel/china'
+import { ChinaCostCurrency, ChinaCurrencySelector, ChinaCurrencyCode, ChinaCostAmount } from './ChinaCostCurrency'
 import {
   chinaCosts,
   chinaCostsPath,
@@ -9,7 +10,6 @@ import {
   chinaTaxiRides,
   chinaWithoutShoppingCents,
   chinaWithShoppingCents,
-  formatChinaCost,
 } from '@/lib/travel/china-costs'
 
 export const metadata = createPageMetadata({
@@ -42,97 +42,103 @@ export default function ChinaCostsPage() {
 
   return (
     <div className="studio-page travel-page travel-page--china china-page">
-      <article className="cn-costs">
-        <header className="cn-costs-header">
-          <p className="studio-label"><Link href={itineraryPath}>← China itinerary</Link></p>
-          <h1>What my China trip cost.</h1>
-          <p>{chinaTrip.routeLabel} · {chinaTrip.dates.label}</p>
+      <ChinaCostCurrency>
+        <article className="cn-costs">
+          <header className="cn-costs-header">
+            <p className="studio-label"><Link href={itineraryPath}>← China itinerary</Link></p>
+            <h1>What my China trip cost.</h1>
+            <p>{chinaTrip.routeLabel} · {chinaTrip.dates.label}</p>
 
-          <dl className="cn-costs-summary">
-            <div><dt>Travel + hotels</dt><dd>{formatChinaCost(chinaCosts.transportAndHotelCents)}</dd></div>
-            <div><dt>Shopping</dt><dd>{formatChinaCost(chinaCosts.shoppingCents)}</dd></div>
-            <div><dt>Food</dt><dd>{formatChinaCost(chinaCosts.foodCents)}</dd></div>
-          </dl>
-        </header>
+            <ChinaCurrencySelector />
 
-        <section className="cn-costs-section" aria-labelledby="costs-category-title">
-          <h2 id="costs-category-title">Where the money went</h2>
-          <p>The 13-day breakdown includes 2 train tickets, visa, and the full cost of hotels and taxis.</p>
-          <table className="cn-costs-table" aria-labelledby="costs-category-title">
-            <thead><tr><th scope="col">Category</th><th scope="col">My cost (AED)</th></tr></thead>
-            <tbody>
-              {chinaCosts.categories.map(({ id, label, cents, detail }) => (
-                <tr key={id}>
-                  <th scope="row">
-                    <span className="cn-costs-category"><CostIcon id={id} />{label}</span>
-                    {id === 'hotels' && <small>{chinaHotelStay}</small>}
-                    {detail && <small>{detail}</small>}
-                    {id === 'taxis' && <small>{chinaTaxiRides.count} rides · <a className="cn-costs-cta" href="#taxi-fares">See city fares and airport transfers</a></small>}
-                  </th>
-                  <td>{formatChinaCost(cents)}</td>
-                </tr>
-              ))}
-              <tr><th scope="row">Shopping <small><a href="#shopping-breakdown">See shopping breakdown</a></small></th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
-            </tbody>
-            <tfoot>
-              <tr><th scope="row">Total without shopping</th><td>{formatChinaCost(chinaWithoutShoppingCents)}</td></tr>
-              <tr><th scope="row">Total with shopping</th><td>{formatChinaCost(chinaWithShoppingCents)}</td></tr>
-            </tfoot>
-          </table>
-        </section>
+            <dl className="cn-costs-summary">
+              <div><dt>Travel + hotels</dt><dd><ChinaCostAmount cents={chinaCosts.transportAndHotelCents} /></dd></div>
+              <div><dt>Shopping</dt><dd><ChinaCostAmount cents={chinaCosts.shoppingCents} /></dd></div>
+              <div><dt>Food</dt><dd><ChinaCostAmount cents={chinaCosts.foodCents} /></dd></div>
+            </dl>
+          </header>
 
-        <section className="cn-costs-section" id="taxi-fares" aria-labelledby="costs-taxi-title">
-          <h2 id="costs-taxi-title">Taxi fares by city and airport transfer</h2>
-          <p>The airport transfers were my first and last rides and the two highest fares. The full taxi cost was {formatChinaCost(chinaTaxiRides.totalCents)} including separate charges and refunds.</p>
-          <table className="cn-costs-table" aria-labelledby="costs-taxi-title">
-            <thead><tr><th scope="col">City or transfer</th><th scope="col">Rides</th><th scope="col">Total fares</th><th scope="col">Avg. per ride</th></tr></thead>
-            <tbody>
-              {chinaTaxiFares.map(({ label, detail, rides, fareCents }) => (
-                <tr key={label}>
-                  <th scope="row">{label}{detail && <> <small>{detail}</small></>}</th><td>{rides}</td><td>{formatChinaCost(fareCents, 'exact')}</td><td>{formatChinaCost(Math.round(fareCents / rides), 'exact')}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr><th scope="row">All rides</th><td>{chinaTaxiRides.count}</td><td>{formatChinaCost(chinaTaxiRides.identifiedFareCents, 'exact')}</td><td>{formatChinaCost(averageTaxiFare, 'exact')}</td></tr>
-            </tfoot>
-          </table>
-        </section>
+          <section className="cn-costs-section" aria-labelledby="costs-category-title">
+            <h2 id="costs-category-title">Where the money went</h2>
+            <p>The 13-day breakdown includes 2 train tickets, visa, and the full cost of hotels and taxis.</p>
+            <table className="cn-costs-table" aria-labelledby="costs-category-title">
+              <thead><tr><th scope="col">Category</th><th scope="col">My cost (<ChinaCurrencyCode />)</th></tr></thead>
+              <tbody>
+                {chinaCosts.categories.map(({ id, label, cents, detail }) => (
+                  <tr key={id}>
+                    <th scope="row">
+                      <span className="cn-costs-category"><CostIcon id={id} />{label}</span>
+                      {id === 'hotels' && <small>{chinaHotelStay}</small>}
+                      {id === 'trains' ? (
+                        <small>My ticket from Shanghai Hongqiao to Guangzhou Xintang (<ChinaCostAmount cents={52000} />) and from Guangzhou South to Shenzhen North (<ChinaCostAmount cents={4600} />).</small>
+                      ) : detail && <small>{detail}</small>}
+                      {id === 'taxis' && <small>{chinaTaxiRides.count} rides · <a className="cn-costs-cta" href="#taxi-fares">See city fares and airport transfers</a></small>}
+                    </th>
+                    <td><ChinaCostAmount cents={cents} /></td>
+                  </tr>
+                ))}
+                <tr><th scope="row">Shopping <small><a href="#shopping-breakdown">See shopping breakdown</a></small></th><td><ChinaCostAmount cents={chinaCosts.shoppingCents} /></td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Total without shopping</th><td><ChinaCostAmount cents={chinaWithoutShoppingCents} /></td></tr>
+                <tr><th scope="row">Total with shopping</th><td><ChinaCostAmount cents={chinaWithShoppingCents} /></td></tr>
+              </tfoot>
+            </table>
+          </section>
 
-        <section className="cn-costs-section" aria-labelledby="costs-city-title">
-          <h2 id="costs-city-title">Spend by stop</h2>
-          <p>City totals include taxis and airport transfers. Flights, intercity trains and the visa are grouped under in transit and other.</p>
-          <table className="cn-costs-table" aria-labelledby="costs-city-title">
-            <thead><tr><th scope="col">Stop</th><th scope="col">Without shopping</th><th scope="col">With shopping</th></tr></thead>
-            <tbody>
-              {chinaCosts.cities.map(({ label, hotelNights, cents, withoutShoppingCents }) => (
-                <tr key={label}>
-                  <th scope="row">{label}{hotelNights > 0 && <> <small>{hotelNights} hotel {hotelNights === 1 ? 'night' : 'nights'}</small></>}</th>
-                  <td>{formatChinaCost(withoutShoppingCents)}</td><td>{formatChinaCost(cents)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+          <section className="cn-costs-section" id="taxi-fares" aria-labelledby="costs-taxi-title">
+            <h2 id="costs-taxi-title">Taxi fares by city and airport transfer</h2>
+            <p>The airport transfers were my first and last rides and the two highest fares. The full taxi cost was <ChinaCostAmount cents={chinaTaxiRides.totalCents} /> including separate charges and refunds.</p>
+            <table className="cn-costs-table" aria-labelledby="costs-taxi-title">
+              <thead><tr><th scope="col">City or transfer</th><th scope="col">Rides</th><th scope="col">Total fares</th><th scope="col">Avg. per ride</th></tr></thead>
+              <tbody>
+                {chinaTaxiFares.map(({ label, detail, rides, fareCents }) => (
+                  <tr key={label}>
+                    <th scope="row">{label}{detail && <> <small>{detail}</small></>}</th><td>{rides}</td><td><ChinaCostAmount cents={fareCents} precision="exact" /></td><td><ChinaCostAmount cents={Math.round(fareCents / rides)} precision="exact" /></td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">All rides</th><td>{chinaTaxiRides.count}</td><td><ChinaCostAmount cents={chinaTaxiRides.identifiedFareCents} precision="exact" /></td><td><ChinaCostAmount cents={averageTaxiFare} precision="exact" /></td></tr>
+              </tfoot>
+            </table>
+          </section>
 
-        <section className="cn-costs-section" id="shopping-breakdown" aria-labelledby="costs-shopping-title">
-          <h2 id="costs-shopping-title">Shopping breakdown</h2>
-          <table className="cn-costs-table" aria-labelledby="costs-shopping-title">
-            <thead><tr><th scope="col">Category</th><th scope="col">Purchases (AED)</th></tr></thead>
-            <tbody>
-              {chinaCosts.shoppingCategories.map(({ label, cents }) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th><td>{formatChinaCost(cents)}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr><th scope="row">Purchases subtotal</th><td>{formatChinaCost(chinaCosts.shoppingSubtotalCents)}</td></tr>
-              <tr><th scope="row">Net shopping spend</th><td>{formatChinaCost(chinaCosts.shoppingCents)}</td></tr>
-            </tfoot>
-          </table>
-        </section>
-      </article>
+          <section className="cn-costs-section" aria-labelledby="costs-city-title">
+            <h2 id="costs-city-title">Spend by stop</h2>
+            <p>City totals include taxis and airport transfers. Flights, intercity trains and the visa are grouped under in transit and other.</p>
+            <table className="cn-costs-table" aria-labelledby="costs-city-title">
+              <thead><tr><th scope="col">Stop</th><th scope="col">Without shopping</th><th scope="col">With shopping</th></tr></thead>
+              <tbody>
+                {chinaCosts.cities.map(({ label, hotelNights, cents, withoutShoppingCents }) => (
+                  <tr key={label}>
+                    <th scope="row">{label}{hotelNights > 0 && <> <small>{hotelNights} hotel {hotelNights === 1 ? 'night' : 'nights'}</small></>}</th>
+                    <td><ChinaCostAmount cents={withoutShoppingCents} /></td><td><ChinaCostAmount cents={cents} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          <section className="cn-costs-section" id="shopping-breakdown" aria-labelledby="costs-shopping-title">
+            <h2 id="costs-shopping-title">Shopping breakdown</h2>
+            <table className="cn-costs-table" aria-labelledby="costs-shopping-title">
+              <thead><tr><th scope="col">Category</th><th scope="col">Purchases (<ChinaCurrencyCode />)</th></tr></thead>
+              <tbody>
+                {chinaCosts.shoppingCategories.map(({ label, cents }) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th><td><ChinaCostAmount cents={cents} /></td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Purchases subtotal</th><td><ChinaCostAmount cents={chinaCosts.shoppingSubtotalCents} /></td></tr>
+                <tr><th scope="row">Net shopping spend</th><td><ChinaCostAmount cents={chinaCosts.shoppingCents} /></td></tr>
+              </tfoot>
+            </table>
+          </section>
+        </article>
+      </ChinaCostCurrency>
     </div>
   )
 }
