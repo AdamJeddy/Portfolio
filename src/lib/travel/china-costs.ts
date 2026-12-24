@@ -59,16 +59,18 @@ export const chinaCosts = {
 export const chinaWithoutShoppingCents = chinaCosts.categories.reduce((total, category) => total + category.cents, 0)
 export const chinaWithShoppingCents = chinaWithoutShoppingCents + chinaCosts.shoppingCents
 
-// Reference rates (foreign currency units per AED), not card settlement rates.
+// Reference rates (foreign currency units per AED) at 17:00 UTC, not card settlement rates.
 export const chinaCurrencyRateDate = '22 Dec 2026'
 export const chinaCurrencyRateSource = 'https://www.x-rates.com/historical/?amount=1&date=2026-12-22&from=AED'
 export const chinaCurrencies = {
   AED: { name: 'UAE dirham', rate: 1 },
   USD: { name: 'US dollar', rate: 0.272294 },
-  INR: { name: 'Indian rupee', rate: 25.272347 },
-  PKR: { name: 'Pakistani rupee', rate: 75.152745 },
-  CNY: { name: 'Chinese yuan', rate: 1.826357 },
-  EUR: { name: 'Euro', rate: 0.254535 },
+  INR: { name: 'Indian rupee', rate: 25.154760 },
+  PKR: { name: 'Pakistani rupee', rate: 75.274643 },
+  CNY: { name: 'Chinese yuan', rate: 1.826204 },
+  EUR: { name: 'Euro', rate: 0.254365 },
+  GBP: { name: 'British pound', rate: 0.213086 },
+  PHP: { name: 'Philippine peso', rate: 17.482814 },
 } as const
 
 export type ChinaCurrency = keyof typeof chinaCurrencies
