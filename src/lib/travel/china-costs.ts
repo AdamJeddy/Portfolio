@@ -59,12 +59,40 @@ export const chinaCosts = {
 export const chinaWithoutShoppingCents = chinaCosts.categories.reduce((total, category) => total + category.cents, 0)
 export const chinaWithShoppingCents = chinaWithoutShoppingCents + chinaCosts.shoppingCents
 
+// Reference rates (foreign currency units per AED) at 17:00 UTC, not card settlement rates.
+export const chinaCurrencyRateDate = '22 Dec 2026'
+export const chinaCurrencyRateSource = 'https://www.x-rates.com/historical/?amount=1&date=2026-12-22&from=AED'
+export const chinaCurrencies = {
+  AED: { name: 'UAE dirham', rate: 1 },
+  USD: { name: 'US dollar', rate: 0.272294 },
+  INR: { name: 'Indian rupee', rate: 25.154760 },
+  PKR: { name: 'Pakistani rupee', rate: 75.274643 },
+  CNY: { name: 'Chinese yuan', rate: 1.826204 },
+  EUR: { name: 'Euro', rate: 0.254365 },
+  GBP: { name: 'British pound', rate: 0.213086 },
+  PHP: { name: 'Philippine peso', rate: 17.482814 },
+} as const
+
+export type ChinaCurrency = keyof typeof chinaCurrencies
+
 const aed = new Intl.NumberFormat('en-AE', {
   style: 'currency', currency: 'AED', minimumFractionDigits: 0, maximumFractionDigits: 0,
 })
 const preciseAed = new Intl.NumberFormat('en-AE', { style: 'currency', currency: 'AED' })
 
-export function formatChinaCost(cents: number, precision: 'whole' | 'exact' = 'whole') {
+export function formatChinaCost(cents: number, precision: 'whole' | 'exact' = 'whole', currency: ChinaCurrency = 'AED') {
+  if (currency !== 'AED') {
+    // Convert the original published AED display amounts, keeping its rounding.
+    const rounded = Math.abs(cents) >= 50000
+      ? Math.sign(cents) * Math.round(Math.abs(cents) / 1000) * 10
+      : precision === 'whole' ? Math.sign(cents) * Math.round(Math.abs(cents) / 100) : cents / 100
+    const fractionDigits = precision === 'exact' && Math.abs(cents) < 50000 ? 2 : 0
+    return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-AE', {
+      style: 'currency', currency, currencyDisplay: 'code',
+      minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits,
+    }).format(rounded * chinaCurrencies[currency].rate)
+  }
+
   if (Math.abs(cents) >= 50000) {
     return aed.format(Math.sign(cents) * Math.round(Math.abs(cents) / 1000) * 10)
   }

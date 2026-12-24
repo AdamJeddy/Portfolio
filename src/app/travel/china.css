@@ -982,6 +982,42 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   line-height: 0.95;
 }
 
+.cn-costs-currency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 22px;
+}
+
+.cn-costs-currency label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cn-costs-currency select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--cn-line);
+  border-radius: 3px;
+  padding: 8px 9px;
+  background: var(--cn-paper-deep);
+  color: inherit;
+  font: inherit;
+}
+
+.cn-costs-currency select:focus-visible {
+  outline: 2px solid var(--cn-red);
+  outline-offset: 3px;
+}
+
+.cn-costs-currency p {
+  font-size: 13px;
+}
+
 .cn-costs-summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
@@ -1072,6 +1108,20 @@ body:has(.studio-page.travel-page--china) .footer-links a:focus-visible {
   .cn-costs-table th,
   .cn-costs-table td {
     padding-inline: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cn-costs-table {
+    font-size: 14px;
+  }
+
+  #taxi-fares .cn-costs-table {
+    font-size: 13px;
+  }
+
+  #taxi-fares .cn-costs-table td {
+    white-space: normal;
   }
 }
 
