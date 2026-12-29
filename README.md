@@ -17,6 +17,7 @@ A Next.js portfolio site with a text-canvas visual style, project and commentary
 - /about : Personal page
 - /contact : Contact page
 - /track-my-salah-privacy-policy : Privacy policy page for the Track My Salah app
+- /qeemat-privacy-policy : Privacy policy page for the Qeemat app
 
 ## Local Development
 Install dependencies:
