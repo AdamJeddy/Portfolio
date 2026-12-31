@@ -2,12 +2,13 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import ThermalSweep from './ThermalSweep'
 import {
   getSignalSweepPresentation,
+  getSignalSweepCoverMs,
   initialSignalSweepState,
   reduceSignalSweep,
   shouldSignalSweep,
-  SIGNAL_SWEEP_COVER_MS,
   SIGNAL_SWEEP_REVEAL_MS,
   type SignalSweepEvent,
   type SignalSweepState,
@@ -53,7 +54,7 @@ export default function SignalSweep() {
         clearCoverTimer()
         coverTimer.current = setTimeout(
           () => sendRef.current({ type: 'cover-finished' }),
-          SIGNAL_SWEEP_COVER_MS,
+          getSignalSweepCoverMs(next.paint?.effect),
         )
       } else if (next.status !== 'covering') {
         clearCoverTimer()
@@ -190,7 +191,31 @@ export default function SignalSweep() {
           : undefined
       }
     >
-      <span className="signal-sweep-label">{paint?.label}</span>
+      {paint?.effect === 'thermal' && <ThermalSweep />}
+      {paint?.effect === 'beauty-chat' && (
+        <div className="signal-beauty-chat">
+          <p className="signal-beauty-message">A daily moisturiser for dry skin?</p>
+          <div className="signal-beauty-typing"><i /><i /><i /></div>
+          <div className="signal-beauty-card">
+            <span className="signal-beauty-product" />
+            <div><small>Layla recommends</small><strong>Barrier Repair Cream</strong></div>
+          </div>
+        </div>
+      )}
+      {paint?.effect === 'price-chart' && (
+        <svg className="signal-price-chart" viewBox="0 0 480 205" fill="none">
+          <path className="signal-price-grid" d="M0 40H480 M0 100H480 M0 160H480 M80 0V205 M160 0V205 M240 0V205 M320 0V205 M400 0V205" />
+          <path
+            className="signal-price-line"
+            pathLength="1"
+            d="M12 47H90V81H185V56H249V111H327V93H365V144H456"
+          />
+          <circle className="signal-price-dot" cx="456" cy="144" r="7" />
+        </svg>
+      )}
+      {paint?.effect !== 'beauty-chat' && paint?.effect !== 'thermal' && (
+        <span className="signal-sweep-label">{paint?.label}</span>
+      )}
     </div>
   )
 }
