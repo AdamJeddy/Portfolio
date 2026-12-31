@@ -21,3 +21,14 @@ export const homepageProjects = [
     caption: 'Product concept / Android',
   },
 ] as const
+
+export const fortyGuardFeature = {
+  slug: 'fortyguard',
+  label: 'Temperature intelligence',
+  summary: 'I led engineering on a dashboard for mapping heat at street level.',
+  src: '/images/projects/fortyguard/waterfront-thermal.webp',
+  width: 1536, height: 1024,
+  mobile: { src: '/images/projects/fortyguard/waterfront-thermal-mobile.webp', width: 840, height: 560 },
+  alt: 'Illustrated Abu Dhabi–inspired waterfront with red heat along exposed roads fading through yellow into blue shaded areas.',
+  caption: 'Abu Dhabi–inspired waterfront / illustrative temperatures',
+} as const

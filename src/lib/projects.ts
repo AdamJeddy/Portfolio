@@ -12,6 +12,11 @@ export interface ProjectItem {
   year?: number
 }
 
+export const fortyGuardLinks = {
+  launch: { label: 'Watch the v1 launch demo', href: 'https://www.youtube.com/watch?v=eKa24zwLxNQ' },
+  dashboard: { label: 'Explore the Temperature Dashboard', href: 'https://www.fortyguard.com/temperature-dashboard' },
+}
+
 export const projects: ProjectItem[] = [
   {
     slug: 'layla-ai',
