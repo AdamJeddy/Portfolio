@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   getSignalSweepPresentation,
+  getSignalSweepCoverMs,
   initialSignalSweepState,
   reduceSignalSweep,
   shouldSignalSweep,
@@ -30,6 +31,10 @@ test('uses each project’s established colour for the outgoing sweep', () => {
     theme: { background: '#101724', foreground: '#fff3eb', effect: 'thermal' },
     label: 'FortyGuard',
   })
+})
+
+test('gives the heatmap time to play before navigation', () => {
+  assert.equal(getSignalSweepCoverMs('thermal'), 1190)
 })
 
 test('route label and palette come from one table', () => {

@@ -2,12 +2,13 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import ThermalSweep from './ThermalSweep'
 import {
   getSignalSweepPresentation,
+  getSignalSweepCoverMs,
   initialSignalSweepState,
   reduceSignalSweep,
   shouldSignalSweep,
-  SIGNAL_SWEEP_COVER_MS,
   SIGNAL_SWEEP_REVEAL_MS,
   type SignalSweepEvent,
   type SignalSweepState,
@@ -53,7 +54,7 @@ export default function SignalSweep() {
         clearCoverTimer()
         coverTimer.current = setTimeout(
           () => sendRef.current({ type: 'cover-finished' }),
-          SIGNAL_SWEEP_COVER_MS,
+          getSignalSweepCoverMs(next.paint?.effect),
         )
       } else if (next.status !== 'covering') {
         clearCoverTimer()
@@ -190,7 +191,10 @@ export default function SignalSweep() {
           : undefined
       }
     >
-      <span className="signal-sweep-label">{paint?.label}</span>
+      {paint?.effect === 'thermal' && <ThermalSweep />}
+      {paint?.effect !== 'thermal' && (
+        <span className="signal-sweep-label">{paint?.label}</span>
+      )}
     </div>
   )
 }

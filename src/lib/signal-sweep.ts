@@ -94,6 +94,11 @@ export type SignalSweepEvent =
 export const SIGNAL_SWEEP_COVER_MS = 780
 export const SIGNAL_SWEEP_REVEAL_MS = 950
 
+export function getSignalSweepCoverMs(effect: SignalSweepTheme['effect']) {
+  if (effect === 'thermal') return 1190
+  return SIGNAL_SWEEP_COVER_MS
+}
+
 export const initialSignalSweepState: SignalSweepState = {
   status: 'idle',
   target: null,

@@ -146,66 +146,132 @@ html {
   transition-delay: 0ms;
 }
 
-.signal-sweep[data-effect="thermal"] {
-  isolation: isolate;
+.signal-sweep[data-effect] {
   transition: none;
-  background: var(--signal-sweep-background) url('/images/projects/fortyguard/corniche-thermal-mobile.webp') center / cover;
-}
-
-.signal-sweep[data-effect="thermal"]::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: '';
-  background: url('/images/projects/fortyguard/corniche-thermal-cool.webp') center / cover;
-}
-
-.signal-sweep[data-effect="thermal"]::after {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 4px 6px;
-  color: #fff3eb;
-  background: #101724;
-  font: 10px/1.4 var(--font-geist-mono), monospace;
-  content: '© OpenStreetMap contributors';
-}
-
-.signal-sweep[data-effect="thermal"][data-phase="covering"]::before {
-  animation: thermal-warm 760ms ease-in-out both;
-}
-
-@keyframes thermal-warm {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-.signal-sweep[data-effect="thermal"][data-phase="revealing"]::before {
-  opacity: 0;
 }
 
 .signal-sweep[data-effect="thermal"][data-phase="covering"] {
-  animation: thermal-scan-in 720ms cubic-bezier(.65, 0, .25, 1) both;
+  animation: thermal-cover 400ms cubic-bezier(.65, 0, .25, 1) both;
 }
 
 .signal-sweep[data-effect="thermal"][data-phase="revealing"] {
-  animation: thermal-scan-out 750ms cubic-bezier(.65, 0, .25, 1) both;
+  animation: thermal-reveal 730ms cubic-bezier(.65, 0, .25, 1) both;
 }
 
-.signal-sweep[data-effect="thermal"] .signal-sweep-label {
-  padding: 10px 15px;
-  background: #101724;
-  letter-spacing: .03em;
+.signal-thermal-map,
+.signal-thermal-map svg,
+.signal-thermal-field,
+.signal-thermal-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-@keyframes thermal-scan-in {
+.signal-thermal-map {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 36% 0%, #173751, #0d223b 56%);
+}
+
+.signal-thermal-land { fill: #132942; }
+.signal-thermal-lanes { stroke: #416078; stroke-width: 1; }
+.signal-thermal-main-roads { stroke: #687f91; stroke-width: 1.4; }
+.signal-thermal-shore { stroke: #7c9baa; stroke-width: 1.8; }
+
+.signal-thermal-field {
+  animation: thermal-color-in 720ms cubic-bezier(.42, 0, .35, 1) 290ms both;
+}
+
+.signal-thermal-field .signal-thermal-lanes { stroke: #84def5; opacity: .55; }
+.signal-thermal-field .signal-thermal-main-roads { stroke: #fff2a9; }
+.signal-thermal-field .signal-thermal-shore { stroke: #ffb672; }
+
+.signal-thermal-heat {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signal-thermal-heat--cool {
+  stroke: #1ba6f3;
+  stroke-width: 35;
+  opacity: .65;
+  filter: blur(12px);
+}
+
+.signal-thermal-heat--warm {
+  stroke: #ffb12f;
+  stroke-width: 14;
+  opacity: .79;
+  filter: blur(7px);
+}
+
+.signal-thermal-heat--hot {
+  stroke: #f72d28;
+  stroke-width: 36;
+  opacity: .92;
+  filter: blur(13px);
+}
+
+.signal-thermal-heat--core {
+  stroke: #ff632c;
+  stroke-width: 12;
+  filter: blur(3px);
+}
+
+.signal-thermal-front {
+  left: -5%;
+  width: 10%;
+  background: linear-gradient(90deg, transparent 12%, #8bdeff36 46%, #c8f1ff8c 50%, transparent 55%);
+  animation: thermal-front 720ms cubic-bezier(.42, 0, .35, 1) 290ms both;
+}
+
+.signal-thermal-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 62px clamp(20px, 5vw, 76px) clamp(24px, 6vh, 60px);
+  background: linear-gradient(0deg, #0a192bf5, transparent);
+  color: #fff3eb;
+  font: 600 clamp(22px, 3.4vw, 42px)/1 var(--font-studio-page), system-ui, sans-serif;
+}
+
+.signal-thermal-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  font: 11px/1.2 var(--font-mono), monospace;
+}
+
+.signal-thermal-scale i {
+  width: clamp(55px, 12vw, 120px);
+  height: 4px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2469e1, #24c7ec, #f2d459, #ff832b, #ef352e);
+}
+
+@keyframes thermal-cover {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes thermal-reveal {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  to { clip-path: polygon(100% 0, 100% 0, 100% 100%, 120% 100%); }
+}
+
+@keyframes thermal-color-in {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
 }
 
-@keyframes thermal-scan-out {
-  from { clip-path: inset(0); }
-  to { clip-path: inset(0 0 0 100%); }
+@keyframes thermal-front {
+  0% { opacity: 0; transform: translateX(0); }
+  12%, 84% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(1000%); }
 }
 
 /* ── Scrollbar ───────────────────────────────────────────── */
@@ -2056,7 +2122,10 @@ span { font-weight: inherit; }
 
 /* ── Reduced motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .signal-sweep,
+  .signal-sweep {
+    display: none;
+  }
+
   .glitch,
   .blink,
   .blink-fast {
