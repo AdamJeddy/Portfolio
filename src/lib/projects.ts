@@ -12,6 +12,11 @@ export interface ProjectItem {
   year?: number
 }
 
+export const fortyGuardLinks = {
+  launch: { label: 'Watch the v1 launch demo', href: 'https://www.youtube.com/watch?v=eKa24zwLxNQ' },
+  dashboard: { label: 'Explore the Temperature Dashboard', href: 'https://www.fortyguard.com/temperature-dashboard' },
+}
+
 export const projects: ProjectItem[] = [
   {
     slug: 'layla-ai',
@@ -40,15 +45,37 @@ export const projects: ProjectItem[] = [
   {
     slug: 'qeemat',
     title: 'Qeemat',
-    description: 'Android-first, local-first price tracker for UAE shopping sites with background checks and notifications.',
-    details: [
-      'Qeemat is a React Native + TypeScript price tracking app built for UAE shoppers. Add a product URL from supported stores — Noon, Nike UAE, Sun & Sand Sports, Level Shoes, Ounass, and more — and Qeemat tracks prices locally on-device with AsyncStorage, Android WorkManager background checks, and local notifications for price drops.',
-      'There is no backend, account, or cloud sync. It is a focused tool that keeps product and price data on the device.',
-    ],
+    description: 'Track prices, compare offers, and follow new arrivals at UAE stores with Qeemat, an Android shopping app.',
     links: [
-      { label: 'View code', href: 'https://github.com/AdamJeddy/Qeemat' },
+      { label: 'Get the Android alpha', href: 'https://github.com/AdamJeddy/Qeemat/releases' },
+      { label: 'View on GitHub', href: 'https://github.com/AdamJeddy/Qeemat' },
     ],
     year: 2026,
+  },
+  {
+    slug: 'fortyguard',
+    title: 'FortyGuard',
+    description: 'Street-level temperature maps that help teams see how heat varies across a site.',
+    links: Object.values(fortyGuardLinks),
+  },
+  {
+    slug: 'track-my-salah',
+    title: 'Track My Salah',
+    description: 'A private prayer journal for logging daily salah and keeping track of prayers to make up.',
+    links: [
+      { label: 'Open the web app', href: 'https://track-my-salah.vercel.app/' },
+      { label: 'View on GitHub', href: 'https://github.com/AdamJeddy/Track-My-Salah' },
+    ],
+  },
+  {
+    slug: 'synaera',
+    title: 'Synaera',
+    description: 'A team capstone that explored translating American Sign Language into written English on Android.',
+    links: [
+      { label: 'View the team project', href: 'https://github.com/AdamJeddy/Synaera-TeamSemaphore' },
+      { label: 'Explore the model experiments', href: 'https://github.com/AdamJeddy/Grad-Project-Code' },
+    ],
+    year: 2023,
   },
 ]
 

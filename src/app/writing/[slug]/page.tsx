@@ -118,7 +118,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <ul className="studio-related-list">
             {relatedPosts.map((relatedPost) => (
               <li key={relatedPost.slug}>
-                <Link href={`/writing/${relatedPost.slug}`}>
+                <Link href={`/writing/${relatedPost.slug}`} data-sweep-label={relatedPost.title}>
                   <h3>{relatedPost.title}</h3>
                   <span aria-hidden="true">↗</span>
                 </Link>

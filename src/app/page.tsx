@@ -44,7 +44,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <div id="selected-work" className="signal-work" aria-label="Selected work">
+      <div id="selected-work" className="signal-work" aria-label="Selected work" tabIndex={-1}>
         {homepageProjects.map((feature, index) => {
           const project = getProjectBySlug(feature.slug)
           if (!project) return null
@@ -77,7 +77,7 @@ export default function Home() {
         <h2 id="writing-title">Thinking out loud.</h2>
         <ol>
           {posts.slice(0, 3).map(post => (
-            <li key={post.slug}><Link href={`/writing/${post.slug}`}><h3>{post.title}</h3><Arrow /></Link></li>
+            <li key={post.slug}><Link href={`/writing/${post.slug}`} data-sweep-label={post.title}><h3>{post.title}</h3><Arrow /></Link></li>
           ))}
         </ol>
       </section>

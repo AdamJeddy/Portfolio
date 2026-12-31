@@ -1,6 +1,7 @@
 export interface SignalSweepTheme {
   background: string
   foreground: string
+  effect?: 'thermal' | 'price-chart' | 'beauty-chat' | 'sign-language'
 }
 
 export interface SignalSweepNavigation {
@@ -13,9 +14,7 @@ export interface SignalSweepNavigation {
 
 export interface SignalSweepPaint extends SignalSweepTheme {
   label: string
-  /** Click position, in percent of the viewport, where the sweep starts. */
-  x: number
-  y: number
+  origin?: { x: number; y: number }
 }
 
 export interface SignalSweepPresentation {
@@ -24,8 +23,11 @@ export interface SignalSweepPresentation {
 }
 
 const studioTheme: SignalSweepTheme = { background: '#ddf46a', foreground: '#080907' }
-const laylaTheme: SignalSweepTheme = { background: '#003b32', foreground: '#fff8ed' }
-const qeematTheme: SignalSweepTheme = { background: '#0047ff', foreground: '#ffffff' }
+const laylaTheme: SignalSweepTheme = { background: '#003b32', foreground: '#fff8ed', effect: 'beauty-chat' }
+const qeematTheme: SignalSweepTheme = { background: '#0047ff', foreground: '#ffffff', effect: 'price-chart' }
+const fortyGuardTheme: SignalSweepTheme = { background: '#101724', foreground: '#fff3eb', effect: 'thermal' }
+const synaeraTheme: SignalSweepTheme = { background: '#203d36', foreground: '#f5eee2', effect: 'sign-language' }
+const salahTheme: SignalSweepTheme = { background: '#102d2b', foreground: '#edfff2' }
 const travelTheme: SignalSweepTheme = { background: '#0e2721', foreground: '#f4efe4' }
 const chinaTheme: SignalSweepTheme = { background: '#b7341f', foreground: '#f5eee1' }
 
@@ -37,20 +39,30 @@ const chinaTheme: SignalSweepTheme = { background: '#b7341f', foreground: '#f5ee
 const presentations: ReadonlyArray<{ prefix: string; presentation: SignalSweepPresentation }> = [
   { prefix: '/projects/layla-ai', presentation: { theme: laylaTheme, label: 'Layla AI' } },
   { prefix: '/projects/qeemat', presentation: { theme: qeematTheme, label: 'Qeemat' } },
+  { prefix: '/projects/fortyguard', presentation: { theme: fortyGuardTheme, label: 'FortyGuard' } },
+  { prefix: '/projects/synaera', presentation: { theme: synaeraTheme, label: 'Synaera' } },
+  { prefix: '/projects/track-my-salah', presentation: { theme: salahTheme, label: 'Track My Salah' } },
+  { prefix: '/projects/obsidian-templates', presentation: { theme: studioTheme, label: 'Obsidian Templates' } },
   { prefix: '/projects', presentation: { theme: studioTheme, label: 'Projects' } },
   { prefix: '/travel/almaty', presentation: { theme: travelTheme, label: 'Almaty' } },
+  { prefix: '/travel/china/costs', presentation: { theme: chinaTheme, label: 'What my China trip cost' } },
   { prefix: '/travel/china', presentation: { theme: chinaTheme, label: 'China' } },
+  { prefix: '/travel/new-york', presentation: { theme: travelTheme, label: 'New York City' } },
   { prefix: '/travel', presentation: { theme: travelTheme, label: 'Travel' } },
   { prefix: '/writing', presentation: { theme: studioTheme, label: 'Commentary' } },
   { prefix: '/about', presentation: { theme: studioTheme, label: 'About' } },
   { prefix: '/contact', presentation: { theme: studioTheme, label: 'Contact' } },
+  { prefix: '/qeemat-privacy-policy', presentation: { theme: studioTheme, label: 'Qeemat Privacy Policy' } },
+  { prefix: '/track-my-salah-privacy-policy', presentation: { theme: studioTheme, label: 'Track My Salah Privacy Policy' } },
 ]
 
-const homePresentation: SignalSweepPresentation = { theme: studioTheme, label: 'Adam Ahsan' }
+const homePresentation: SignalSweepPresentation = { theme: studioTheme, label: 'Home' }
+const fallbackPresentation: SignalSweepPresentation = { theme: studioTheme, label: 'Adam Ahsan' }
 
-export function getSignalSweepPresentation(pathname: string): SignalSweepPresentation {
-  const match = presentations.find(({ prefix }) => pathname.startsWith(prefix))
-  return match?.presentation ?? homePresentation
+export function getSignalSweepPresentation(pathname: string, linkLabel?: string): SignalSweepPresentation {
+  const match = presentations.find(({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+  const presentation = match?.presentation ?? (pathname === '/' ? homePresentation : fallbackPresentation)
+  return linkLabel ? { ...presentation, label: linkLabel } : presentation
 }
 
 export function shouldSignalSweep({
@@ -67,7 +79,7 @@ export type SignalSweepStatus = 'idle' | 'covering' | 'revealing'
 
 export interface SignalSweepState {
   status: SignalSweepStatus
-  /** Navigation destination the sweep is waiting to commit; null for in-place replays. */
+  /** Navigation destination the sweep is waiting to commit. */
   target: string | null
   /** Full href (path + search + hash) to push once the covering phase completes. */
   destination: string | null
@@ -82,14 +94,30 @@ export interface SignalSweepState {
 
 export type SignalSweepEvent =
   | { type: 'navigation-start'; path: string; href: string; paint: SignalSweepPaint }
-  | { type: 'replay-start'; paint: SignalSweepPaint }
-  | { type: 'cover-finished' }
+  | { type: 'history-start'; path: string; paint: SignalSweepPaint }
+  | { type: 'history-covered' }
+  | { type: 'navigation-timeout' }
   | { type: 'pathname'; pathname: string }
   | { type: 'finish' }
 
-/** Keep in sync with the .signal-sweep clip-path transition in globals.css. */
-export const SIGNAL_SWEEP_COVER_MS = 780
-export const SIGNAL_SWEEP_REVEAL_MS = 950
+export const SIGNAL_SWEEP_NAVIGATION_TIMEOUT_MS = 2400
+
+/** Keep in sync with the overlay animations in globals.css. */
+export function getSignalSweepRevealMs(effect: SignalSweepTheme['effect']) {
+  if (!effect) return 760
+  if (effect === 'thermal') return 480
+  if (effect === 'beauty-chat') return 740
+  if (effect === 'sign-language') return 540
+  return 700
+}
+
+export function getSignalSweepCoverMs(effect: SignalSweepTheme['effect']) {
+  if (effect === 'beauty-chat') return 1700
+  if (effect === 'thermal') return 1040
+  if (effect === 'sign-language') return 1500
+  if (effect === 'price-chart') return 780
+  return 800
+}
 
 export const initialSignalSweepState: SignalSweepState = {
   status: 'idle',
@@ -131,22 +159,14 @@ export function reduceSignalSweep(
         staleTargets,
       }
     }
-    case 'replay-start':
-      // Do not interrupt a real navigation that is already covering the screen.
-      if (state.status === 'covering' && state.target !== null) return state
-      return {
-        status: 'covering',
-        target: null,
-        destination: null,
-        paint: event.paint,
-        staleTargets: state.staleTargets,
-      }
-    case 'cover-finished':
-      if (state.status !== 'covering') return state
-      // Navigation sweeps wait for the route change; replays reveal themselves.
-      return state.target === null
-        ? { ...state, status: 'revealing', staleTargets: [] }
+    case 'history-start':
+      return { status: 'covering', target: event.path, destination: null, paint: event.paint, staleTargets: [] }
+    case 'history-covered':
+      return state.status === 'covering' && state.destination === null
+        ? { ...state, status: 'revealing' }
         : state
+    case 'navigation-timeout':
+      return state.status === 'covering' ? idleState : state
     case 'pathname':
       if (state.status === 'covering') {
         if (state.target !== null && state.target === event.pathname) {

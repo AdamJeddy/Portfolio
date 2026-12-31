@@ -9,6 +9,7 @@ import {
 } from '@/lib/layla-showcase'
 import LaylaExperience from './LaylaExperience'
 import styles from './LaylaShowcase.module.css'
+import KeepExploring from './KeepExploring'
 
 interface LaylaShowcaseProps {
   project: ProjectItem
@@ -41,12 +42,14 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
 
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>FACES / Layla AI</p>
-            <h1 id="layla-title">Layla AI — personal beauty advice, built into FACES.</h1>
+            <h1 id="layla-title">Layla AI</h1>
             <p className={styles.lede}>
-              It helps customers discover products, build routines, get product-specific guidance,
-              and check out from one conversation.
+              Personal beauty advice and in-chat shopping, built into FACES.
             </p>
+            <div className={styles.heroProof}>
+              <p><a href="#my-role">I built Layla&apos;s backend and core AI features.</a></p>
+              <p><a href="#reported-impact"><strong>{laylaReportedImpact[0].value} the conversion rate</strong></a> for Layla sessions compared with non-AI sessions, as reported by Chalhoub Group.</p>
+            </div>
             <div className={styles.heroActions}>
               {appStoreLink && (
                 <a href={appStoreLink.href} target="_blank" rel="noopener noreferrer" className={styles.primaryAction}>
@@ -152,9 +155,9 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
         <div className={styles.roleCopy}>
           <p>
             I built Layla&apos;s core: the backend, the AI features around it, and the
-            systems that turn a shopper&apos;s context into useful product guidance. I
-            Staying on the frontier of available AI technology — evaluating what was new and deciding what genuinely belonged in the product — was a big part of the work. The FACES app itself — screens and shop surfaces — was built by the
-            app team; my work powered what happened inside it.
+            systems that turn a shopper&apos;s context into useful product guidance. I also
+            evaluated new AI capabilities and chose which ones to bring into the assistant.
+            The FACES app team built the screens and shop surfaces that brought it to shoppers.
           </p>
           <ul>
             <li>Backend &amp; AI core</li>
@@ -175,6 +178,7 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
           {launchStoryLink && <a href={launchStoryLink.href} target="_blank" rel="noopener noreferrer" className={styles.launchLink}>Read the official launch story <ExternalArrow /></a>}
         </div>
       </section>
+      <KeepExploring currentSlug={project.slug} />
     </article>
   )
 }

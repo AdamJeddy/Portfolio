@@ -125,6 +125,19 @@
   line-height: 1.16;
 }
 
+.heroProof {
+  display: grid;
+  gap: 12px;
+  max-width: 42ch;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid currentColor;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.heroProof a { text-decoration: underline; text-underline-offset: 4px; }
+
 .heroActions {
   display: flex;
   flex-wrap: wrap;

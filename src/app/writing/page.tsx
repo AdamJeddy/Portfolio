@@ -28,7 +28,7 @@ export default function Content() {
         <ol>
           {posts.map((post, index) => (
             <li key={post.slug}>
-              <Link href={`/writing/${post.slug}`} className="studio-writing-row">
+              <Link href={`/writing/${post.slug}`} className="studio-writing-row" data-sweep-label={post.title}>
                 <span className="studio-page-label studio-writing-row-index">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <h2>{post.title}</h2>

@@ -1,14 +1,17 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import ThermalSweep from './ThermalSweep'
+import SynaeraSweep from './SynaeraSweep'
 import {
   getSignalSweepPresentation,
+  getSignalSweepCoverMs,
+  getSignalSweepRevealMs,
   initialSignalSweepState,
   reduceSignalSweep,
   shouldSignalSweep,
-  SIGNAL_SWEEP_COVER_MS,
-  SIGNAL_SWEEP_REVEAL_MS,
+  SIGNAL_SWEEP_NAVIGATION_TIMEOUT_MS,
   type SignalSweepEvent,
   type SignalSweepState,
 } from '@/lib/signal-sweep'
@@ -24,6 +27,7 @@ export default function SignalSweep() {
   const coverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const previousPathname = useRef(pathname)
+  const historyPathname = useRef<string | null>(null)
 
   const clearCoverTimer = useCallback(() => {
     if (coverTimer.current) clearTimeout(coverTimer.current)
@@ -51,10 +55,18 @@ export default function SignalSweep() {
           previous.paint !== next.paint)
       if (restartsCover) {
         clearCoverTimer()
-        coverTimer.current = setTimeout(
-          () => sendRef.current({ type: 'cover-finished' }),
-          SIGNAL_SWEEP_COVER_MS,
-        )
+        const push = () => {
+          if (!next.destination) {
+            sendRef.current({ type: 'history-covered' })
+            return
+          }
+          coverTimer.current = setTimeout(
+            () => sendRef.current({ type: 'navigation-timeout' }),
+            SIGNAL_SWEEP_NAVIGATION_TIMEOUT_MS,
+          )
+          router.push(next.destination)
+        }
+        coverTimer.current = setTimeout(push, getSignalSweepCoverMs(next.paint?.effect))
       } else if (next.status !== 'covering') {
         clearCoverTimer()
       }
@@ -64,23 +76,13 @@ export default function SignalSweep() {
           clearRevealTimer()
           revealTimer.current = setTimeout(
             () => sendRef.current({ type: 'finish' }),
-            SIGNAL_SWEEP_REVEAL_MS,
+            getSignalSweepRevealMs(next.paint?.effect),
           )
         }
       } else {
         clearRevealTimer()
       }
 
-      // The href lives in the machine state, so a stale route commit that the
-      // machine ignores cannot discard the destination of a newer intent.
-      if (
-        event.type === 'cover-finished' &&
-        previous.status === 'covering' &&
-        previous.target !== null &&
-        previous.destination
-      ) {
-        router.push(previous.destination)
-      }
     },
     [clearCoverTimer, clearRevealTimer, router],
   )
@@ -114,20 +116,19 @@ export default function SignalSweep() {
       }
 
       event.preventDefault()
+      historyPathname.current = null
+      const presentation = getSignalSweepPresentation(destination.pathname, link.dataset.sweepLabel)
       const bounds = link.getBoundingClientRect()
-      const x = Math.round(
-        ((event.clientX || bounds.left + bounds.width / 2) / window.innerWidth) * 100,
-      )
-      const y = Math.round(
-        ((event.clientY || bounds.top + bounds.height / 2) / window.innerHeight) * 100,
-      )
-      const presentation = getSignalSweepPresentation(destination.pathname)
+      const origin = {
+        x: ((event.detail ? event.clientX : bounds.left + bounds.width / 2) / window.innerWidth) * 100,
+        y: ((event.detail ? event.clientY : bounds.top + bounds.height / 2) / window.innerHeight) * 100,
+      }
 
       send({
         type: 'navigation-start',
         path: destination.pathname,
         href: `${destination.pathname}${destination.search}${destination.hash}`,
-        paint: { ...presentation.theme, label: presentation.label, x, y },
+        paint: { ...presentation.theme, label: presentation.label, origin },
       })
     }
 
@@ -135,34 +136,33 @@ export default function SignalSweep() {
     return () => document.removeEventListener('click', onDocumentClick, true)
   }, [pathname, send])
 
-  // Feed every route change to the machine. Commits that belong to superseded
-  // navigation intents are consumed by the reducer without dismissing the sweep.
   useEffect(() => {
+    const onPopState = () => {
+      const path = window.location.pathname
+      historyPathname.current = path !== previousPathname.current ? path : null
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  // Run history playback over the restored page so browser scroll restoration
+  // and the history stack stay under the router's control.
+  useLayoutEffect(() => {
     const previous = previousPathname.current
     previousPathname.current = pathname
     if (previous === pathname) return
+    const fromHistory = historyPathname.current === pathname
+    historyPathname.current = null
+    if (fromHistory && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const articleTitle = pathname.startsWith('/writing/')
+        ? document.querySelector('main h1')?.textContent?.trim()
+        : undefined
+      const presentation = getSignalSweepPresentation(pathname, articleTitle)
+      send({ type: 'history-start', path: pathname, paint: { ...presentation.theme, label: presentation.label } })
+      return
+    }
     send({ type: 'pathname', pathname })
   }, [pathname, send])
-
-  useEffect(() => {
-    const onHomeReplay = (event: Event) => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      const detail = (event as CustomEvent<{ x?: number; y?: number }>).detail
-      const presentation = getSignalSweepPresentation('/')
-      send({
-        type: 'replay-start',
-        paint: {
-          ...presentation.theme,
-          label: presentation.label,
-          x: detail?.x ?? 50,
-          y: detail?.y ?? 50,
-        },
-      })
-    }
-
-    window.addEventListener('signal:sweep-home', onHomeReplay)
-    return () => window.removeEventListener('signal:sweep-home', onHomeReplay)
-  }, [send])
 
   useEffect(
     () => () => {
@@ -175,21 +175,48 @@ export default function SignalSweep() {
   const paint = state.paint
   return (
     <div
+      key={state.target}
       className="signal-sweep"
       data-phase={state.status}
+      data-effect={paint?.effect}
       aria-hidden="true"
       style={
         paint && state.status !== 'idle'
           ? ({
               '--signal-sweep-background': paint.background,
               '--signal-sweep-foreground': paint.foreground,
-              '--signal-sweep-x': `${paint.x}%`,
-              '--signal-sweep-y': `${paint.y}%`,
+              '--signal-sweep-x': paint.origin ? `${paint.origin.x}%` : '50%',
+              '--signal-sweep-y': paint.origin ? `${paint.origin.y}%` : '50%',
             } as CSSProperties)
           : undefined
       }
     >
-      <span className="signal-sweep-label">{paint?.label}</span>
+      {paint?.effect === 'thermal' && <ThermalSweep />}
+      {paint?.effect === 'sign-language' && <SynaeraSweep />}
+      {paint?.effect === 'beauty-chat' && (
+        <div className="signal-beauty-chat">
+          <p className="signal-beauty-message">A daily moisturiser for dry skin?</p>
+          <div className="signal-beauty-typing"><i /><i /><i /></div>
+          <div className="signal-beauty-card">
+            <span className="signal-beauty-product" />
+            <div><small>Layla recommends</small><strong>Barrier Repair Cream</strong></div>
+          </div>
+        </div>
+      )}
+      {paint?.effect === 'price-chart' && (
+        <svg className="signal-price-chart" viewBox="0 0 480 205" fill="none">
+          <path className="signal-price-grid" d="M0 40H480 M0 100H480 M0 160H480 M80 0V205 M160 0V205 M240 0V205 M320 0V205 M400 0V205" />
+          <path
+            className="signal-price-line"
+            pathLength="1"
+            d="M12 47H90V81H185V56H249V111H327V93H365V144H456"
+          />
+          <circle className="signal-price-dot" cx="456" cy="144" r="7" />
+        </svg>
+      )}
+      {(!paint?.effect || paint.effect === 'price-chart') && (
+        <span className="signal-sweep-label">{paint?.label}</span>
+      )}
     </div>
   )
 }
