@@ -9,6 +9,7 @@ import {
 } from '@/lib/layla-showcase'
 import LaylaExperience from './LaylaExperience'
 import styles from './LaylaShowcase.module.css'
+import KeepExploring from './KeepExploring'
 
 interface LaylaShowcaseProps {
   project: ProjectItem
@@ -110,6 +111,7 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
       </section>
 
       <LaylaExperience />
+      <KeepExploring currentSlug={project.slug} />
 
       <section id="reported-impact" className={styles.outcome} aria-labelledby="outcome-title">
         <div>
