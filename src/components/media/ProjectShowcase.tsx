@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import { homepageProjects } from '@/lib/homepage-projects'
+import { projectIndexFeatures } from '@/lib/homepage-projects'
 
 export default function ProjectShowcase({ slug, priority = false }: { slug: string; priority?: boolean }) {
-  const feature = homepageProjects.find(item => item.slug === slug)
+  const feature = projectIndexFeatures.find(item => item.slug === slug)
   if (!feature) return null
 
   return (

@@ -1,3 +1,4 @@
+import type { ProjectItem } from './projects'
 import {
   CONTENT_UPDATED,
   DEFAULT_SOCIAL_IMAGE,
@@ -136,33 +137,28 @@ export function createAboutPageGraph() {
   }
 }
 
-export type ProjectSlug = 'qeemat' | 'layla-ai'
-
-/**
- * Project entities. Layla AI is an employer product that Adam Ahsan contributed
- * to (backend and AI features, not the app UI), so it is modelled as a CreativeWork with a
- * contributor, never as a work he created.
- */
-export function createProjectGraph(slug: ProjectSlug, description: string) {
+export function createProjectGraph({ slug, title, description, links }: ProjectItem) {
   const url = `${SITE_URL}/projects/${slug}`
+  const codeRepository = links.find(link => link.label === 'View on GitHub')?.href
+  const ownsApp = slug === 'qeemat' || slug === 'track-my-salah'
   const entity =
-    slug === 'qeemat'
+    ownsApp
       ? {
           '@type': 'SoftwareApplication',
           '@id': `${url}#software`,
-          name: 'Qeemat',
+          name: title,
           description,
           applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Android',
+          operatingSystem: slug === 'qeemat' ? 'Android' : 'Android, Web',
           url,
           author: personReference,
-          codeRepository: 'https://github.com/AdamJeddy/Qeemat',
+          codeRepository,
           isPartOf: { '@id': WEBSITE_ID },
         }
       : {
           '@type': 'CreativeWork',
           '@id': `${url}#work`,
-          name: 'Layla AI',
+          name: title,
           description,
           url,
           contributor: personReference,
