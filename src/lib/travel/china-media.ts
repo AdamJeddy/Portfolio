@@ -591,11 +591,11 @@ export const chinaMedia: TripMedia = {
     },
     "canton-tower": {
       "src": "/images/travel/china/canton-tower",
-      "alt": "Canton Tower lit in rainbow colours, seen through the circular opening of the riverside deck.",
+      "alt": "Canton Tower lit in blue and green through the circular opening of the riverside deck.",
       "caption": "Canton Tower from the deck",
-      "width": 3000,
-      "height": 4000,
-      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBQCdASogACsAPu1srlEppiQiqqgBMB2JQBihesEh7Tpd004wL8jZehutAsf3j/eL0NUpepcAAP71otjuCNykpImt+bv1XU6GmeWmkn6VDRXYCYOqTCX8vMEkloyD4kJUwFr2DUDf5xRN4RDlRIIcbBBNDKKtUFZpa/TfgPMm+ukyGdjwAAAA"
+      "width": 4000,
+      "height": 3000,
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASogABgAPtVao0woJSMiMAgBABqJQBj8jW92Tl88kPzzIQG/ud6XfwI0QAD+/RgaAPKzyH9AWS6zT0l8ArBk1xxeuliTbt4zx3/8KM86ekGiYW71xLoF/G5pQZRFuJujQwOQYUahBjIDox6+JAAAAA=="
     },
     "mocape": {
       "src": "/images/travel/china/mocape-exterior",
