@@ -7,10 +7,7 @@ function StreetMap({ thermal = false }: { thermal?: boolean }) {
     <svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid slice" fill="none">
       {thermal ? (
         <>
-          <path className="signal-thermal-heat signal-thermal-heat--cool" d={streets} />
-          <path className="signal-thermal-heat signal-thermal-heat--warm" d={avenues} />
-          <path className="signal-thermal-heat signal-thermal-heat--hot" d={waterfront} />
-          <path className="signal-thermal-heat signal-thermal-heat--core" d={waterfront} />
+          <path className="signal-thermal-contours" d="M20 88C100 28 220 46 260 115S330 247 426 192 518 72 608 122 742 232 900 110M-20 165C72 93 178 112 208 178S287 293 384 241 484 124 557 168 696 289 815 178 915 129 968 164M-20 267C74 184 156 203 198 268S279 365 362 317 465 212 535 255 662 373 764 277 900 228 968 255M-10 375C97 287 189 303 230 370S312 455 395 410 488 307 570 350 681 456 785 378 920 332 975 368" />
           <path className="signal-thermal-lanes" d={streets} />
           <path className="signal-thermal-main-roads" d={avenues} />
           <path className="signal-thermal-shore" d={waterfront} />
@@ -35,7 +32,7 @@ export default function ThermalSweep() {
       <div className="signal-thermal-front" />
       <div className="signal-thermal-caption">
         <span>FortyGuard</span>
-        <div className="signal-thermal-scale"><span>Cool</span><i /><span>Hot</span></div>
+          <div className="signal-thermal-scale"><span>Cool</span><i /><span>Hot</span></div>
       </div>
     </div>
   )
