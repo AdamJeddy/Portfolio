@@ -14,7 +14,7 @@ export const homepageProjects = [
   {
     slug: 'qeemat',
     label: 'Featured project',
-    summary: 'A local-first price tracker for UAE shopping.',
+    summary: 'Track prices and compare offers across UAE stores.',
     src: '/images/signal/qeemat-showcase.webp',
     width: 1200, height: 1100,
     alt: 'Qeemat concept presentation showing a product watchlist and price history.',
@@ -32,3 +32,5 @@ export const fortyGuardFeature = {
   alt: 'Illustrated Abu Dhabi–inspired waterfront with red heat along exposed roads fading through yellow into blue shaded areas.',
   caption: 'Abu Dhabi–inspired waterfront / illustrative temperatures',
 } as const
+
+export const projectIndexFeatures = [...homepageProjects, fortyGuardFeature] as const

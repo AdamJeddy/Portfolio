@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ProjectShowcase from '@/components/media/ProjectShowcase'
 import { createPageMetadata } from '@/lib/metadata'
-import { homepageProjects } from '@/lib/homepage-projects'
+import { projectIndexFeatures } from '@/lib/homepage-projects'
 import { getProjectBySlug } from '@/lib/projects'
 import { obsidianPath, obsidianTitle } from '@/lib/obsidian-catalog'
 
@@ -11,8 +11,22 @@ export const metadata = createPageMetadata({
   title: 'Projects by Adam Ahsan',
   absoluteTitle: true,
   description:
-    'Explore Layla AI, Qeemat, and a collection of free Obsidian templates and workflows by Adam Ahsan.',
+    'Explore AI products, temperature intelligence, and independent apps by Adam Ahsan, including Layla AI, FortyGuard, and Qeemat.',
 })
+
+const compactFeatures = [
+  {
+    slug: 'synaera', label: 'University capstone',
+    images: [{ src: '/images/projects/synaera/hero.webp', width: 485, height: 778 }],
+  },
+  {
+    slug: 'track-my-salah', label: 'Independent app',
+    images: [
+      { src: '/images/projects/track-my-salah/stats-monthly.webp', width: 720, height: 1560 },
+      { src: '/images/projects/track-my-salah/tracker.webp', width: 720, height: 1560 },
+    ],
+  },
+] as const
 
 export default function Projects() {
   return (
@@ -22,7 +36,7 @@ export default function Projects() {
         <h1 id="projects-title">Things I&apos;m building.</h1>
         <p>Projects, experiments, and ideas I wanted to make real.</p>
       </section>
-      {homepageProjects.map((feature, index) => {
+      {projectIndexFeatures.map((feature, index) => {
         const project = getProjectBySlug(feature.slug)
         if (!project) return null
         return (
@@ -37,11 +51,35 @@ export default function Projects() {
           </Link>
         )
       })}
-      <section className="studio-next" aria-label="Open source resources">
-        <Link href={obsidianPath}>
-          <h2>{obsidianTitle}<Image src="/icons/arrow-up-right.svg" alt="" width={48} height={48} /></h2>
-          <span className="studio-label">Browse Markdown templates and workflows</span>
-        </Link>
+      <div className="studio-compact-projects">
+        {compactFeatures.map(feature => {
+          const project = getProjectBySlug(feature.slug)
+          if (!project) return null
+          return (
+            <section key={feature.slug} className={`studio-compact-project studio-compact-project--${feature.slug}`} aria-labelledby={`${feature.slug}-title`}>
+              <Link href={`/projects/${feature.slug}`}>
+                <div>
+                  <p className="studio-label">{feature.label}</p>
+                  <h2 id={`${feature.slug}-title`}>{project.title}</h2>
+                  <p>{project.description}</p>
+                  <span className="studio-action">Explore project <Image src="/icons/arrow-up-right.svg" alt="" width={20} height={20} /></span>
+                </div>
+                <div className="studio-compact-art">
+                  {feature.images.map(image => <Image key={image.src} src={image.src} width={image.width} height={image.height} alt="" sizes="(max-width: 768px) 35vw, 16vw" />)}
+                </div>
+              </Link>
+            </section>
+          )
+        })}
+      </div>
+      <section className="studio-project-list" aria-labelledby="project-resources">
+        <h2 id="project-resources">Resources</h2>
+        <ul>
+          <li><Link href={obsidianPath}>
+            <h3>{obsidianTitle}</h3><p>Free Markdown templates and workflows for Obsidian.</p>
+            <Image src="/icons/arrow-up-right.svg" alt="" width={24} height={24} />
+          </Link></li>
+        </ul>
       </section>
     </>
   )
