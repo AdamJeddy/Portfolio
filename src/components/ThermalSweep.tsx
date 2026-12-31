@@ -1,25 +1,41 @@
-const waterfront = 'M-40 285C78 290 134 264 191 220S271 140 343 143 468 222 543 199 623 89 708 83 806 128 960 65'
-const avenues = 'M-40 344C82 357 157 324 225 266S311 190 363 195 466 260 536 249 632 145 711 138 807 180 960 122 M-20 459L179 429 321 335 457 329 582 362 748 258 960 231 M117 540L195 430 208 282 M367 540L381 426 364 330 363 195 M573 540L582 362 536 249 M845 540L752 410 748 258 711 138'
-const streets = 'M-20 398L109 397 190 371 295 295 349 257 411 267 502 298 591 285 700 206 786 204 960 172 M-20 495L206 475 321 399 449 384 563 422 674 391 790 317 960 283 M72 540L123 420 126 332 M267 540L261 442 273 371 257 242 M319 540L309 416 321 335 310 216 M493 540L470 443 457 329 466 238 M646 540L619 445 662 358 670 316 638 189 M702 540L703 463 666 413 712 338 703 208 674 156 M789 540L775 465 724 415 780 381 789 318 812 250 795 153 M909 540L873 424 866 332 877 245 855 134 M960 366L873 386 779 381 704 427 627 487 528 487 417 472 329 473'
+import type { CSSProperties } from 'react'
 
-function StreetMap({ thermal = false }: { thermal?: boolean }) {
+const islandOutline = 'M76 239 110 214 153 203 185 179 221 164 245 138 278 132 302 109 336 116 362 95 395 103 422 86 459 99 488 88 524 105 557 93 586 117 619 110 648 137 683 134 711 160 746 164 767 189 799 198 820 224 844 239 826 254 800 259 780 280 744 286 720 307 683 300 657 322 620 314 592 337 558 326 532 346 497 332 466 351 435 336 402 353 368 334 334 347 307 325 271 330 248 306 213 311 192 286 155 282 132 260 101 258Z'
+
+const tiles = Array.from({ length: 198 }, (_, index) => {
+  const column = index % 22
+  const row = Math.floor(index / 22)
+  const distance = Math.abs(column - 14) + Math.abs(row - 4) * 1.45
+  const color = distance < 4 ? '#ed4038' : distance < 7 ? '#ff812f' : distance < 10 ? '#f4c44e' : distance < 14 ? '#55c6d2' : '#328be0'
+  const jitter = (column * 17 + row * 31) % 7
+  return { column, row, color, delay: Math.min(620, (column * 21 + row * 17) % 620), jitter }
+})
+
+function AbuDhabiHeatmap() {
   return (
-    <svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid slice" fill="none">
-      {thermal ? (
-        <>
-          <path className="signal-thermal-contours" d="M20 88C100 28 220 46 260 115S330 247 426 192 518 72 608 122 742 232 900 110M-20 165C72 93 178 112 208 178S287 293 384 241 484 124 557 168 696 289 815 178 915 129 968 164M-20 267C74 184 156 203 198 268S279 365 362 317 465 212 535 255 662 373 764 277 900 228 968 255M-10 375C97 287 189 303 230 370S312 455 395 410 488 307 570 350 681 456 785 378 920 332 975 368" />
-          <path className="signal-thermal-lanes" d={streets} />
-          <path className="signal-thermal-main-roads" d={avenues} />
-          <path className="signal-thermal-shore" d={waterfront} />
-        </>
-      ) : (
-        <>
-          <path className="signal-thermal-land" d={`${waterfront}L960 540H-40Z`} />
-          <path className="signal-thermal-lanes" d={streets} />
-          <path className="signal-thermal-main-roads" d={avenues} />
-          <path className="signal-thermal-shore" d={waterfront} />
-        </>
-      )}
+    <svg className="signal-thermal-tiles" viewBox="0 0 920 500" role="img" aria-label="A tile-based heatmap shaped like Abu Dhabi Island">
+      <defs>
+        <clipPath id="abu-dhabi-island"><path d={islandOutline} /></clipPath>
+      </defs>
+      <path className="signal-thermal-island-shadow" d={islandOutline} transform="translate(0 10)" />
+      <g clipPath="url(#abu-dhabi-island)">
+        <rect x="0" y="0" width="920" height="500" fill="#122944" />
+        {tiles.map(({ column, row, color, delay, jitter }) => (
+          <rect
+            key={String(column) + '-' + String(row)}
+            className="signal-thermal-tile"
+            x={84 + column * 35}
+            y={94 + row * 37}
+            width={30}
+            height={31}
+            rx={3}
+            fill={color}
+            style={{ '--tile-delay': delay + 'ms', '--tile-opacity': 0.7 + jitter * 0.025 } as CSSProperties}
+          />
+        ))}
+        <path className="signal-thermal-roads" d="M105 239 220 235 310 190 415 198 506 153 605 180 700 176 813 224M175 278 262 246 350 255 440 216 550 240 646 216 750 245M250 154 291 201 280 287M390 111 411 179 398 280M548 117 528 189 548 287M665 145 637 199 671 281" />
+      </g>
+      <path className="signal-thermal-island-edge" d={islandOutline} />
     </svg>
   )
 }
@@ -27,12 +43,12 @@ function StreetMap({ thermal = false }: { thermal?: boolean }) {
 export default function ThermalSweep() {
   return (
     <div className="signal-thermal-map">
-      <StreetMap />
-      <div className="signal-thermal-field"><StreetMap thermal /></div>
-      <div className="signal-thermal-front" />
+      <div className="signal-thermal-water" />
+      <div className="signal-thermal-island"><AbuDhabiHeatmap /></div>
+      <div className="signal-thermal-scan" />
       <div className="signal-thermal-caption">
-        <span>FortyGuard</span>
-          <div className="signal-thermal-scale"><span>Cool</span><i /><span>Hot</span></div>
+        <span>Abu Dhabi</span>
+        <span className="signal-thermal-scale"><span>Cool</span><i /><span>Hot</span></span>
       </div>
     </div>
   )
