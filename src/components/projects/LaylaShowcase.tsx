@@ -111,7 +111,6 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
       </section>
 
       <LaylaExperience />
-      <KeepExploring currentSlug={project.slug} />
 
       <section id="reported-impact" className={styles.outcome} aria-labelledby="outcome-title">
         <div>
@@ -179,6 +178,7 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
           {launchStoryLink && <a href={launchStoryLink.href} target="_blank" rel="noopener noreferrer" className={styles.launchLink}>Read the official launch story <ExternalArrow /></a>}
         </div>
       </section>
+      <KeepExploring currentSlug={project.slug} />
     </article>
   )
 }
