@@ -17,7 +17,7 @@ const tiles = Array.from({ length: 1200 }, (_, index) => {
   }))
   const color = intensity > 0.76 ? '#ed4038' : intensity > 0.53 ? '#ff812f' : intensity > 0.32 ? '#f4c44e' : intensity > 0.12 ? '#55c6d2' : '#328be0'
   const jitter = (column * 17 + row * 31) % 7
-  return { column, row, color, delay: Math.min(620, (column * 21 + row * 17) % 620), jitter }
+  return { column, row, color, jitter }
 })
 
 function AbuDhabiHeatmap() {
@@ -29,7 +29,7 @@ function AbuDhabiHeatmap() {
       <path className="signal-thermal-island-shadow" d={islandOutline} transform="translate(0 10)" />
       <g clipPath="url(#abu-dhabi-island)">
         <rect x="0" y="0" width="920" height="500" fill="#122944" />
-        {tiles.map(({ column, row, color, delay, jitter }) => (
+        {tiles.map(({ column, row, color, jitter }) => (
           <rect
             key={String(column) + '-' + String(row)}
             className="signal-thermal-tile"
@@ -39,7 +39,7 @@ function AbuDhabiHeatmap() {
             height={12}
             rx={3}
             fill={color}
-            style={{ '--tile-delay': delay + 'ms', '--tile-opacity': 0.7 + jitter * 0.025 } as CSSProperties}
+            style={{ '--tile-opacity': 0.72 + jitter * 0.025 } as CSSProperties}
           />
         ))}
         <path className="signal-thermal-roads" d="M105 239 220 235 310 190 415 198 506 153 605 180 700 176 813 224M175 278 262 246 350 255 440 216 550 240 646 216 750 245M250 154 291 201 280 287M390 111 411 179 398 280M548 117 528 189 548 287M665 145 637 199 671 281" />
