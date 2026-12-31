@@ -26,6 +26,10 @@ test('uses each project’s established colour for the outgoing sweep', () => {
     theme: { background: '#0047ff', foreground: '#ffffff' },
     label: 'Qeemat',
   })
+  assert.deepEqual(getSignalSweepPresentation('/projects/fortyguard'), {
+    theme: { background: '#101724', foreground: '#fff3eb', effect: 'thermal' },
+    label: 'FortyGuard',
+  })
 })
 
 test('route label and palette come from one table', () => {

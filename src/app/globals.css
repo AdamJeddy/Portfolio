@@ -146,6 +146,68 @@ html {
   transition-delay: 0ms;
 }
 
+.signal-sweep[data-effect="thermal"] {
+  isolation: isolate;
+  transition: none;
+  background: var(--signal-sweep-background) url('/images/projects/fortyguard/corniche-thermal-mobile.webp') center / cover;
+}
+
+.signal-sweep[data-effect="thermal"]::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: url('/images/projects/fortyguard/corniche-thermal-cool.webp') center / cover;
+}
+
+.signal-sweep[data-effect="thermal"]::after {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 6px;
+  color: #fff3eb;
+  background: #101724;
+  font: 10px/1.4 var(--font-geist-mono), monospace;
+  content: '© OpenStreetMap contributors';
+}
+
+.signal-sweep[data-effect="thermal"][data-phase="covering"]::before {
+  animation: thermal-warm 760ms ease-in-out both;
+}
+
+@keyframes thermal-warm {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.signal-sweep[data-effect="thermal"][data-phase="revealing"]::before {
+  opacity: 0;
+}
+
+.signal-sweep[data-effect="thermal"][data-phase="covering"] {
+  animation: thermal-scan-in 720ms cubic-bezier(.65, 0, .25, 1) both;
+}
+
+.signal-sweep[data-effect="thermal"][data-phase="revealing"] {
+  animation: thermal-scan-out 750ms cubic-bezier(.65, 0, .25, 1) both;
+}
+
+.signal-sweep[data-effect="thermal"] .signal-sweep-label {
+  padding: 10px 15px;
+  background: #101724;
+  letter-spacing: .03em;
+}
+
+@keyframes thermal-scan-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes thermal-scan-out {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+
 /* ── Scrollbar ───────────────────────────────────────────── */
 html {
   -ms-overflow-style: none;

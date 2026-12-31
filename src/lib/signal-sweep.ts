@@ -1,6 +1,7 @@
 export interface SignalSweepTheme {
   background: string
   foreground: string
+  effect?: 'thermal'
 }
 
 export interface SignalSweepNavigation {
@@ -26,6 +27,7 @@ export interface SignalSweepPresentation {
 const studioTheme: SignalSweepTheme = { background: '#ddf46a', foreground: '#080907' }
 const laylaTheme: SignalSweepTheme = { background: '#003b32', foreground: '#fff8ed' }
 const qeematTheme: SignalSweepTheme = { background: '#0047ff', foreground: '#ffffff' }
+const fortyGuardTheme: SignalSweepTheme = { background: '#101724', foreground: '#fff3eb', effect: 'thermal' }
 const travelTheme: SignalSweepTheme = { background: '#0e2721', foreground: '#f4efe4' }
 const chinaTheme: SignalSweepTheme = { background: '#b7341f', foreground: '#f5eee1' }
 
@@ -37,6 +39,7 @@ const chinaTheme: SignalSweepTheme = { background: '#b7341f', foreground: '#f5ee
 const presentations: ReadonlyArray<{ prefix: string; presentation: SignalSweepPresentation }> = [
   { prefix: '/projects/layla-ai', presentation: { theme: laylaTheme, label: 'Layla AI' } },
   { prefix: '/projects/qeemat', presentation: { theme: qeematTheme, label: 'Qeemat' } },
+  { prefix: '/projects/fortyguard', presentation: { theme: fortyGuardTheme, label: 'FortyGuard' } },
   { prefix: '/projects', presentation: { theme: studioTheme, label: 'Projects' } },
   { prefix: '/travel/almaty', presentation: { theme: travelTheme, label: 'Almaty' } },
   { prefix: '/travel/china', presentation: { theme: chinaTheme, label: 'China' } },

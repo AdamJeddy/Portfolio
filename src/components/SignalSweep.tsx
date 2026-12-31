@@ -177,6 +177,7 @@ export default function SignalSweep() {
     <div
       className="signal-sweep"
       data-phase={state.status}
+      data-effect={paint?.effect}
       aria-hidden="true"
       style={
         paint && state.status !== 'idle'
