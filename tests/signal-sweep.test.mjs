@@ -20,7 +20,7 @@ const startNavigation = (path = '/projects', href = path) =>
 
 test('uses each project’s established colour for the outgoing sweep', () => {
   assert.deepEqual(getSignalSweepPresentation('/projects/layla-ai'), {
-    theme: { background: '#003b32', foreground: '#fff8ed' },
+    theme: { background: '#003b32', foreground: '#fff8ed', effect: 'beauty-chat' },
     label: 'Layla AI',
   })
   assert.deepEqual(getSignalSweepPresentation('/projects/qeemat'), {
@@ -33,7 +33,8 @@ test('uses each project’s established colour for the outgoing sweep', () => {
   })
 })
 
-test('gives the heatmap time to play before navigation', () => {
+test('gives the chat and heatmap time to play before navigation', () => {
+  assert.equal(getSignalSweepCoverMs('beauty-chat'), 1280)
   assert.equal(getSignalSweepCoverMs('thermal'), 1190)
   assert.equal(getSignalSweepCoverMs('price-chart'), getSignalSweepCoverMs(undefined))
 })

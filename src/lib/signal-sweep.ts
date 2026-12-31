@@ -1,7 +1,7 @@
 export interface SignalSweepTheme {
   background: string
   foreground: string
-  effect?: 'thermal' | 'price-chart'
+  effect?: 'thermal' | 'price-chart' | 'beauty-chat'
 }
 
 export interface SignalSweepNavigation {
@@ -25,7 +25,7 @@ export interface SignalSweepPresentation {
 }
 
 const studioTheme: SignalSweepTheme = { background: '#ddf46a', foreground: '#080907' }
-const laylaTheme: SignalSweepTheme = { background: '#003b32', foreground: '#fff8ed' }
+const laylaTheme: SignalSweepTheme = { background: '#003b32', foreground: '#fff8ed', effect: 'beauty-chat' }
 const qeematTheme: SignalSweepTheme = { background: '#0047ff', foreground: '#ffffff', effect: 'price-chart' }
 const fortyGuardTheme: SignalSweepTheme = { background: '#101724', foreground: '#fff3eb', effect: 'thermal' }
 const travelTheme: SignalSweepTheme = { background: '#0e2721', foreground: '#f4efe4' }
@@ -95,6 +95,7 @@ export const SIGNAL_SWEEP_COVER_MS = 780
 export const SIGNAL_SWEEP_REVEAL_MS = 950
 
 export function getSignalSweepCoverMs(effect: SignalSweepTheme['effect']) {
+  if (effect === 'beauty-chat') return 1280
   if (effect === 'thermal') return 1190
   return SIGNAL_SWEEP_COVER_MS
 }
