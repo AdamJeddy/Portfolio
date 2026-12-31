@@ -24,7 +24,7 @@ test('uses each project’s established colour for the outgoing sweep', () => {
     label: 'Layla AI',
   })
   assert.deepEqual(getSignalSweepPresentation('/projects/qeemat'), {
-    theme: { background: '#0047ff', foreground: '#ffffff' },
+    theme: { background: '#0047ff', foreground: '#ffffff', effect: 'price-chart' },
     label: 'Qeemat',
   })
   assert.deepEqual(getSignalSweepPresentation('/projects/fortyguard'), {
@@ -35,6 +35,7 @@ test('uses each project’s established colour for the outgoing sweep', () => {
 
 test('gives the heatmap time to play before navigation', () => {
   assert.equal(getSignalSweepCoverMs('thermal'), 1190)
+  assert.equal(getSignalSweepCoverMs('price-chart'), getSignalSweepCoverMs(undefined))
 })
 
 test('route label and palette come from one table', () => {

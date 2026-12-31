@@ -192,6 +192,17 @@ export default function SignalSweep() {
       }
     >
       {paint?.effect === 'thermal' && <ThermalSweep />}
+      {paint?.effect === 'price-chart' && (
+        <svg className="signal-price-chart" viewBox="0 0 480 205" fill="none">
+          <path className="signal-price-grid" d="M0 40H480 M0 100H480 M0 160H480 M80 0V205 M160 0V205 M240 0V205 M320 0V205 M400 0V205" />
+          <path
+            className="signal-price-line"
+            pathLength="1"
+            d="M12 47H90V81H185V56H249V111H327V93H365V144H456"
+          />
+          <circle className="signal-price-dot" cx="456" cy="144" r="7" />
+        </svg>
+      )}
       {paint?.effect !== 'thermal' && (
         <span className="signal-sweep-label">{paint?.label}</span>
       )}
