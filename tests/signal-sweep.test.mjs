@@ -3,12 +3,14 @@ import assert from 'node:assert/strict'
 import {
   getSignalSweepPresentation,
   getSignalSweepCoverMs,
+  getSignalSweepRevealMs,
   initialSignalSweepState,
   reduceSignalSweep,
   shouldSignalSweep,
+  SIGNAL_SWEEP_NAVIGATION_TIMEOUT_MS,
 } from '../src/lib/signal-sweep.ts'
 
-const paint = { background: '#080907', foreground: '#ddf46a', label: 'Projects', x: 50, y: 50 }
+const paint = { background: '#080907', foreground: '#ddf46a', label: 'Projects' }
 
 const startNavigation = (path = '/projects', href = path) =>
   reduceSignalSweep(initialSignalSweepState, {
@@ -33,21 +35,32 @@ test('uses each project’s established colour for the outgoing sweep', () => {
   })
 })
 
-test('gives the chat and heatmap time to play before navigation', () => {
-  assert.equal(getSignalSweepCoverMs('beauty-chat'), 1280)
-  assert.equal(getSignalSweepCoverMs('thermal'), 1190)
-  assert.equal(getSignalSweepCoverMs('price-chart'), getSignalSweepCoverMs(undefined))
+test('gives the animations time to play and caps the wait under five seconds', () => {
+  assert.equal(getSignalSweepCoverMs('beauty-chat'), 1700)
+  assert.equal(getSignalSweepCoverMs('thermal'), 1040)
+  assert.equal(getSignalSweepCoverMs('price-chart'), 780)
+  assert.equal(getSignalSweepCoverMs('sign-language'), 1500)
+  assert.equal(getSignalSweepCoverMs(undefined), 800)
+  for (const effect of [undefined, 'beauty-chat', 'thermal', 'price-chart', 'sign-language']) {
+    assert.ok(getSignalSweepCoverMs(effect) + SIGNAL_SWEEP_NAVIGATION_TIMEOUT_MS + getSignalSweepRevealMs(effect) < 5000)
+  }
 })
 
 test('route label and palette come from one table', () => {
   const cases = [
     ['/projects', 'Projects', '#ddf46a'],
     ['/travel/almaty', 'Almaty', '#0e2721'],
-    ['/travel/new-york', 'Travel', '#0e2721'],
+    ['/travel/new-york', 'New York City', '#0e2721'],
+    ['/travel/china/costs', 'What my China trip cost', '#b7341f'],
+    ['/projects/synaera', 'Synaera', '#203d36'],
+    ['/projects/track-my-salah', 'Track My Salah', '#102d2b'],
+    ['/projects/obsidian-templates', 'Obsidian Templates', '#ddf46a'],
     ['/writing/quiet-death-saas-pricing-power', 'Commentary', '#ddf46a'],
     ['/about', 'About', '#ddf46a'],
     ['/contact', 'Contact', '#ddf46a'],
-    ['/', 'Adam Ahsan', '#ddf46a'],
+    ['/', 'Home', '#ddf46a'],
+    ['/qeemat-privacy-policy', 'Qeemat Privacy Policy', '#ddf46a'],
+    ['/track-my-salah-privacy-policy', 'Track My Salah Privacy Policy', '#ddf46a'],
     ['/unknown-route', 'Adam Ahsan', '#ddf46a'],
   ]
   for (const [pathname, label, background] of cases) {
@@ -70,10 +83,7 @@ test('a navigation sweep covers, waits for the matching pathname, then reveals a
   assert.equal(covering.status, 'covering')
   assert.equal(covering.target, '/projects')
 
-  const waiting = reduceSignalSweep(covering, { type: 'cover-finished' })
-  assert.equal(waiting.status, 'covering')
-
-  const revealing = reduceSignalSweep(waiting, { type: 'pathname', pathname: '/projects' })
+  const revealing = reduceSignalSweep(covering, { type: 'pathname', pathname: '/projects' })
   assert.equal(revealing.status, 'revealing')
   assert.equal(revealing.paint, paint)
 
@@ -107,7 +117,7 @@ test('a stale reveal timer cannot end a sweep that replaced it', () => {
 
 test('a commit from an earlier push does not cancel a newer intent queued behind it', () => {
   // The first navigation finished its cover and was pushed to the router.
-  const firstPushed = reduceSignalSweep(startNavigation('/projects'), { type: 'cover-finished' })
+  const firstPushed = startNavigation('/projects')
   assert.equal(firstPushed.status, 'covering')
   assert.equal(firstPushed.destination, '/projects')
 
@@ -143,7 +153,7 @@ test('a commit from an earlier push does not cancel a newer intent queued behind
 })
 
 test('several superseded pushes commit without cancelling the latest intent', () => {
-  const first = reduceSignalSweep(startNavigation('/projects'), { type: 'cover-finished' })
+  const first = startNavigation('/projects')
   const second = reduceSignalSweep(first, {
     type: 'navigation-start',
     path: '/writing',
@@ -187,23 +197,27 @@ test('a pathname change during a sweep dismisses it', () => {
   )
 })
 
-test('replay sweeps reveal themselves and never interrupt a navigation', () => {
-  const replay = reduceSignalSweep(initialSignalSweepState, {
-    type: 'replay-start',
-    paint: { ...paint, label: 'Adam Ahsan' },
+test('clears the overlay if the destination never commits', () => {
+  const covering = startNavigation()
+  assert.equal(reduceSignalSweep(covering, { type: 'navigation-timeout' }).status, 'idle')
+  const revealing = reduceSignalSweep(covering, { type: 'pathname', pathname: '/projects' })
+  assert.equal(reduceSignalSweep(revealing, { type: 'navigation-timeout' }), revealing)
+})
+
+test('plays a history transition in place and leaves an ordinary sweep alone', () => {
+  const history = reduceSignalSweep(initialSignalSweepState, { type: 'history-start', path: '/projects', paint })
+  assert.equal(history.target, '/projects')
+  assert.equal(history.destination, null)
+  assert.equal(reduceSignalSweep(history, { type: 'history-covered' }).status, 'revealing')
+  const ordinary = startNavigation()
+  assert.equal(reduceSignalSweep(ordinary, { type: 'history-covered' }), ordinary)
+})
+
+test('article links supply their title without changing the section palette', () => {
+  assert.deepEqual(getSignalSweepPresentation('/writing/quiet-death-saas-pricing-power', 'The Quiet Death of SaaS Pricing Power'), {
+    label: 'The Quiet Death of SaaS Pricing Power',
+    theme: { background: '#ddf46a', foreground: '#080907' },
   })
-  assert.equal(replay.status, 'covering')
-  assert.equal(replay.target, null)
-
-  const revealing = reduceSignalSweep(replay, { type: 'cover-finished' })
-  assert.equal(revealing.status, 'revealing')
-  assert.equal(reduceSignalSweep(revealing, { type: 'finish' }).status, 'idle')
-
-  const navigating = startNavigation()
-  assert.equal(
-    reduceSignalSweep(navigating, { type: 'replay-start', paint }),
-    navigating,
-  )
 })
 
 test('finish and pathname events are ignored outside the state that owns them', () => {

@@ -11,8 +11,8 @@ interface NavLink {
 
 const primaryLinks: NavLink[] = [
   { href: '/projects', label: 'Projects' },
-  { href: '/writing', label: 'Commentary' },
   { href: '/travel', label: 'Travel' },
+  { href: '/writing', label: 'Commentary' },
 ]
 
 const secondaryLinks: NavLink[] = [
@@ -55,19 +55,11 @@ export default function Nav() {
 
   const handleHomeClick = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMobile()
-    if (pathname !== '/') return
-
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      return
-    }
+    if (pathname !== '/' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
     event.preventDefault()
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = Math.round(((bounds.left + bounds.width / 2) / window.innerWidth) * 100)
-    const y = Math.round(((bounds.top + bounds.height / 2) / window.innerHeight) * 100)
-    window.dispatchEvent(new CustomEvent('signal:sweep-home', { detail: { x, y } }))
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
   }
 
   useEffect(() => {

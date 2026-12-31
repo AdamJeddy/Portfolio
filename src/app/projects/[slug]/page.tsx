@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
-import Link from 'next/link'
+import KeepExploring from '@/components/projects/KeepExploring'
 import LaylaShowcase from '@/components/projects/LaylaShowcase'
 import QeematShowcase from '@/components/projects/QeematShowcase'
 import FortyGuardShowcase from '@/components/projects/FortyGuardShowcase'
@@ -42,7 +41,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
   const project = getProjectBySlug(slug)
   if (!project) notFound()
-  const otherProjects = projects.filter(item => item.slug !== slug)
   const structuredData = serializeJsonLd(createProjectGraph(project))
 
   if (project.slug === 'layla-ai') {
@@ -61,14 +59,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <article className={`studio-case studio-case--${slug}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       <Showcase project={project} />
-      <section className="studio-next" aria-label="Other projects">
-        <p className="studio-label">Keep exploring</p>
-        <ul className="studio-related-list">
-          {otherProjects.map(other => <li key={other.slug}><Link href={`/projects/${other.slug}`}>
-            {other.title}<Image src="/icons/arrow-up-right.svg" alt="" width={20} height={20} />
-          </Link></li>)}
-        </ul>
-      </section>
+      <KeepExploring currentSlug={slug} />
     </article>
   )
 }

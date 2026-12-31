@@ -9,6 +9,7 @@ import {
 } from '@/lib/layla-showcase'
 import LaylaExperience from './LaylaExperience'
 import styles from './LaylaShowcase.module.css'
+import KeepExploring from './KeepExploring'
 
 interface LaylaShowcaseProps {
   project: ProjectItem
@@ -177,6 +178,7 @@ export default function LaylaShowcase({ project }: LaylaShowcaseProps) {
           {launchStoryLink && <a href={launchStoryLink.href} target="_blank" rel="noopener noreferrer" className={styles.launchLink}>Read the official launch story <ExternalArrow /></a>}
         </div>
       </section>
+      <KeepExploring currentSlug={project.slug} />
     </article>
   )
 }

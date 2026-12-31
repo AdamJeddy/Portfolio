@@ -844,12 +844,13 @@ body:has(.travel-page) #footer .footer-label {
 }
 
 .travel-index-frames {
-  padding: 8px var(--studio-gutter) 42px;
-  background: #fff;
+  padding: clamp(24px, 4vw, 48px) var(--studio-gutter) 42px;
+  border-top: 1px solid var(--travel-line);
+  background: #f5f7f5;
 }
 
 .travel-index-frames + .travel-index-frames {
-  border-top: 1px solid var(--travel-line);
+  margin-top: 16px;
 }
 
 .travel-index-frame-grid {
